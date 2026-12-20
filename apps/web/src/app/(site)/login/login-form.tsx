@@ -31,7 +31,7 @@ export function LoginForm({ next }: { next: string }) {
     try {
       await fn();
     } catch (e) {
-      setError(e instanceof ClientApiError && e.status < 500 ? e.message : t('error'));
+      setError(e instanceof ClientApiError ? (e.status < 500 ? e.message : e.status === 503 ? t('smsFailed') : t('error')) : t('error'));
       setBusy(false);
     }
   };

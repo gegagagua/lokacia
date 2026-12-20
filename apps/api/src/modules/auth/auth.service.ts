@@ -37,7 +37,12 @@ export class AuthService {
     await this.rate.hit(`otp:ip:${ip}`, 20, 3600);
     const code = String(randomInt(0, 1_000_000)).padStart(6, '0');
     await this.dbs.db.insert(otpCodes).values({ phone, codeHash: this.tokens.hash(`${phone}:${code}`), expiresAt: new Date(Date.now() + 5 * 60_000), ip });
-    await this.sms.send(phone, `lokacia.ge კოდი: ${code}`);
+    try {
+      await this.sms.send(phone, `lokacia.ge კოდი: ${code}`);
+    } catch (e) {
+      this.logger.error(`login code not sent: ${(e as Error).message}`);
+      throw problems.smsFailed();
+    }
     return { sent: true, expiresInSec: 300, devCode: this.env.NODE_ENV !== 'production' ? this.env.OTP_DEV_CODE : undefined };
   }
 

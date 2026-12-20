@@ -76,3 +76,4 @@ One line per decision (date — decision — why).
 - 2026-12-20 — Admin of the booking platform is `/panel/admin` in the web app, to avoid a third process on the small server.
 - 2026-12-20 — Production is built on a developer machine: API bundled with esbuild into one file, web as Next standalone (`infra/digitalfix`). `HOSTNAME` must be `localhost`: with 127.0.0.1 Next treats the /en and /ru rewrites as another site and serves Georgian.
 - 2026-12-20 — e2e: `e2e/tests/booking` is the default suite; the portal, CRM and admin specs moved to `e2e/tests/legacy` and run only with `LEGACY_PORTAL=true`.
+- 2026-12-20 — The public site loads `firago-site-*.woff2` (14 KB each: Latin, Georgian, the signs the site uses) instead of `firago-ka-*` (45 KB), for speed. Other signs fall back to the system font. Cloudflare's cookieless visit counter, already switched on for the domain, is allowed in the CSP and named in the privacy page.

@@ -15,6 +15,7 @@ export const problems = {
   forbidden: (detail?: string) => new ProblemException(403, 'forbidden', 'წვდომა აკრძალულია', detail),
   unauthorized: () => new ProblemException(401, 'unauthorized', 'გთხოვთ, შეხვიდეთ სისტემაში'),
   conflict: (detail: string) => new ProblemException(409, 'conflict', 'კონფლიქტი', detail),
+  smsFailed: () => new ProblemException(503, 'sms-failed', 'SMS ვერ გაიგზავნა', 'კოდის გაგზავნა ახლა ვერ ხერხდება. სცადეთ ცოტა მოგვიანებით.'),
   badRequest: (detail: string) => new ProblemException(400, 'bad-request', 'არასწორი მოთხოვნა', detail),
   tooMany: (detail = 'ძალიან ბევრი მოთხოვნა. სცადეთ მოგვიანებით.') => new ProblemException(429, 'rate-limited', 'ლიმიტი გადაჭარბებულია', detail),
   invalidTransition: (from: string, to: string) => new ProblemException(422, 'invalid-transition', 'სტატუსის ცვლა შეუძლებელია', `${from} → ${to}`),

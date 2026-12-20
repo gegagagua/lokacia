@@ -11,12 +11,13 @@ import './globals.css';
 
 const font = localFont({
   variable: '--font-brand',
-  // `optional` avoids a late swap re-triggering LCP on slow networks; two weights of about 45 KB, preloaded.
+  // `optional` avoids a late swap re-triggering LCP on slow networks; two weights of about 14 KB, preloaded
+  // (Latin, Georgian and the signs the site uses; other signs come from the system font).
   // 600 is drawn with 700.
   display: 'optional',
   src: [
-    { path: '../../../../packages/ui/fonts/firago-ka-400.woff2', weight: '400', style: 'normal' },
-    { path: '../../../../packages/ui/fonts/firago-ka-700.woff2', weight: '700', style: 'normal' },
+    { path: '../../../../packages/ui/fonts/firago-site-400.woff2', weight: '400', style: 'normal' },
+    { path: '../../../../packages/ui/fonts/firago-site-700.woff2', weight: '700', style: 'normal' },
   ],
   // No metric fallback here: it would inject Arial before the Cyrillic family in the stack (see theme.css --font-sans).
   adjustFontFallback: false,
