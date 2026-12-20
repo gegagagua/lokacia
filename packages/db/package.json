@@ -23,6 +23,7 @@
     "generate": "drizzle-kit generate && node scripts/fix-migrations.mjs",
     "migrate": "tsx src/migrate.ts",
     "seed": "tsx src/seed/index.ts",
+    "seed:places": "tsx src/seed/places.ts",
     "reset": "tsx src/reset.ts && tsx src/migrate.ts && tsx src/seed/index.ts"
   },
   "dependencies": {

@@ -7,6 +7,7 @@ import { AuditInterceptor } from './common/audit.interceptor';
 import { CoreModule } from './common/core.module';
 import { AuthGuard } from './common/guards/auth.guard';
 import { ProblemFilter } from './common/problem';
+import { loadEnv } from './config/env';
 import { HealthController } from './common/health.controller';
 import { IntegrationsModule } from './integrations/integrations.module';
 import { AuthModule } from './modules/auth/auth.module';
@@ -35,6 +36,29 @@ import { AdminModule } from './modules/admin/admin.module';
 import { BillingModule } from './modules/billing/billing.module';
 import { V2Module } from './modules/v2/v2.module';
 import { FeedbackModule } from './modules/feedback/feedback.module';
+import { PlacesModule } from './modules/places/places.module';
+
+/** The earlier commercial-space portal. Not loaded by default: less memory and fewer public endpoints on the booking server. */
+const legacyPortal = loadEnv().LEGACY_PORTAL;
+const LEGACY = [
+  OrganizationsModule,
+  LivenessModule,
+  AlertsModule,
+  FavoritesModule,
+  DemandModule,
+  OffersModule,
+  ViewingsModule,
+  MessagingModule,
+  StatsModule,
+  ServicesModule,
+  AiModule,
+  ProjectsModule,
+  ProfilesModule,
+  CrmModule,
+  AdminModule,
+  BillingModule,
+  V2Module,
+];
 
 @Module({
   imports: [
@@ -57,24 +81,9 @@ import { FeedbackModule } from './modules/feedback/feedback.module';
     MediaModule,
     AuthModule,
     UsersModule,
-    OrganizationsModule,
-    LivenessModule,
-    AlertsModule,
-    FavoritesModule,
-    DemandModule,
-    OffersModule,
-    ViewingsModule,
-    MessagingModule,
-    StatsModule,
-    ServicesModule,
-    AiModule,
-    ProjectsModule,
-    ProfilesModule,
-    CrmModule,
-    AdminModule,
-    BillingModule,
-    V2Module,
     FeedbackModule,
+    PlacesModule,
+    ...(legacyPortal ? LEGACY : []),
   ],
   controllers: [HealthController],
   providers: [

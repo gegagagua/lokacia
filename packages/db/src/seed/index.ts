@@ -36,6 +36,7 @@ import tbilisi from './data/tbilisi-districts.json';
 import regions from './data/region-districts.json';
 import { seedCrm } from './crm';
 import { seedBilling } from './billing';
+import { seedPlaces } from './places';
 
 const R = rng(20260916);
 const DAY = 86_400_000;
@@ -731,6 +732,7 @@ export async function seed() {
     /* ---------- CRM, billing, v2 ---------- */
     await seedCrm(tx, { R, orgs, agents, listings, districts, demoTenant, NOW });
     await seedBilling(tx, { R, orgs, users, listings, districts, demoOwner, demoTenant, NOW, target2, providers, pois });
+    await seedPlaces(tx, demoOwner.id!);
 
     console.log(
       `seeded: ${users.length} users, ${orgs.length} orgs, ${listings.length} listings, ${media.length} media, ${pois.length} pois in ${((Date.now() - started) / 1000).toFixed(1)}s`,

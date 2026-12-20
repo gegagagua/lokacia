@@ -46,8 +46,11 @@ export const envSchema = z.object({
   MAPTILER_KEY: z.string().default(''),
   GOOGLE_CLIENT_ID: z.string().default(''),
   GOOGLE_CLIENT_SECRET: z.string().default(''),
-  SMS_PROVIDER: z.string().default('mock'),
+  SMS_PROVIDER: z.enum(['mock', 'sendivos']).default('mock'),
   SMS_API_KEY: z.string().default(''),
+  SMS_API_URL: z.string().url().default('https://sendivos.com'),
+  /** Approved sender name; empty = the account's default. */
+  SMS_SENDER: z.string().default(''),
   OTP_DEV_CODE: z.string().default('123456'),
   TURNSTILE_SECRET: z.string().default(''),
   TELEGRAM_BOT_TOKEN: z.string().default(''),
@@ -61,6 +64,14 @@ export const envSchema = z.object({
   MOBILE_WEB_URL: z.string().default(''),
   SMTP_URL: z.string().default('smtp://localhost:1025'),
   PAYMENTS_PROVIDER: z.enum(['mock', 'bog', 'tbc', 'psp']).default('mock'),
+  /** Booking-plan payments. All four values are needed before the pay button appears. */
+  DODO_API_KEY: z.string().default(''),
+  DODO_MODE: z.enum(['test', 'live']).default('test'),
+  DODO_WEBHOOK_SECRET: z.string().default(''),
+  DODO_PRODUCT_STANDARD: z.string().default(''),
+  DODO_PRODUCT_BUSINESS: z.string().default(''),
+  /** The earlier commercial-space portal (listings, CRM, billing). Off: only the booking platform is loaded. */
+  LEGACY_PORTAL: bool.default(false),
   PAYMENTS_WEBHOOK_SECRET: z.string().default('dev_webhook_secret'),
   BOG_CLIENT_ID: z.string().default(''),
   BOG_CLIENT_SECRET: z.string().default(''),

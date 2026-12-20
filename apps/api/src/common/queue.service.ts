@@ -66,7 +66,12 @@ export class QueueService implements OnApplicationBootstrap, OnModuleDestroy {
   }
 
   async onApplicationBootstrap() {
-    if (this.env.QUEUE_DRIVER !== 'bullmq' || this.env.NODE_ENV === 'test') return;
+    if (this.env.NODE_ENV === 'test') return;
+    if (this.env.QUEUE_DRIVER !== 'bullmq') {
+      // single small server without a BullMQ-safe Redis: run the schedules in this process
+      if (this.env.JOBS_ENABLED) for (const s of this.schedules) this.timers.push(setInterval(() => void this.add(s.name, s.data), s.everyMs));
+      return;
+    }
     const connection = { url: this.env.REDIS_URL, maxRetriesPerRequest: null };
     try {
       this.queue = new Queue('lokacia', { connection });

@@ -1,6 +1,6 @@
 import {
   and, compareLists, consents, conversations, demandRequests, escrowAccounts, favorites, isNull, leases, listingEvents, listings, memberships, messages, notifications, offers, or,
-  prebookings, reportPurchases, reviews, savedSearches, serviceOrders, serviceProviders, sessions, sql, tenantProfiles, users, viewings, eq, type Tx,
+  places, prebookings, reportPurchases, reviews, savedSearches, serviceOrders, serviceProviders, sessions, sql, tenantProfiles, users, viewings, eq, type Tx,
 } from '@lokacia/db';
 import type { DbService } from '../../common/db.service';
 
@@ -42,6 +42,7 @@ export async function exportUserData(dbs: DbService, userId: string) {
     sessions: (await db.query.sessions.findMany({ where: eq(sessions.userId, userId) })).map(({ tokenHash: _t, ...s }) => s),
     activity: await db.select({ type: listingEvents.type, listingId: listingEvents.listingId, createdAt: listingEvents.createdAt }).from(listingEvents).where(eq(listingEvents.userId, userId)).limit(5000),
     consents: await db.query.consents.findMany({ where: eq(consents.userId, userId) }),
+    places: await db.query.places.findMany({ where: eq(places.ownerId, userId) }),
   };
 }
 
@@ -57,6 +58,11 @@ export async function anonymizeUser(tx: Tx, userId: string) {
     .update(users)
     .set({ phone: null, email: null, name: DELETED_USER_NAME, avatarUrl: null, googleId: null, telegramChatId: null, telegramLinkToken: null, viberId: null, bio: null, slug: null, notificationPrefs: {}, deletedAt: now })
     .where(eq(users.id, userId));
+  // Booking platform: the business page goes offline and its clients' personal data is erased with it.
+  const mine = sql`(SELECT id FROM places WHERE owner_id = ${userId})`;
+  await tx.execute(sql`UPDATE place_bookings SET customer_name = NULL, customer_phone = NULL, note = NULL WHERE place_id IN ${mine}`);
+  await tx.execute(sql`UPDATE place_sms SET "to" = '' WHERE place_id IN ${mine}`);
+  await tx.update(places).set({ active: false, phone: '', deletedAt: now }).where(eq(places.ownerId, userId));
   await tx.delete(tenantProfiles).where(eq(tenantProfiles.userId, userId));
   await tx.update(listings).set({ status: 'archived' }).where(and(eq(listings.ownerId, userId), isNull(listings.orgId)));
   await tx.delete(savedSearches).where(eq(savedSearches.userId, userId));

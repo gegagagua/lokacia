@@ -4,6 +4,7 @@ import { Logger } from '@nestjs/common';
 import { ENV, type Env } from '../config/env';
 import { SMS } from './sms/sms';
 import { MockSms } from './sms/sms.mock';
+import { SendivosSms } from './sms/sms.sendivos';
 import { CHANNELS, type MessageChannel } from './channels/channels';
 import { MockChannel } from './channels/channels.mock';
 import { TelegramChannel, ViberChannel } from './channels/telegram';
@@ -24,7 +25,7 @@ export const AI = Symbol('AI');
 @Global()
 @Module({
   providers: [
-    { provide: SMS, inject: [ENV], useFactory: (_env: Env) => new MockSms() },
+    { provide: SMS, inject: [ENV], useFactory: (env: Env) => (env.SMS_PROVIDER === 'sendivos' ? new SendivosSms(env.SMS_API_URL, env.SMS_API_KEY, env.SMS_SENDER) : new MockSms()) },
     {
       provide: CHANNELS,
       inject: [ENV],
