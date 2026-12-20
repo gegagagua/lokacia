@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20 — New design
+- Home page opens with a 3D map of Tbilisi and the list of places next to it; the camera follows the list.
+- New mark, colours and lighter type on every page; scroll-driven 3D phone, cards and parallax.
+- Fixed: lists and map pins never showed the lowest price of a place.
+
 ## 2026-12-20 — Booking platform
 - Business page at `lokacia.ge/<name>`: services and prices, hours, map, entrance, parking, online booking; printable QR sign.
 - Three ways to book: person and hour (salon), several seats by the hour (internet cafe), nights (private house).

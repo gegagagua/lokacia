@@ -9,9 +9,9 @@
   padding: 0 11px;
   margin-bottom: 7px;
   border-radius: 999px;
-  background: var(--primary);
-  color: var(--primary-contrast);
-  font: 700 13px/1 var(--font-sans);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font: 500 13px/1 var(--font-sans);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
   border: 2px solid var(--surface);
@@ -60,9 +60,9 @@
   width: 20px;
   height: 20px;
   border-radius: 999px;
-  background: var(--accent);
+  background: #2f5be8;
   border: 3px solid #ffffff;
-  box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 28%, transparent), 0 1px 4px rgb(0 0 0 / 0.4);
+  box-shadow: 0 0 0 10px rgb(47 91 232 / 0.2), 0 1px 4px rgb(0 0 0 / 0.4);
 }
 .lk-map .maplibregl-ctrl-group {
   border-radius: 12px;
@@ -82,4 +82,69 @@
 }
 .lk-map .maplibregl-ctrl-attrib {
   border-radius: 999px;
+}
+
+/* City view: a price on a stem that stands on the ground, so it keeps its spot while the camera tilts. */
+.lk-flag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 8px rgb(21 23 43 / 0.22));
+}
+.lk-flag > span {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #ffffff; /* the same in the dark: lit signs over a night city */
+  color: #15172b;
+  font: 500 14px/1.2 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: background-color 180ms ease-out, color 180ms ease-out, scale 180ms ease-out;
+  transform-origin: bottom center;
+}
+.lk-flag::after {
+  content: '';
+  width: 2px;
+  height: 22px;
+  background: linear-gradient(#ffffff, var(--accent));
+}
+.lk-flag[data-active='true'] > span,
+.lk-flag:hover > span {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  scale: 1.08;
+}
+.lk-flag:focus-visible {
+  outline: none;
+}
+.lk-flag:focus-visible > span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lk-flag {
+    animation: flag-in 620ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+  @keyframes flag-in {
+    from { opacity: 0; translate: 0 -46px; }
+  }
+}
+.lk-map .maplibregl-ctrl-attrib,
+.lk-city .maplibregl-ctrl-attrib {
+  font: 400 11px/1.5 var(--font-sans);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  color: var(--text);
+}
+@media (width < 1024px) {
+  .lk-city .maplibregl-ctrl-bottom-right {
+    bottom: 28px;
+  }
+}
+.lk-map .maplibregl-ctrl-attrib a,
+.lk-city .maplibregl-ctrl-attrib a {
+  color: inherit;
 }

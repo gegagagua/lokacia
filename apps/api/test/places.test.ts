@@ -67,6 +67,14 @@ describe('booking platform', () => {
     expect((await ctx.http().get('/v1/places/bookings/aaaaaaaaaaaa')).status).toBe(404);
   });
 
+  it('lists show the lowest price of the place, on the map too', async () => {
+    const p = await create({ lat: 41.71, lng: 44.79 });
+    for (const url of ['/v1/places/pins', '/v1/places?limit=60']) {
+      const row = ((await ctx.http().get(url)).body as { slug: string; fromMinor: number | null }[]).find((x) => x.slug === p.slug);
+      expect(row, url).toMatchObject({ fromMinor: 5000 });
+    }
+  });
+
   it('never double-books: 12 simultaneous requests for 2 chairs give exactly 2 bookings', async () => {
     const p = await create();
     const began = Date.now();

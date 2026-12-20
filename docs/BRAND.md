@@ -1,13 +1,14 @@
-# Brand: the address plate (since 2026-12-20)
+# Brand: the city model (since 2026-12-20)
 
-lokacia.ge gives a business an address people can find. The brand is the enamelled street plate on a Georgian house: blue, a white inner line, plain letters.
+lokacia.ge shows a city and the places in it where you can book. The brand is an architect's model: a pale city, dark ink, and one pomegranate pin.
 
-- Mark: the plate with a corner (a place, the letter L) and one dot (the visitor). `packages/ui/src/brand`.
-- Colours: plate blue `#123f9c`, persimmon `#ff7a45`, wall `#f3f6fc`, ink `#0d1b33`. Tokens in `packages/ui/src/tokens.css`.
-- Persimmon means one thing: what the visitor has chosen, or where the visitor is. Taken time is hatched, so it never depends on colour alone.
-- `.plate` is the loud element: one per screen. Numbers of steps and search results use `house-number`, like numbers on a street.
-- Type: FiraGO 400 and 700. No capitals for labels, no gradients, no arrows on links.
-- Motion: one moment on the home page (the SMS arriving), off with reduced motion.
+- Mark: a map pin drawn as a leaf. The square corner is the place, the round opening is the visitor. `packages/ui/src/brand`.
+- Colours: ink `#15172b`, pomegranate `#cf1f47` (`#ff5c7c` in the dark), paper `#f5f6fa`, white. Tokens in `packages/ui/tokens.css`.
+- Pomegranate means: the pin, the main action of the first screen, and what the visitor has chosen. Everything else is ink on paper.
+- The 3D map of Tbilisi is the loud element (`CityMap`). Nothing else on the first screen competes with it. The still pictures in `apps/web/public/city` show the same view until the map has loaded.
+- Depth and motion: the camera settles once, follows the list and tilts with the scroll; the phone closes from floating parts into a finished booking; cards stand up from the table. All of it follows the visitor's scroll or hand, and all of it is off with reduced motion.
+- `.plate` is an ink panel for a business name, a confirmation or the closing call: one per screen.
+- Type: FiraGO 400 and 500, never heavier. No capitals for labels, no arrows on links.
 - Voice: short sentences, „თქვენ“, what happens next. The button names the action.
 
 The sections below describe the earlier portal and apply only to pages behind `LEGACY_PORTAL`.

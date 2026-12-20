@@ -61,7 +61,7 @@
   background: var(--accent);
   color: var(--accent-contrast);
   &:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--accent) 88%, white);
+    background: color-mix(in srgb, var(--accent) 88%, black);
   }
 }
 @utility btn-quiet {
@@ -97,7 +97,7 @@
     border-color: var(--danger);
   }
 }
-/* Anything a visitor can choose: a service, a time, a seat. Chosen = persimmon everywhere on the site. */
+/* Anything a visitor can choose: a service, a time, a seat. Chosen = pomegranate everywhere on the site. */
 @utility choice {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-button);
@@ -131,16 +131,15 @@
 @utility house-number {
   display: inline-grid;
   place-items: center;
-  min-width: 44px;
-  height: 36px;
-  padding: 0 10px;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 18px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+  color: var(--primary-contrast);
+  font-weight: 500;
+  font-size: 16px;
   line-height: 1;
-  background: #123f9c;
-  border-radius: 8px;
-  box-shadow: inset 0 0 0 2px #123f9c, inset 0 0 0 3.5px #ffffff;
+  background: var(--primary);
+  border-radius: 999px;
 }
 
 @layer base {
@@ -150,15 +149,124 @@
   }
 }
 
-/* The one moving thing on the home page: the confirmation arriving on the phone. */
+/* ---------- home page in 3D ---------- */
+.phone-stage {
+  perspective: 1500px;
+  width: 296px;
+}
+.phone {
+  --apart: 0.55;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--apart) * 26deg)) rotateY(calc(var(--apart) * -34deg)) rotateZ(calc(var(--apart) * 8deg));
+}
+.phone-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 46px;
+  background: #15172b;
+  /* the edge of the case, seen when the phone is turned */
+  box-shadow: 1px 1px 0 #2c3050, 3px 2px 0 #2c3050, 5px 3px 0 #232746, 7px 4px 0 #1b1e38, 40px 70px 90px -20px rgb(21 23 43 / 0.45), 0 0 0 1px var(--border-strong);
+}
+.phone-screen {
+  position: relative;
+  margin: 8px;
+  min-height: 540px;
+  padding: 46px 18px 22px;
+  border-radius: 38px;
+  background: var(--surface);
+  transform-style: preserve-3d;
+  transform: translateZ(1px);
+  top: 8px;
+  margin-bottom: 16px;
+}
+.lift {
+  transform: translateZ(calc(var(--apart) * var(--z)));
+  box-shadow: 0 calc(var(--apart) * 26px) calc(var(--apart) * 34px) calc(var(--apart) * -14px) rgb(21 23 43 / 0.35);
+  border-radius: 12px;
+}
+.lift:first-child {
+  box-shadow: none;
+}
+.phone-sms {
+  position: absolute;
+  width: 250px;
+  padding: 13px 16px;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.45;
+  box-shadow: 0 24px 44px -16px rgb(21 23 43 / 0.5), 0 0 0 1px var(--border);
+}
+.phone-sms-1 {
+  left: -56px;
+  bottom: 104px;
+  border-bottom-left-radius: 6px;
+  transform: translateZ(90px);
+}
+.phone-sms-2 {
+  right: -44px;
+  bottom: 18px;
+  border-bottom-right-radius: 6px;
+  transform: translateZ(130px);
+}
+@media (width < 1024px) {
+  .phone-stage { width: 272px; }
+  .phone-sms-1 { left: -24px; }
+  .phone-sms-2 { right: -22px; }
+}
+
+@property --apart {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.55;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .sms-in {
-    animation: sms-in 520ms cubic-bezier(0.2, 0.9, 0.3, 1.15) 900ms backwards;
-  }
-  @keyframes sms-in {
-    from {
-      opacity: 0;
-      transform: translateY(28px) scale(0.94);
+  @supports (animation-timeline: view()) {
+    .story { view-timeline: --story; }
+    .phone {
+      animation: phone-close linear both;
+      animation-timeline: --story;
+      animation-range: entry 45% contain 34%;
+    }
+    @keyframes phone-close {
+      from { --apart: 1; }
+      to { --apart: 0; }
+    }
+    .phone-sms { animation: sms-in linear both; animation-timeline: --story; }
+    .phone-sms-1 { animation-range: contain 24% contain 40%; }
+    .phone-sms-2 { animation-range: contain 62% contain 78%; }
+    @keyframes sms-in {
+      from { opacity: 0; translate: 0 70px; }
+    }
+    /* cards lie on the table and stand up as they come into view */
+    .tilt-in {
+      transform-origin: 50% 100%;
+      animation: tilt-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+    @keyframes tilt-in {
+      from { transform: perspective(1400px) rotateX(32deg) rotateY(-10deg) scale(0.94); }
+      to { transform: none; }
+    }
+    /* depth: the city behind moves slower than the page */
+    .city-map { animation: drift linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
+    @keyframes drift {
+      to { transform: translateY(18vh); }
+    }
+    .city-back { animation: back linear both; animation-timeline: view(); }
+    @keyframes back {
+      from { transform: translateY(-12%) scale(1.15); }
+      to { transform: translateY(12%) scale(1.15); }
+    }
+    /* on a phone the whole story fits on little more than one screen */
+    @media (width < 1024px) {
+      .phone { animation-timeline: view(); animation-range: entry 20% cover 52%; }
+      .phone-sms { animation-timeline: view(); }
+      .phone-sms-1 { animation-range: entry 10% cover 46%; }
+      .phone-sms-2 { animation-range: entry 10% cover 56%; }
     }
   }
 }

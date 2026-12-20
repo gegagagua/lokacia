@@ -1,120 +1,120 @@
 /*
- * lokacia.ge design tokens, v3 "address plate" (2026-12-20, see docs/BRAND.md).
- * Enamel blue from Georgian street-address plates, persimmon for the single marker dot and "now"/"your pick".
+ * lokacia.ge design tokens, v4 "city model" (2026-12-20, see docs/BRAND.md).
+ * Ink on a pale model of the city; pomegranate only for the pin and for what the visitor has chosen.
  * Token names mtatsminda/sulfur/plaster/basalt are kept from v1 for existing imports; only the values changed.
  * Contrast verified in src/lib/contrast.test.ts.
  */
 :root {
-  --c-plaster: #f3f6fc;
-  --c-basalt: #0d1b33;
-  --c-mtatsminda: #123f9c;
-  --c-sulfur: #ff7a45;
-  --c-blueprint: #1f57c8;
-  --c-stone: #7f8ca6;
+  --c-plaster: #f5f6fa;
+  --c-basalt: #15172b;
+  --c-mtatsminda: #15172b;
+  --c-sulfur: #cf1f47;
+  --c-blueprint: #2f5be8;
+  --c-stone: #858ba3;
   --c-brick: #b3261e;
 
-  --bg: #f3f6fc;
+  --bg: #f5f6fa;
   --surface: #ffffff;
-  --surface-2: #edf2fb;
-  --surface-3: #dfe7f5;
-  --text: #0d1b33;
-  --text-muted: #4b5a76;
-  --border: #dae2ef;
-  --border-strong: #b6c3da;
-  --primary: #123f9c;
-  --primary-hover: #0d3180;
+  --surface-2: #eef0f6;
+  --surface-3: #e2e6ef;
+  --text: #15172b;
+  --text-muted: #565b74;
+  --border: #e1e4ed;
+  --border-strong: #bfc5d5;
+  --primary: #15172b;
+  --primary-hover: #2c3050;
   --primary-contrast: #ffffff;
-  --primary-500: #2a62d4;
-  --primary-soft: #e2ebfc;
-  --primary-soft-text: #103a8f;
-  --accent: #ff7a45;
-  --accent-contrast: #1c0d06;
-  --accent-soft: #ffe9df;
-  --link: #1a4fbb;
+  --primary-500: #cf1f47;
+  --primary-soft: #eaecf5;
+  --primary-soft-text: #15172b;
+  --accent: #cf1f47;
+  --accent-contrast: #ffffff;
+  --accent-soft: #fbe6eb;
+  --link: #b0173c;
   --danger: #b3261e;
   --success: #0b7a4b;
-  --focus: #1f57c8;
+  --focus: #2f5be8;
   --overlay: rgb(8 16 34 / 0.55);
-  --map-water: #b9cbe6;
-  --map-park: #c9dbc8;
+  --map-water: #c5d1e8;
+  --map-park: #dce7df;
 
-  --elev-xs: 0 1px 2px rgb(13 27 51 / 0.06);
-  --elev-sm: 0 1px 2px rgb(13 27 51 / 0.05), 0 2px 8px -2px rgb(13 27 51 / 0.08);
-  --elev-md: 0 2px 4px rgb(13 27 51 / 0.04), 0 12px 28px -10px rgb(13 27 51 / 0.16);
-  --elev-lg: 0 4px 8px rgb(13 27 51 / 0.04), 0 28px 56px -18px rgb(13 27 51 / 0.28);
-  --elev-ring: 0 0 0 4px rgb(31 87 200 / 0.18);
+  --elev-xs: 0 1px 2px rgb(21 23 43 / 0.06);
+  --elev-sm: 0 1px 2px rgb(21 23 43 / 0.05), 0 2px 8px -2px rgb(21 23 43 / 0.08);
+  --elev-md: 0 2px 4px rgb(21 23 43 / 0.04), 0 12px 28px -10px rgb(21 23 43 / 0.16);
+  --elev-lg: 0 4px 8px rgb(21 23 43 / 0.04), 0 28px 56px -18px rgb(21 23 43 / 0.28);
+  --elev-ring: 0 0 0 4px rgb(47 91 232 / 0.18);
 
-  --radius-button: 10px;
-  --radius-card: 16px;
+  --radius-button: 12px;
+  --radius-card: 20px;
   --radius-modal: 22px;
-  --radius-photo: 10px;
+  --radius-photo: 14px;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #0a1122;
-    --surface: #111b31;
-    --surface-2: #18243f;
-    --surface-3: #22314f;
-    --text: #ebf0fb;
-    --text-muted: #a2b2cf;
-    --border: #24324f;
-    --border-strong: #3a4b6e;
-    --primary: #8fb3ff;
-    --primary-hover: #abc6ff;
-    --primary-contrast: #06132e;
-    --primary-500: #8fb3ff;
-    --primary-soft: #1a2d58;
-    --primary-soft-text: #b9ceff;
-    --accent: #ff9166;
-    --accent-contrast: #1c0d06;
-    --accent-soft: #3b2319;
-    --link: #9dbcff;
+    --bg: #0e0f1a;
+    --surface: #181a29;
+    --surface-2: #1f2235;
+    --surface-3: #2a2e46;
+    --text: #f0f1f8;
+    --text-muted: #a9aec8;
+    --border: #292d45;
+    --border-strong: #474d6e;
+    --primary: #f0f1f8;
+    --primary-hover: #ffffff;
+    --primary-contrast: #15172b;
+    --primary-500: #ff5c7c;
+    --primary-soft: #262a42;
+    --primary-soft-text: #f0f1f8;
+    --accent: #ff5c7c;
+    --accent-contrast: #21050d;
+    --accent-soft: #3a1724;
+    --link: #ff9db0;
     --danger: #ff9c8f;
     --success: #6bd6a3;
-    --focus: #9dbcff;
+    --focus: #9db4ff;
     --overlay: rgb(0 0 0 / 0.65);
-    --map-water: #253a57;
-    --map-park: #22362d;
+    --map-water: #0c1a36;
+    --map-park: #17241f;
     --elev-xs: 0 1px 2px rgb(0 0 0 / 0.4);
     --elev-sm: 0 1px 2px rgb(0 0 0 / 0.35), 0 2px 8px -2px rgb(0 0 0 / 0.45);
     --elev-md: 0 2px 4px rgb(0 0 0 / 0.3), 0 12px 28px -10px rgb(0 0 0 / 0.6);
     --elev-lg: 0 4px 8px rgb(0 0 0 / 0.3), 0 28px 56px -18px rgb(0 0 0 / 0.7);
-    --elev-ring: 0 0 0 4px rgb(143 180 242 / 0.22);
+    --elev-ring: 0 0 0 4px rgb(157 180 255 / 0.22);
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --bg: #0a1122;
-  --surface: #111b31;
-  --surface-2: #18243f;
-  --surface-3: #22314f;
-  --text: #ebf0fb;
-  --text-muted: #a2b2cf;
-  --border: #24324f;
-  --border-strong: #3a4b6e;
-  --primary: #8fb3ff;
-  --primary-hover: #abc6ff;
-  --primary-contrast: #06132e;
-  --primary-500: #8fb3ff;
-  --primary-soft: #1a2d58;
-  --primary-soft-text: #b9ceff;
-  --accent: #ff9166;
-  --accent-contrast: #1c0d06;
-  --accent-soft: #3b2319;
-  --link: #9dbcff;
+  --bg: #0e0f1a;
+  --surface: #181a29;
+  --surface-2: #1f2235;
+  --surface-3: #2a2e46;
+  --text: #f0f1f8;
+  --text-muted: #a9aec8;
+  --border: #292d45;
+  --border-strong: #474d6e;
+  --primary: #f0f1f8;
+  --primary-hover: #ffffff;
+  --primary-contrast: #15172b;
+  --primary-500: #ff5c7c;
+  --primary-soft: #262a42;
+  --primary-soft-text: #f0f1f8;
+  --accent: #ff5c7c;
+  --accent-contrast: #21050d;
+  --accent-soft: #3a1724;
+  --link: #ff9db0;
   --danger: #ff9c8f;
   --success: #6bd6a3;
-  --focus: #9dbcff;
+  --focus: #9db4ff;
   --overlay: rgb(0 0 0 / 0.65);
-  --map-water: #253a57;
-  --map-park: #22362d;
+  --map-water: #0c1a36;
+  --map-park: #17241f;
   --elev-xs: 0 1px 2px rgb(0 0 0 / 0.4);
   --elev-sm: 0 1px 2px rgb(0 0 0 / 0.35), 0 2px 8px -2px rgb(0 0 0 / 0.45);
   --elev-md: 0 2px 4px rgb(0 0 0 / 0.3), 0 12px 28px -10px rgb(0 0 0 / 0.6);
   --elev-lg: 0 4px 8px rgb(0 0 0 / 0.3), 0 28px 56px -18px rgb(0 0 0 / 0.7);
-  --elev-ring: 0 0 0 4px rgb(143 180 242 / 0.22);
+  --elev-ring: 0 0 0 4px rgb(157 180 255 / 0.22);
   color-scheme: dark;
 }

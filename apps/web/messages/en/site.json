@@ -79,12 +79,6 @@
       }
     }
   },
-  "sms": {
-    "title": "Clients will not forget the place or the time",
-    "text": "The SMS has a link to the map, the entrance, parking and a cancel button. If they cannot come, the time opens up for someone else.",
-    "sample": "Niavi Salon: reminder, we expect you on 25 Dec, 15:00. lokacia.ge/…",
-    "sampleLabel": "Example reminder (sent in Georgian)"
-  },
   "pricing": {
     "title": "Pricing",
     "lead": "Everything is free for the first 14 days. Then you decide whether to continue.",
@@ -145,7 +139,7 @@
     }
   },
   "final": {
-    "title": "Your plate is ready. It only needs a name"
+    "title": "Type a name and your page is ready"
   },
   "footer": {
     "owners": "For businesses",
@@ -279,14 +273,11 @@
     "retry": "Try again"
   },
   "nearby": {
-    "title": "What is near you?",
-    "lead": "See the nearest salon, internet cafe or cottage, how far it is and what it costs.",
     "button": "Near me",
     "locating": "Searching…",
     "denied": "Location access is off. Turn it on in your browser settings and try again.",
     "unavailable": "We could not find your position. Turn on GPS and try again.",
     "network": "The places did not load. Try again.",
-    "privacy": "Your phone will ask for permission. We never receive your coordinates.",
     "found": "Nearest places",
     "empty": "No places here yet",
     "emptyText": "We are adding new places step by step. Check back later.",
@@ -302,5 +293,42 @@
     "address": "33 Chavchavadze Ave",
     "service": "Haircut",
     "sms": "You are booked: 25 Dec, 15:00, Nino. Address and cancelling: lokacia.ge/…"
+  },
+  "city": {
+    "title": "Find a place nearby and book it",
+    "lead": "A salon, internet cafe or cottage: prices and free times on one map, no phone calls.",
+    "filter": "Category",
+    "tabs": {
+      "salon": "Salon",
+      "barber": "Barber",
+      "internet_cafe": "Internet cafe",
+      "cottage": "Cottage"
+    },
+    "map": "Map of Tbilisi with places",
+    "owner": "Have a business?",
+    "add": "Add your place",
+    "emptyTitle": "Be the first place here",
+    "emptyText": "We are filling the list now. Add your salon, internet cafe or cottage and clients will find it on the map.",
+    "zoomWindows": "Hold Ctrl and scroll to zoom",
+    "zoomMac": "Hold ⌘ and scroll to zoom",
+    "zoomMobile": "Use two fingers to move the map"
+  },
+  "story": {
+    "title": "How a booking happens",
+    "items": {
+      "0": {
+        "title": "Clients pick the time themselves",
+        "text": "They see the price and only the free hours. No registration needed."
+      },
+      "1": {
+        "title": "The confirmation goes out at once",
+        "text": "The SMS has the time, address, map and a cancel button. You hear about the new booking too."
+      },
+      "2": {
+        "title": "A reminder in good time",
+        "text": "Clients do not forget. If they cannot come, they cancel and the hour is free for someone else."
+      }
+    },
+    "reminder": "Reminder: today 15:00, Niavi Salon. See you soon."
   }
 }

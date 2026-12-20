@@ -13,17 +13,16 @@ export async function Header() {
     { href: '/for/internet-cafe', label: t('forCafe') },
     { href: '/for/cottage', label: t('forCottage') },
     { href: '/#pricing', label: t('pricing') },
-    { href: '/places', label: t('places') },
   ];
   const account = signedIn ? { href: '/panel', label: t('panel') } : { href: '/login', label: t('login') };
   return (
-    <header className="border-b border-border bg-surface">
+    <header className="sticky top-0 z-40 border-b border-border bg-surface">
       <div className="container-page flex min-h-16 items-center gap-6">
-        <Link href="/" prefetch={false} className="flex items-center gap-2 py-2 text-[21px] font-bold tracking-tight">
-          <LogoMark size={34} title="" />
+        <Link href="/" prefetch={false} className="flex items-center gap-2 py-2 text-[22px] font-bold tracking-tight">
+          <LogoMark size={28} title="" />
           lokacia
         </Link>
-        <nav aria-label={t('main')} className="hidden gap-5 text-[15px] lg:flex">
+        <nav aria-label={t('main')} className="hidden gap-6 whitespace-nowrap text-[15px] lg:flex">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} prefetch={false} className="py-3 hover:underline hover:underline-offset-4">
               {n.label}
@@ -36,6 +35,9 @@ export async function Header() {
           </div>
           <Link href={account.href} prefetch={false} className="btn btn-quiet min-h-11 px-4 text-[15px]">
             {account.label}
+          </Link>
+          <Link href="/panel/new" prefetch={false} className="btn btn-primary min-h-11 whitespace-nowrap px-4 text-[15px] max-xl:hidden">
+            {t('create')}
           </Link>
           <details className="group relative lg:hidden">
             <summary className="btn btn-quiet min-h-11 list-none px-3 [&::-webkit-details-marker]:hidden" aria-label={t('menu')}>

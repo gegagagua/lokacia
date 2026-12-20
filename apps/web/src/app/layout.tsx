@@ -13,11 +13,11 @@ const font = localFont({
   variable: '--font-brand',
   // `optional` avoids a late swap re-triggering LCP on slow networks; two weights of about 14 KB, preloaded
   // (Latin, Georgian and the signs the site uses; other signs come from the system font).
-  // 600 is drawn with 700.
+  // everything bolder is drawn with 500.
   display: 'optional',
   src: [
     { path: '../../../../packages/ui/fonts/firago-site-400.woff2', weight: '400', style: 'normal' },
-    { path: '../../../../packages/ui/fonts/firago-site-700.woff2', weight: '700', style: 'normal' },
+    { path: '../../../../packages/ui/fonts/firago-site-500.woff2', weight: '500 900', style: 'normal' },
   ],
   // No metric fallback here: it would inject Arial before the Cyrillic family in the stack (see theme.css --font-sans).
   adjustFontFallback: false,
@@ -30,7 +30,7 @@ const fontCyr = localFont({
   adjustFontFallback: false,
   src: [
     { path: '../../../../packages/ui/fonts/firago-cyr-400.woff2', weight: '400', style: 'normal' },
-    { path: '../../../../packages/ui/fonts/firago-cyr-700.woff2', weight: '700', style: 'normal' },
+    { path: '../../../../packages/ui/fonts/firago-cyr-500.woff2', weight: '500 900', style: 'normal' },
   ],
 });
 
@@ -54,8 +54,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#123F9C' },
-    { media: '(prefers-color-scheme: dark)', color: '#0A1122' },
+    { media: '(prefers-color-scheme: light)', color: '#F5F6FA' },
+    { media: '(prefers-color-scheme: dark)', color: '#0E0F1A' },
   ],
   width: 'device-width',
   initialScale: 1,

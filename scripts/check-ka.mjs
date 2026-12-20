@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
-const ALLOWED_LATIN = new Set(['lokacia', 'lokacia.ge', 'ge', 'VIP', 'CRM', 'API', 'PDF', 'XML', 'SMS', 'OTP', 'Google', 'Telegram', 'Viber', 'WhatsApp', 'Excel', 'CSV', 'XLSX', 'ICS', 'ID', 'KPI', 'ROI', 'AI', 'URL', 'PWA', 'QR', 'kW', 'GEL', 'USD', 'EUR', 'HoReCa', 'LiDAR', 'GLB', 'USDZ', 'OBJ', 'Sheets', 'Pro', 'Basic', 'e-mail', 'email', 'Jitsi', 'Meet', 'BOG', 'TBC', 'PSP', 'Facebook', 'Instagram', 'ss.ge', 'myhome.ge', 'English', 'Русский', 'x', 'm', 'Enter', 'Esc', 'Ctrl', 'K', 'Cmd', 'iOS', 'Android', 'OSM', 'OpenStreetMap', 'Cloudflare', 'MapTiler', 'www', 'https', 'http', 'Wi', 'Fi', 'Wi-Fi', 'LED', 'IT', 'SEO', 'OG', 'JSON', 'GPS', 'IBAN', 'SWIFT', 'NDA', 'LLC', 'Dodo', 'Payments', 'Sendivos']);
+const ALLOWED_LATIN = new Set(['lokacia', 'lokacia.ge', 'ge', 'VIP', 'CRM', 'API', 'PDF', 'XML', 'SMS', 'OTP', 'Google', 'Telegram', 'Viber', 'WhatsApp', 'Excel', 'CSV', 'XLSX', 'ICS', 'ID', 'KPI', 'ROI', 'AI', 'URL', 'PWA', 'QR', 'kW', 'GEL', 'USD', 'EUR', 'HoReCa', 'LiDAR', 'GLB', 'USDZ', 'OBJ', 'Sheets', 'Pro', 'Basic', 'e-mail', 'email', 'Jitsi', 'Meet', 'BOG', 'TBC', 'PSP', 'Facebook', 'Instagram', 'ss.ge', 'myhome.ge', 'English', 'Русский', 'x', 'm', 'Enter', 'Esc', 'Ctrl', 'K', 'Cmd', 'iOS', 'Android', 'OSM', 'OpenStreetMap', 'OpenFreeMap', 'Ctrl', 'Cloudflare', 'MapTiler', 'www', 'https', 'http', 'Wi', 'Fi', 'Wi-Fi', 'LED', 'IT', 'SEO', 'OG', 'JSON', 'GPS', 'IBAN', 'SWIFT', 'NDA', 'LLC', 'Dodo', 'Payments', 'Sendivos']);
 const GEORGIAN = /[Ⴀ-ჿᲐ-Ჿⴀ-⴯]/u;
 
 let errors = 0;

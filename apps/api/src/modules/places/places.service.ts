@@ -45,7 +45,7 @@ export class PlacesService {
 
   async list(q: { category?: PlaceCategory; limit: number }): Promise<PlaceCardDto[]> {
     const rows = await this.dbs.db
-      .select({ p: places, fromMinor: sql<number | null>`(select min(ps.price_minor) from place_services ps where ps.place_id = ${places.id} and ps.active and ps.deleted_at is null)` })
+      .select({ p: places, fromMinor: sql<number | null>`(select min(ps.price_minor) from place_services ps where ps.place_id = "places"."id" and ps.active and ps.deleted_at is null)` })
       .from(places)
       .where(and(eq(places.active, true), isNull(places.deletedAt), q.category ? eq(places.category, q.category) : undefined))
       .orderBy(desc(places.createdAt))
@@ -55,7 +55,7 @@ export class PlacesService {
 
   async pins(): Promise<PlacePinDto[]> {
     const rows = await this.dbs.db
-      .select({ id: places.id, slug: places.slug, name: places.name, category: places.category, address: places.address, photos: places.photos, lat: places.lat, lng: places.lng, fromMinor: sql<number | null>`(select min(ps.price_minor) from place_services ps where ps.place_id = ${places.id} and ps.active and ps.deleted_at is null)` })
+      .select({ id: places.id, slug: places.slug, name: places.name, category: places.category, address: places.address, photos: places.photos, lat: places.lat, lng: places.lng, fromMinor: sql<number | null>`(select min(ps.price_minor) from place_services ps where ps.place_id = "places"."id" and ps.active and ps.deleted_at is null)` })
       .from(places)
       .where(and(eq(places.active, true), isNull(places.deletedAt), isNotNull(places.lat), isNotNull(places.lng)))
       .orderBy(desc(places.createdAt))

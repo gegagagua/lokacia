@@ -42,7 +42,7 @@
       },
       "4": {
         "title": "Location",
-        "text": "The “Near me” button uses your location only with your permission. Your browser works out the distances; we do not receive or store your coordinates. Map images load from the OpenStreetMap servers, so they can see which part of the map you are viewing."
+        "text": "The “Near me” button uses your location only with your permission. Your browser works out the distances; we do not receive or store your coordinates. Map images load from the OpenFreeMap servers, so they can see which part of the map you are viewing."
       }
     }
   }

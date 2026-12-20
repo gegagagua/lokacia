@@ -7,6 +7,7 @@ import type { PlaceCategory, PlacePinDto } from '@lokacia/contracts/core';
 import { toAppLocale } from '@lokacia/contracts/format';
 import Link, { useLocalizedPath } from '@/i18n/link';
 import { apiFetch } from '@/lib/api-client';
+import { LocateIcon } from './pin-icon';
 import { currentPosition, distanceM, distanceParts, PositionError, type LatLng } from '@/lib/geo';
 import { money, photoSize } from '@/lib/when';
 
@@ -16,7 +17,7 @@ const STEP = 8;
 type State = { at: 'idle' } | { at: 'busy' } | { at: 'error'; reason: 'denied' | 'unavailable' | 'network' } | { at: 'ready'; me: LatLng; pins: (PlacePinDto & { m: number })[] };
 
 /** Asks for the visitor's position on a tap, then lists our places from the nearest. The position stays in the browser. */
-export function Nearby({ category, children }: { category?: PlaceCategory; children?: React.ReactNode }) {
+export function Nearby({ category }: { category?: PlaceCategory }) {
   const t = useTranslations('site.nearby');
   const [state, setState] = React.useState<State>({ at: 'idle' });
   const find = async () => {
@@ -31,35 +32,17 @@ export function Nearby({ category, children }: { category?: PlaceCategory; child
   };
   if (state.at === 'ready') return <Results me={state.me} pins={state.pins} onAgain={find} />;
   return (
-    <div className={children ? 'grid items-center gap-8 md:grid-cols-2 md:gap-16' : ''}>
-      <div>
-        {children && (
-          <>
-            <h2 className="max-w-[18ch] text-[30px] leading-[1.2] md:text-[40px]">{t('title')}</h2>
-            <p className="mt-3 max-w-[46ch] text-[17px] text-muted">{t('lead')}</p>
-          </>
-        )}
-        <button type="button" onClick={find} disabled={state.at === 'busy'} aria-busy={state.at === 'busy'} className={`btn ${children ? 'btn-primary mt-6 max-sm:w-full' : 'btn-quiet'}`}>
-          <PinIcon />
-          {state.at === 'busy' ? t('locating') : t('button')}
-        </button>
-        <p role="alert" className={state.at === 'error' ? 'mt-4 max-w-[50ch] font-bold' : ''}>
-          {state.at === 'error' && t(state.reason)}
-        </p>
-        {children && <p className="mt-3 max-w-[46ch] text-[14px] text-muted">{t('privacy')}</p>}
-      </div>
-      {children}
+    <div>
+      <button type="button" onClick={find} disabled={state.at === 'busy'} aria-busy={state.at === 'busy'} className="btn btn-quiet">
+        <LocateIcon />
+        {state.at === 'busy' ? t('locating') : t('button')}
+      </button>
+      <p role="alert" className={state.at === 'error' ? 'mt-4 max-w-[50ch] font-bold' : ''}>
+        {state.at === 'error' && t(state.reason)}
+      </p>
     </div>
   );
 }
-
-const PinIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden fill="none" stroke="currentColor" strokeWidth="2">
-    <circle cx="9" cy="9" r="5.2" />
-    <circle cx="9" cy="9" r="1.6" fill="currentColor" stroke="none" />
-    <path d="M9 0v3.8M9 14.2V18M0 9h3.8M14.2 9H18" />
-  </svg>
-);
 
 function Results({ me, pins, onAgain }: { me: LatLng; pins: (PlacePinDto & { m: number })[]; onAgain: () => void }) {
   const t = useTranslations('site.nearby');
@@ -82,7 +65,7 @@ function Results({ me, pins, onAgain }: { me: LatLng; pins: (PlacePinDto & { m: 
           {pins.length ? t('found') : t('empty')}
         </h2>
         <button type="button" onClick={onAgain} className="btn btn-quiet min-h-11 px-4 text-[15px]">
-          <PinIcon />
+          <LocateIcon />
           {t('again')}
         </button>
       </div>

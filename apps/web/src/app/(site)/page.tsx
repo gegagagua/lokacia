@@ -2,14 +2,15 @@ import { getTranslations } from 'next-intl/server';
 import { PLACE_PLAN_INFO, PLACE_PLANS } from '@lokacia/contracts/core';
 import { JsonLd, pageMetadata } from '@/components/portal/seo';
 import { Board, type BoardKind } from '@/components/site/boards';
+import { CityHero } from '@/components/site/city-hero';
 import { Faq } from '@/components/site/faq';
 import { NamePlate } from '@/components/site/name-plate';
-import { Nearby } from '@/components/site/nearby';
-import { Phone } from '@/components/site/phone';
 import { Pricing } from '@/components/site/pricing';
-import { StreetMap } from '@/components/site/street-map';
+import { Story } from '@/components/site/story';
 import Link from '@/i18n/link';
 import { ClientMessages } from '@/i18n/messages-provider';
+import { withBase } from '@/lib/base-path';
+import { listPins } from '@/lib/places';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 
 export async function generateMetadata() {
@@ -37,33 +38,9 @@ export default async function Home() {
   const [t, m] = await Promise.all([getTranslations('site'), getTranslations('site.meta')]);
   return (
     <>
-      <section className="overflow-hidden">
-        <div className="container-page grid pt-10 md:pt-16 lg:grid-cols-[1fr_320px] lg:gap-x-16">
-          <div className="lg:pb-24">
-            <h1 className="max-w-[13ch] text-[44px] leading-[1.06] tracking-tight sm:text-[60px] xl:text-[76px]">{t('hero.title')}</h1>
-            <p className="mb-8 mt-5 max-w-[44ch] text-[18px] text-muted md:mb-12 md:text-[21px] md:leading-[1.55]">{t('hero.lead')}</p>
-            {/* on wide screens the plate runs behind the phone, like a sign on the wall behind it */}
-            <div className="lg:-mr-[384px]">
-              <ClientMessages only={['site.hero']}>
-                <NamePlate className="lg:pr-[424px] lg:[&>p:first-of-type]:text-[clamp(34px,3.7vw,48px)]" />
-              </ClientMessages>
-            </div>
-          </div>
-          <div className="relative z-10 -mb-6 mt-12 lg:mb-[-40px] lg:mt-2">
-            <Phone />
-          </div>
-        </div>
-      </section>
-
-      <section className="relative z-20 border-y border-border bg-surface">
-        <div className="container-page py-14 md:py-20">
-          <ClientMessages only={['site.nearby', 'site.categories', 'site.places']}>
-            <Nearby>
-              <StreetMap />
-            </Nearby>
-          </ClientMessages>
-        </div>
-      </section>
+      <ClientMessages only={['site.city', 'site.nearby', 'site.categories', 'site.places']}>
+        <CityHero initial={await listPins()} />
+      </ClientMessages>
 
       <section className="container-page py-16 md:py-24">
         <h2 className="max-w-[24ch] text-[30px] leading-[1.2] md:text-[44px]">{t('boards.title')}</h2>
@@ -83,47 +60,36 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-surface-2">
-        <div className="container-page py-16 md:py-24">
-          <h2 className="text-[30px] leading-[1.2] md:text-[44px]">{t('steps.title')}</h2>
-          {/* three doors on one street */}
-          <ol className="mt-10 grid gap-8 max-md:border-l-2 max-md:border-border-strong max-md:pl-8 md:grid-cols-3 md:gap-10 md:border-t-2 md:border-border-strong">
-            {[0, 1, 2].map((i) => (
-              <li key={i} className="relative md:pt-10">
-                <span aria-hidden className="house-number absolute max-md:-left-[55px] max-md:top-0 md:-top-[19px] md:left-0">
-                  {i + 1}
-                </span>
-                <h3 className="text-[21px]">{t(`steps.items.${i}.title`)}</h3>
-                <p className="mt-1 max-w-[42ch] text-muted">{t(`steps.items.${i}.text`)}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
+      <Story />
+
+      <section className="container-page py-16 md:py-24">
+        <h2 className="text-[30px] leading-[1.2] md:text-[44px]">{t('steps.title')}</h2>
+        <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-12">
+          {[0, 1, 2].map((i) => (
+            <li key={i} className="border-t border-border-strong pt-5">
+              <span aria-hidden className="text-[44px] leading-none text-accent tabular">
+                {i + 1}
+              </span>
+              <h3 className="mt-4 text-[21px]">{t(`steps.items.${i}.title`)}</h3>
+              <p className="mt-1 max-w-[42ch] text-muted">{t(`steps.items.${i}.text`)}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <section className="border-b border-border bg-surface">
-        <div className="container-page grid items-center gap-8 py-16 md:grid-cols-2 md:gap-16 md:py-20">
-          <div>
-            <h2 className="text-[30px] leading-[1.2] md:text-[36px]">{t('sms.title')}</h2>
-            <p className="mt-4 max-w-[50ch] text-[17px] text-muted">{t('sms.text')}</p>
-          </div>
-          <figure className="md:justify-self-end">
-            <blockquote className="max-w-[360px] rounded-[22px] rounded-bl-[6px] bg-surface-3 px-5 py-4 text-[17px]">{t('sms.sample')}</blockquote>
-            <figcaption className="mt-2 text-[14px] text-muted">{t('sms.sampleLabel')}</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <Pricing />
+      <div className="border-t border-border">
+        <Pricing />
+      </div>
       <div className="border-t border-border">
         <Faq />
       </div>
-      <section className="container-page pb-20">
-        <div className="plate flex flex-col items-start gap-6 px-7 py-9 md:flex-row md:items-center md:justify-between md:px-12 md:py-12">
-          <h2 className="max-w-[22ch] text-[26px] leading-[1.25] md:text-[36px]">{t('final.title')}</h2>
-          <Link href="/panel/new" prefetch={false} className="btn btn-accent shrink-0">
-            {t('nav.create')}
-          </Link>
+      <section className="relative isolate overflow-hidden bg-[#0e0f1a]">
+        {/* eslint-disable-next-line @next/next/no-img-element -- a fixed picture, already the right size */}
+        <img src={withBase('/city/dark.webp')} alt="" width={1440} height={960} loading="lazy" className="city-back absolute inset-0 -z-10 h-full w-full object-cover opacity-70" />
+        <div className="container-page py-20 md:py-32">
+          <ClientMessages only={['site.hero']}>
+            <NamePlate title={t('final.title')} />
+          </ClientMessages>
         </div>
       </section>
       <JsonLd

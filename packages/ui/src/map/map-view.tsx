@@ -5,6 +5,7 @@ import type { GeoJSONSource, Map as MlMap, Marker as MlMarker } from 'maplibre-g
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './map.css';
 import { cn } from '../lib/cn';
+import { isDark, loadMapLibre } from './load';
 import { mapStyle, TBILISI_CENTER } from './style';
 
 export type MapPoint = { id: string; lat: number; lng: number; label?: string; vip?: boolean; href?: string; title?: string };
@@ -38,12 +39,6 @@ export type MapViewProps = {
 
 const POI_COLOR: Record<string, string> = { competitor: '#B4492F', transport: '#2F5FB8', school: '#1E4A42', business_center: '#17201D', parking: '#8A968F', bank: '#8A968F' };
 
-function isDark() {
-  if (typeof document === 'undefined') return false;
-  const t = document.documentElement.dataset.theme;
-  return t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-}
-
 function circlePolygon(lat: number, lng: number, radiusM: number, steps = 64): GeoJSON.Feature {
   const coords: [number, number][] = [];
   for (let i = 0; i <= steps; i++) {
@@ -69,19 +64,17 @@ export function MapView(props: MapViewProps) {
 
   React.useEffect(() => {
     let cancelled = false;
-    void import('maplibre-gl').then((ml) => {
+    void loadMapLibre().then((ml) => {
       if (cancelled || !el.current) return;
       lib.current = ml;
-      // MapLibre v6 module worker must be served from public/ (see scripts/copy-maplibre-worker.mjs).
-      if (!ml.getWorkerUrl?.()?.includes('/maplibre/')) ml.setWorkerUrl(`${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/maplibre/maplibre-gl-worker.mjs`);
-      const m = new ml.Map({ container: el.current, style: mapStyle({ dark: isDark(), maptilerKey }), center: center ?? TBILISI_CENTER, zoom, attributionControl: { compact: true }, cooperativeGestures: false });
+      const m = new ml.Map({ container: el.current, style: mapStyle({ dark: isDark(), maptilerKey, locale: document.documentElement.lang }), center: center ?? TBILISI_CENTER, zoom, attributionControl: { compact: true }, cooperativeGestures: false });
       m.addControl(new ml.NavigationControl({ showCompass: false }), 'top-right');
       const dark = isDark();
       m.on('load', () => {
         m.addSource('points', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, cluster: true, clusterRadius: 44, clusterMaxZoom: 14 });
-        m.addLayer({ id: 'clusters', type: 'circle', source: 'points', filter: ['has', 'point_count'], paint: { 'circle-color': dark ? '#7FA6FF' : '#123F9C', 'circle-radius': ['step', ['get', 'point_count'], 18, 20, 24, 100, 32], 'circle-stroke-color': dark ? 'rgba(127,166,255,0.28)' : 'rgba(18,63,156,0.22)', 'circle-stroke-width': 7 } });
-        m.addLayer({ id: 'cluster-count', type: 'symbol', source: 'points', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-size': 13, 'text-font': ['Open Sans Semibold'] }, paint: { 'text-color': dark ? '#06120E' : '#FFFFFF' } });
-        m.addLayer({ id: 'point', type: 'circle', source: 'points', filter: ['!', ['has', 'point_count']], paint: { 'circle-color': ['case', ['get', 'vip'], dark ? '#F0BD3A' : '#E2AA1C', dark ? '#7FA6FF' : '#123F9C'], 'circle-radius': 7, 'circle-stroke-color': dark ? '#111A17' : '#FFFFFF', 'circle-stroke-width': 2.5 } });
+        m.addLayer({ id: 'clusters', type: 'circle', source: 'points', filter: ['has', 'point_count'], paint: { 'circle-color': dark ? '#FF5C7C' : '#CF1F47', 'circle-radius': ['step', ['get', 'point_count'], 18, 20, 24, 100, 32], 'circle-stroke-color': dark ? 'rgba(255,92,124,0.28)' : 'rgba(207,31,71,0.22)', 'circle-stroke-width': 7 } });
+        m.addLayer({ id: 'cluster-count', type: 'symbol', source: 'points', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-size': 13, 'text-font': ['Noto Sans Bold'] }, paint: { 'text-color': dark ? '#21050D' : '#FFFFFF' } });
+        m.addLayer({ id: 'point', type: 'circle', source: 'points', filter: ['!', ['has', 'point_count']], paint: { 'circle-color': ['case', ['get', 'vip'], dark ? '#F0BD3A' : '#E2AA1C', dark ? '#FF5C7C' : '#CF1F47'], 'circle-radius': 7, 'circle-stroke-color': dark ? '#111A17' : '#FFFFFF', 'circle-stroke-width': 2.5 } });
         m.on('click', 'point', (e) => {
           const id = e.features?.[0]?.properties?.id as string | undefined;
           if (id) cb.current.onPointClick?.(id);
@@ -239,7 +232,7 @@ export function MapView(props: MapViewProps) {
         'clusters',
       );
       m.addLayer({ id: 'polys-line', type: 'line', source: 'polys', paint: { 'line-color': '#17201D', 'line-width': 1, 'line-opacity': 0.6 } }, 'clusters');
-      m.addLayer({ id: 'polys-label', type: 'symbol', source: 'polys', layout: { 'text-field': ['get', 'name'], 'text-size': 12, 'text-font': ['Open Sans Semibold'] }, paint: { 'text-color': '#17201D', 'text-halo-color': '#EDF0EB', 'text-halo-width': 1.5 } });
+      m.addLayer({ id: 'polys-label', type: 'symbol', source: 'polys', layout: { 'text-field': ['get', 'name'], 'text-size': 12, 'text-font': ['Noto Sans Bold'] }, paint: { 'text-color': '#17201D', 'text-halo-color': '#EDF0EB', 'text-halo-width': 1.5 } });
       let hovered: string | number | undefined;
       m.on('mousemove', 'polys-fill', (e) => {
         if (hovered !== undefined) m.setFeatureState({ source: 'polys', id: hovered }, { hover: false });
