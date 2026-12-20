@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-20 — Booking platform
+- Business page at `lokacia.ge/<name>`: services and prices, hours, map, entrance, parking, online booking; printable QR sign.
+- Three ways to book: person and hour (salon), several seats by the hour (internet cafe), nights (private house).
+- Owner panel for the phone: calendar, manual entries, customers, services, page, plan. Admin list with plan granting.
+- SMS through Sendivos: confirmation, reminder, cancel link, notice to the owner. Plans paid through Dodo Payments.
+- "Near me": nearest places with distance and map.
+- New brand (address plate), home page, pages per business type, Georgian, English and Russian.
+- Earlier commercial-space portal switched off behind `LEGACY_PORTAL`.
+
 ## 2026-09-17 — v1.0 build + v2.0 web features
 - Phase 0: pnpm/Turborepo monorepo, TS strict, shared config, docker-compose, CI, check:ka, Drizzle schema for v1+v2 with Postgres RLS, rich Georgian demo seed.
 - Phase 1: design tokens (light/dark, WCAG-tested), full component library with Storybook 10 + axe (0 violations), SpacePlan, MapView with pin-drop, favicons.

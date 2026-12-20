@@ -1,0 +1,306 @@
+{
+  "meta": {
+    "title": "Online booking and a business page in one link",
+    "description": "Create a page for your business in 5 minutes: prices, address, online booking and SMS reminders. For salons, internet cafes and private cottages by the day."
+  },
+  "nav": {
+    "places": "Places",
+    "forSalon": "For salons",
+    "forCafe": "For internet cafes",
+    "forCottage": "For cottages",
+    "pricing": "Pricing",
+    "login": "Log in",
+    "panel": "My panel",
+    "create": "Create a page",
+    "menu": "Menu",
+    "home": "Home page",
+    "main": "Main navigation",
+    "language": "Language",
+    "skip": "Skip to main content"
+  },
+  "hero": {
+    "title": "Your place in one link",
+    "lead": "Clients see the price, pick a time and book themselves. The address and a reminder arrive by SMS.",
+    "label": "Business name",
+    "placeholder": "your-business",
+    "inputHint": "For example: Niavi Salon",
+    "cta": "Create a page",
+    "note": "14 days free, no card needed"
+  },
+  "boards": {
+    "title": "Booking that fits how your business works",
+    "example": "Example",
+    "free": "Free",
+    "busy": "Taken",
+    "salon": {
+      "tab": "Salon",
+      "title": "A stylist and a time",
+      "text": "The client picks a service and a stylist, then a free time. Two people can never take the same slot.",
+      "people": {
+        "0": "Nino",
+        "1": "Mariam",
+        "2": "Ana"
+      }
+    },
+    "cafe": {
+      "tab": "Internet cafe",
+      "title": "Several computers at once",
+      "text": "Friends reserve seats together, for as many hours as they like. Night hours work too.",
+      "seat": "Seat {n}",
+      "summary": "3 seats, 22:00 to 02:00"
+    },
+    "cottage": {
+      "tab": "Cottage",
+      "title": "A private house by the day",
+      "text": "Guests see free nights and the total price. You set the check-in and check-out hours.",
+      "summary": "3 nights, 1,350 ₾"
+    },
+    "more": "See it for salons",
+    "link": {
+      "salon": "What salons get",
+      "cafe": "What internet cafes get",
+      "cottage": "What cottage owners get"
+    }
+  },
+  "steps": {
+    "title": "It takes 5 minutes to start",
+    "items": {
+      "0": {
+        "title": "Fill in the page",
+        "text": "Name, address, services and prices. A phone is enough."
+      },
+      "1": {
+        "title": "Share the link",
+        "text": "Put it on Instagram and Facebook, and stick the QR code at the entrance."
+      },
+      "2": {
+        "title": "Receive bookings",
+        "text": "You get an SMS for each new booking and the client gets a reminder."
+      }
+    }
+  },
+  "sms": {
+    "title": "Clients will not forget the place or the time",
+    "text": "The SMS has a link to the map, the entrance, parking and a cancel button. If they cannot come, the time opens up for someone else.",
+    "sample": "Niavi Salon: reminder, we expect you on 25 Dec, 15:00. lokacia.ge/…",
+    "sampleLabel": "Example reminder (sent in Georgian)"
+  },
+  "pricing": {
+    "title": "Pricing",
+    "lead": "Everything is free for the first 14 days. Then you decide whether to continue.",
+    "month": "per month",
+    "start": "Start free",
+    "noRenew": "Your card is never charged automatically. You pay when you want to continue.",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "for": "A page on the web",
+        "items": {
+          "0": "A page with your own link",
+          "1": "Prices, photos, map",
+          "2": "QR code",
+          "3": "A call button instead of booking"
+        }
+      },
+      "standard": {
+        "name": "Standard",
+        "for": "For a small team",
+        "items": {
+          "0": "Online booking",
+          "1": "{sms} SMS a month",
+          "2": "{resources} stylists, houses or seats",
+          "3": "Client list and calendar"
+        }
+      },
+      "business": {
+        "name": "Business",
+        "for": "For internet cafes and large salons",
+        "items": {
+          "0": "Everything in Standard",
+          "1": "{sms} SMS a month",
+          "2": "Up to {resources} stylists, houses or seats"
+        }
+      }
+    }
+  },
+  "faq": {
+    "title": "Common questions",
+    "items": {
+      "0": {
+        "q": "Do clients need an account?",
+        "a": "No. They enter a name and phone number, the rest arrives by SMS."
+      },
+      "1": {
+        "q": "Where do I enter a booking made by phone?",
+        "a": "In the same calendar. A time you add by hand can no longer be taken on the site."
+      },
+      "2": {
+        "q": "What happens after the 14-day trial?",
+        "a": "Your page stays online for free with prices, a map and a call button. Online booking and SMS switch on when you choose a plan."
+      },
+      "3": {
+        "q": "Can I list an apartment?",
+        "a": "No. The cottage section is only for private houses rented by the day."
+      }
+    }
+  },
+  "final": {
+    "title": "Your plate is ready. It only needs a name"
+  },
+  "footer": {
+    "owners": "For businesses",
+    "clients": "For clients",
+    "company": "Lokacia",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "tagline": "A business page with online booking"
+  },
+  "categories": {
+    "salon": "Beauty salon",
+    "barber": "Barbershop",
+    "internet_cafe": "Internet cafe",
+    "cottage": "Cottage by the day",
+    "sport": "Sport",
+    "rental": "Rental",
+    "studio": "Studio",
+    "medical": "Medical",
+    "auto": "Car service",
+    "education": "Education",
+    "other": "Other"
+  },
+  "categoriesPlural": {
+    "salon": "Beauty salons",
+    "barber": "Barbershops",
+    "internet_cafe": "Internet cafes",
+    "cottage": "Cottages by the day",
+    "sport": "Sport",
+    "rental": "Rentals",
+    "studio": "Studios",
+    "medical": "Medical",
+    "auto": "Car services",
+    "education": "Education",
+    "other": "Other"
+  },
+  "places": {
+    "title": "Places with online booking",
+    "lead": "Pick a place, see the price and book without a call.",
+    "categoryLead": "{category}: prices, address and free times. Book online without a call.",
+    "all": "All",
+    "from": "from {price}",
+    "empty": "No places in this category yet",
+    "emptyText": "If you run one, your page will be the first here."
+  },
+  "owners": {
+    "example": "What the client sees",
+    "demo": "See an example",
+    "salon": {
+      "title": "Online booking for beauty salons",
+      "description": "A salon page with prices, stylists and free hours. Clients book themselves and get an SMS reminder. 14 days free.",
+      "lead": "You do not have to answer the phone mid-blow-dry. Clients choose the time themselves.",
+      "points": {
+        "0": {
+          "title": "A calendar for each stylist",
+          "text": "Link each service to the stylists who do it. Clients see only their free times."
+        },
+        "1": {
+          "title": "Different durations",
+          "text": "A haircut takes an hour, colouring takes three. The calendar accounts for it."
+        },
+        "2": {
+          "title": "See who did not show up",
+          "text": "The client list shows visits and no-shows, so you know next time."
+        }
+      }
+    },
+    "barber": {
+      "title": "Online booking for barbershops",
+      "description": "A barbershop page with prices and free hours. Clients pick a barber and book themselves. 14 days free.",
+      "lead": "A link in your Instagram profile and chairs booked ahead.",
+      "points": {
+        "0": {
+          "title": "Clients book their own barber",
+          "text": "Or they choose \"anyone\" and get the first free time."
+        },
+        "1": {
+          "title": "Bookings at night too",
+          "text": "Many clients remember in the evening. The page works when you are closed."
+        },
+        "2": {
+          "title": "A break in one tap",
+          "text": "Close an hour in the calendar and it disappears from the site."
+        }
+      }
+    },
+    "internet_cafe": {
+      "title": "Seat booking for internet cafes",
+      "description": "An internet cafe page: hourly price, free computers and group bookings. Works for night hours too. 14 days free.",
+      "lead": "Players reserve seats for the whole team in advance and stop calling to ask \"is it free?\".",
+      "points": {
+        "0": {
+          "title": "Up to 10 seats in one booking",
+          "text": "The team sits together: either every seat is reserved or none."
+        },
+        "1": {
+          "title": "Hourly price, all night",
+          "text": "A booking can run past midnight if you are open. The site works out the total."
+        },
+        "2": {
+          "title": "Computers and consoles apart",
+          "text": "Each zone has its own price and its own seats."
+        }
+      }
+    },
+    "cottage": {
+      "title": "Bookings for private cottages by the day",
+      "description": "A page for your private house with free nights, photos and a price. Guests book themselves. Private houses only, no apartments. 14 days free.",
+      "lead": "A private house by the day: guests see the free nights and book themselves. We do not accept apartments.",
+      "points": {
+        "0": {
+          "title": "No double bookings",
+          "text": "One house has one guest per night, even when two people press the button together."
+        },
+        "1": {
+          "title": "Several houses on one page",
+          "text": "Each house has its own price, minimum stay and calendar."
+        },
+        "2": {
+          "title": "Guests will find the way",
+          "text": "The map, the gate and the parking are in the SMS link. No more \"where do I turn?\" calls."
+        }
+      }
+    }
+  },
+  "errors": {
+    "notFoundTitle": "There is no such address",
+    "notFoundText": "Check the link. The business may have changed its address.",
+    "home": "Go to the home page",
+    "errorTitle": "The page did not open",
+    "errorText": "Try again. If it still does not open, come back in a little while.",
+    "retry": "Try again"
+  },
+  "nearby": {
+    "title": "What is near you?",
+    "lead": "See the nearest salon, internet cafe or cottage, how far it is and what it costs.",
+    "button": "Near me",
+    "locating": "Searching…",
+    "denied": "Location access is off. Turn it on in your browser settings and try again.",
+    "unavailable": "We could not find your position. Turn on GPS and try again.",
+    "network": "The places did not load. Try again.",
+    "privacy": "Your phone will ask for permission. We never receive your coordinates.",
+    "found": "Nearest places",
+    "empty": "No places here yet",
+    "emptyText": "We are adding new places step by step. Check back later.",
+    "again": "Refresh",
+    "more": "Show more",
+    "map": "Map: you and the nearest places",
+    "m": "{n} m",
+    "km": "{n} km"
+  },
+  "phone": {
+    "caption": "Example: a client picks a service, a stylist, a day and a time on a salon page",
+    "name": "Niavi Salon",
+    "address": "33 Chavchavadze Ave",
+    "service": "Haircut",
+    "sms": "You are booked: 25 Dec, 15:00, Nino. Address and cancelling: lokacia.ge/…"
+  }
+}

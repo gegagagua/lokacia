@@ -1,0 +1,49 @@
+{
+  "updated": "Updated on 20 December 2026",
+  "terms": {
+    "title": "Terms of use",
+    "sections": {
+      "0": {
+        "title": "What lokacia.ge is",
+        "text": "lokacia.ge gives a business a public page and online booking. The service itself is provided by the business, which is responsible for its quality, price and delivery."
+      },
+      "1": {
+        "title": "Booking and cancelling",
+        "text": "Enter your own name and phone number when booking. You can cancel with the link in the SMS until the start time. You pay for the service at the place. The site does not take money from clients."
+      },
+      "2": {
+        "title": "What businesses must do",
+        "text": "A page must show the correct name, address and prices, and your own photos. The cottage section accepts only private houses by the day, not apartments. We close pages that break this rule."
+      },
+      "3": {
+        "title": "Plans and payment",
+        "text": "The first 14 days are free. A plan is paid in advance for the months you choose and does not renew automatically. Payments are processed by Dodo Payments. When a plan ends the page stays, and online booking and SMS switch off."
+      }
+    }
+  },
+  "privacy": {
+    "title": "Privacy",
+    "sections": {
+      "0": {
+        "title": "What we store",
+        "text": "For clients we store the name, phone number, booking time and the note if you wrote one. For business owners we store the phone number and the page details."
+      },
+      "1": {
+        "title": "Who sees it",
+        "text": "Only the business you booked with sees your booking. Your number is passed to the Sendivos service to send the SMS. We do not sell data."
+      },
+      "2": {
+        "title": "Cookies",
+        "text": "We use only the cookies we need: for logging in, language and colour mode. There are no advertising cookies."
+      },
+      "3": {
+        "title": "Your rights",
+        "text": "You can ask to see, correct or delete your data. Contact the business you booked with, using the phone number on its page."
+      },
+      "4": {
+        "title": "Location",
+        "text": "The “Near me” button uses your location only with your permission. Your browser works out the distances; we do not receive or store your coordinates. Map images load from the OpenStreetMap servers, so they can see which part of the map you are viewing."
+      }
+    }
+  }
+}

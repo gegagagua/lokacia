@@ -25,6 +25,7 @@ jobs:
       JWT_REFRESH_SECRET: ci_refresh_secret_123
       IP_HASH_SALT: ci_ip_salt
       PAYMENTS_WEBHOOK_SECRET: ci_webhook_secret
+      LEGACY_PORTAL: 'true' # the k6 scripts still measure the earlier search
       API_URL: http://localhost:4000
       APP_URL: http://localhost:3100
     steps:
@@ -34,7 +35,7 @@ jobs:
         with: { node-version: 24, cache: pnpm }
       - run: PGPASSWORD=postgres psql -h localhost -U postgres -d lokacia -f infra/postgres/init.sql
       - run: pnpm i --frozen-lockfile
-      - run: pnpm db:migrate && pnpm db:seed
+      - run: pnpm db:migrate && pnpm db:seed && pnpm --filter @lokacia/db seed:places
       - run: pnpm turbo run build --filter=@lokacia/api... --filter=@lokacia/web...
       - name: Start API + web (production mode)
         run: |
@@ -43,9 +44,7 @@ jobs:
           npx --yes wait-on -t 120000 http://localhost:4000/v1/health http://localhost:3100/
       - name: Lighthouse CI (mobile)
         run: |
-          SLUG=$(curl -fsS 'http://localhost:4000/v1/listings?limit=1' | node -e "process.stdin.on('data',d=>console.log(JSON.parse(d).items[0].slug))")
-          npx --yes @lhci/cli@0.15.x autorun --config=infra/lighthouse/lighthouserc.json \
-            --collect.url=http://localhost:3100/ --collect.url=http://localhost:3100/search --collect.url=http://localhost:3100/listings/$SLUG
+          npx --yes @lhci/cli@0.15.x autorun --config=infra/lighthouse/lighthouserc.json
         env:
           LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
       - name: k6 smoke (search + listing thresholds)

@@ -15,3 +15,5 @@ tsconfig.tsbuildinfo
 next-env.d.ts
 /storage-test/
 apps/*/public/maplibre/
+.next-prod
+/.deploy/

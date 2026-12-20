@@ -1,9 +1,13 @@
 import 'server-only';
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/site';
+import { categoryPath, OWNER_PAGES } from '@/lib/categories';
+import { listPlaces } from '@/lib/places';
 import { isLocale, languageAlternates, localizePath, type Locale } from '@/i18n/locale';
 
 const API_URL = process.env.API_URL ?? 'http://localhost:4000';
+/** The earlier portal's pages are listed only while they are served. */
+const LEGACY = process.env.LEGACY_PORTAL === 'true';
 export const LISTINGS_PER_SITEMAP = 10_000;
 
 async function get<T>(path: string, fallback: T): Promise<T> {
@@ -17,9 +21,10 @@ async function get<T>(path: string, fallback: T): Promise<T> {
 
 /** Child sitemap ids (ka, unprefixed); `/sitemap.xml` is the index pointing at `/sitemaps/<id>.xml`. */
 export async function sitemapIds(): Promise<string[]> {
+  if (!LEGACY) return ['static', 'places'];
   const { total } = await get<{ total: number }>('/v1/seo/sitemap/listings?page=0&size=1', { total: 0 });
   const chunks = Math.max(1, Math.ceil(total / LISTINGS_PER_SITEMAP));
-  return ['static', 'business-types', 'districts', 'combos', ...Array.from({ length: chunks }, (_, i) => `listings-${i}`)];
+  return ['static', 'places', 'business-types', 'districts', 'combos', ...Array.from({ length: chunks }, (_, i) => `listings-${i}`)];
 }
 
 /**
@@ -46,12 +51,18 @@ type EntryInput = Omit<SitemapEntry, 'url' | 'alternates'> & { path: string };
 async function entryInputs(id: string): Promise<EntryInput[]> {
   const now = new Date();
   if (id === 'static') {
-    const pages = ['/', '/search', '/map', '/demand', '/services', '/projects', '/brokers', '/pricing', '/reports', '/pages/about', '/pages/terms', '/pages/privacy'];
-    return pages.map((p) => ({ path: p, lastModified: now, changeFrequency: p === '/' || p === '/search' ? 'hourly' : 'daily', priority: p === '/' ? 1 : 0.7 }));
+    const places = await listPlaces();
+    const used = [...new Set(places.map((p) => p.category))];
+    const own = ['/', ...OWNER_PAGES.map((c) => `/for/${categoryPath(c)}`), ...(places.length ? ['/places', ...used.map((c) => `/places/${categoryPath(c)}`)] : []), '/pages/terms', '/pages/privacy'];
+    const legacy = LEGACY ? ['/search', '/map', '/demand', '/services', '/projects', '/brokers', '/pricing', '/reports'] : [];
+    return [...own, ...legacy].map((p) => ({ path: p }));
+  }
+  if (id === 'places') {
+    return (await listPlaces(undefined, 60)).map((p) => ({ path: `/${p.slug}`, lastModified: new Date(p.updatedAt) }));
   }
   if (id === 'business-types') {
     const types = await get<{ slug: string }[]>('/v1/taxonomy/business-types', []);
-    return types.map((t) => ({ path: `/${t.slug}`, lastModified: now, changeFrequency: 'daily', priority: 0.8 }));
+    return types.map((t) => ({ path: `/spaces/${t.slug}`, lastModified: now, changeFrequency: 'daily', priority: 0.8 }));
   }
   if (id === 'districts') {
     const [districts, projects, providers] = await Promise.all([

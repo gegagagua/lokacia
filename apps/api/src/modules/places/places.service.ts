@@ -1,9 +1,9 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
-import { and, asc, businessTypes, desc, eq, gt, gte, ilike, inArray, isNull, lt, ne, newId, or, placeBookings, placeOrders, placeResources, places, placeServices, placeSms, sql, users, type Tx } from '@lokacia/db';
+import { and, asc, businessTypes, desc, eq, gt, gte, ilike, inArray, isNotNull, isNull, lt, ne, newId, or, placeBookings, placeOrders, placeResources, places, placeServices, placeSms, sql, users, type Tx } from '@lokacia/db';
 import {
   addDays, computeNights, computeSlots, type Night, type nightsQuerySchema, PLACE_PLAN_INFO, type PlacePlan, stayRange, tbilisiDate, tbilisiInstant, TRIAL_DAYS, TRIAL_MAX_RESOURCES, type adminPlacePlanSchema, type AdminPlaceRow, type bookingCreateSchema, type bookingManualSchema,
-  type BookingPublicDto, type BookingStatus, type PlaceBookingDto, type PlaceCardDto, type PlaceCategory, type placeCheckoutSchema, type placeCreateSchema, type PlaceCustomerDto, type PlaceOwnerDto, type PlacePublicDto,
+  type BookingPublicDto, type BookingStatus, type PlaceBookingDto, type PlaceCardDto, PlacePinDto, type PlaceCategory, type placeCheckoutSchema, type placeCreateSchema, type PlaceCustomerDto, type PlaceOwnerDto, type PlacePublicDto,
   type placeResourceSchema, type placeServiceSchema, type placeUpdateSchema, type Slot, type slotsQuerySchema,
 } from '@lokacia/contracts';
 import type { z } from 'zod';
@@ -51,6 +51,16 @@ export class PlacesService {
       .orderBy(desc(places.createdAt))
       .limit(q.limit);
     return rows.map(({ p, fromMinor }) => ({ id: p.id, slug: p.slug, name: p.name, category: p.category, address: p.address, photo: p.photos[0] ?? null, fromMinor, updatedAt: p.updatedAt.toISOString() }));
+  }
+
+  async pins(): Promise<PlacePinDto[]> {
+    const rows = await this.dbs.db
+      .select({ id: places.id, slug: places.slug, name: places.name, category: places.category, address: places.address, photos: places.photos, lat: places.lat, lng: places.lng, fromMinor: sql<number | null>`(select min(ps.price_minor) from place_services ps where ps.place_id = ${places.id} and ps.active and ps.deleted_at is null)` })
+      .from(places)
+      .where(and(eq(places.active, true), isNull(places.deletedAt), isNotNull(places.lat), isNotNull(places.lng)))
+      .orderBy(desc(places.createdAt))
+      .limit(5000);
+    return rows.map(({ photos, lat, lng, ...r }) => ({ ...r, photo: photos[0] ?? null, lat: lat!, lng: lng! }));
   }
 
   private async publicPlace(slug: string) {
@@ -191,9 +201,14 @@ export class PlacesService {
   /** All or nothing. Returns null when a resource is already taken for that time. */
   private async insertBookings(values: (typeof placeBookings.$inferInsert)[]) {
     try {
-      return await this.dbs.db.insert(placeBookings).values(values).returning();
+      // One writer per place at a time. Simultaneous inserts for the same hour would otherwise wait on each other in the
+      // exclusion index, and Postgres resolves such a knot only one request per second.
+      return await this.dbs.db.transaction(async (tx) => {
+        await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`book:${values[0]!.placeId}`}, 0))`);
+        return tx.insert(placeBookings).values(values).returning();
+      });
     } catch (e) {
-      // 40P01: two multi-seat bookings waiting on each other; Postgres cancels one, which then looks again
+      // 40P01 (deadlock) should not happen with the lock above; if it does, look again
       if (pgCode(e) === EXCLUSION || pgCode(e) === '40P01') return null;
       throw e;
     }
@@ -286,7 +301,8 @@ export class PlacesService {
     const { resources, services, ...fields } = input;
     const existing = await this.dbs.db.select({ trialEndsAt: places.trialEndsAt, deletedAt: places.deletedAt }).from(places).where(eq(places.ownerId, user.id)).orderBy(asc(places.createdAt));
     // deleted ones count for the trial (one per account) but not for the limit
-    if (existing.filter((p) => !p.deletedAt).length >= MAX_PLACES_PER_USER) throw problems.conflict(`ერთ ანგარიშზე მაქსიმუმ ${MAX_PLACES_PER_USER} ადგილია`);
+    // the admin adds places for other people
+    if (user.role !== 'admin' && existing.filter((p) => !p.deletedAt).length >= MAX_PLACES_PER_USER) throw problems.conflict(`ერთ ანგარიშზე მაქსიმუმ ${MAX_PLACES_PER_USER} ადგილია`);
     if (!(await this.slugFree(fields.slug))) throw problems.conflict('ეს მისამართი დაკავებულია. აირჩიეთ სხვა.');
     // one trial per account: further places share the first one's end date (deleted places count too)
     const trialEndsAt = existing[0]?.trialEndsAt ?? new Date(Date.now() + TRIAL_DAYS * 86_400_000);

@@ -213,3 +213,11 @@ Feature references: `P#` = portal feature, `C#` = CRM feature, `V#` = v2.0 featu
 - [x] Regression + load tests for new modules; security review of payments/escrow
 - [ ] Docs updated; v2.0 tagged
 **Done when:** all boxes in this file are ticked. 🎯 100%
+
+## Phase 26 — Booking platform
+- [x] Places, resources, services, bookings without overlaps; SMS; Dodo checkout and webhook
+- [x] Business page, booking for hours, seats and nights, cancel link
+- [x] Owner panel, admin list, QR sign
+- [x] Brand, home page, owner pages per category, "near me", ka/en/ru
+- [x] SEO (sitemaps, JSON-LD, hreflang) and Lighthouse mobile ≥ 90
+

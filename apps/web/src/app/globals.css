@@ -29,3 +29,136 @@
   .prose-ka th { font-weight: 650; color: var(--text-muted); }
   .prose-ka input[type='checkbox'] { accent-color: var(--primary); margin-right: 8px; }
 }
+
+/* ---------- booking site ---------- */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border-radius: var(--radius-button);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-out);
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+@utility btn-primary {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  &:hover:not(:disabled) {
+    background: var(--primary-hover);
+  }
+}
+@utility btn-accent {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 88%, white);
+  }
+}
+@utility btn-quiet {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  &:hover:not(:disabled) {
+    background: var(--surface-2);
+  }
+}
+@utility link {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+@utility field {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--radius-button);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px;
+  &::placeholder {
+    color: var(--text-muted);
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+}
+/* Anything a visitor can choose: a service, a time, a seat. Chosen = persimmon everywhere on the site. */
+@utility choice {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  &:hover:not(:disabled) {
+    border-color: var(--primary);
+  }
+  &[aria-pressed='true'],
+  &[aria-checked='true'],
+  &:has(input:checked) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+  &:has(:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+/* Taken time, seat or night: hatched, so it does not rely on colour alone. */
+@utility taken {
+  color: var(--text-muted);
+  border-color: var(--border);
+  background: repeating-linear-gradient(135deg, var(--surface-3) 0 3px, var(--surface-2) 3px 8px);
+}
+@utility house-number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 10px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+  background: #123f9c;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 2px #123f9c, inset 0 0 0 3.5px #ffffff;
+}
+
+@layer base {
+  /* browsers give fieldset min-width: min-content, which lets a scrolling row stretch the page */
+  fieldset {
+    min-width: 0;
+  }
+}
+
+/* The one moving thing on the home page: the confirmation arriving on the phone. */
+@media (prefers-reduced-motion: no-preference) {
+  .sms-in {
+    animation: sms-in 520ms cubic-bezier(0.2, 0.9, 0.3, 1.15) 900ms backwards;
+  }
+  @keyframes sms-in {
+    from {
+      opacity: 0;
+      transform: translateY(28px) scale(0.94);
+    }
+  }
+}

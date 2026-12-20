@@ -1,3 +1,4 @@
+import { normalizePhone } from './format';
 import { z } from 'zod';
 
 export const uuidSchema = z.string().uuid();
@@ -35,16 +36,6 @@ export type Role = (typeof ROLES)[number];
 export const ORG_ROLES = ['manager', 'agent', 'assistant'] as const;
 export type OrgRole = (typeof ORG_ROLES)[number];
 
-/** Normalize a Georgian phone number to E.164 (+995XXXXXXXXX). Returns null when impossible. */
-export function normalizePhone(input: string): string | null {
-  const digits = input.replace(/[^\d+]/g, '');
-  let d = digits.startsWith('+') ? digits.slice(1) : digits;
-  if (d.startsWith('00')) d = d.slice(2);
-  if (d.length === 9 && d.startsWith('5')) d = `995${d}`;
-  if (d.length === 10 && d.startsWith('0')) d = `995${d.slice(1)}`;
-  if (!/^\d{11,15}$/.test(d)) return null;
-  return `+${d}`;
-}
 
 export const phoneSchema = z
   .string()

@@ -1,13 +1,15 @@
 import * as React from 'react';
 import { cn } from '../lib/cn';
+import { MARK_SVG_LIGHT } from './svg';
 
-/** Mark: a location pin set into the corner of a floor plan — two lines and one dot (BRAND.md). */
+/** Mark: an enamelled address plate with a corner (a place, the letter L) and one dot (the visitor). See docs/BRAND.md. */
 export function LogoMark({ size = 28, className, title = 'lokacia.ge' }: { size?: number; className?: string; title?: string }) {
   return (
-    <svg width={Math.max(20, size)} height={Math.max(20, size)} viewBox="0 0 32 32" fill="none" role="img" aria-label={title} className={className}>
-      <path d="M5 27V9" stroke="currentColor" strokeWidth="2.6" strokeLinecap="square" />
-      <path d="M5 27H23" stroke="currentColor" strokeWidth="2.6" strokeLinecap="square" />
-      <circle cx="21" cy="11" r="4.2" fill="var(--c-sulfur)" />
+    <svg width={Math.max(20, size)} height={Math.max(20, size)} viewBox="0 0 32 32" fill="none" {...(title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true })} className={className}>
+      <rect x="1" y="4" width="30" height="24" rx="5" className="fill-[#123f9c] dark:fill-[#2a62d4]" />
+      <rect x="3.1" y="6.1" width="25.8" height="19.8" rx="3.2" stroke="#fff" strokeWidth="1.3" />
+      <path d="M10.5 10.2V21H18" stroke="#fff" strokeWidth="3.2" />
+      <circle cx="21.6" cy="12.6" r="2.7" fill="var(--c-sulfur)" />
     </svg>
   );
 }
@@ -31,4 +33,4 @@ export function Logo({ className, size = 28, showGeorgian = true }: { className?
   );
 }
 
-export const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="#EDF0EB"/><path d="M5 27V9" stroke="#1E4A42" stroke-width="2.6" stroke-linecap="square"/><path d="M5 27H23" stroke="#1E4A42" stroke-width="2.6" stroke-linecap="square"/><circle cx="21" cy="11" r="4.2" fill="#D8A31A"/></svg>`;
+export const LOGO_SVG = MARK_SVG_LIGHT;

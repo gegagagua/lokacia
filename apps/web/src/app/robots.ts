@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/site';
 
-const PRIVATE = ['/account', '/login', '/checkout', '/confirm', '/compare/', '/alerts/', '/demand/new', '/listings/*/book', '/listings/*/offer', '/search?*bbox='];
+const PRIVATE = ['/panel', '/b/', '/account', '/login', '/checkout', '/confirm', '/compare/', '/alerts/', '/demand/new', '/listings/*/book', '/listings/*/offer', '/search?*bbox='];
 
 export default function robots(): MetadataRoute.Robots {
   return {

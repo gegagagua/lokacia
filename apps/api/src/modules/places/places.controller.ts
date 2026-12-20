@@ -1,4 +1,4 @@
-import { Controller, Delete, Get, HttpCode, Param, Patch, Post, Put, Query, Req } from '@nestjs/common';
+import { Controller, Delete, Get, HttpCode, Param, Patch, Post, Put, Query, Req, Header } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import type { z } from 'zod';
 import {
@@ -21,6 +21,12 @@ export class PlacesPublicController {
   @Get()
   list(@ZQuery(placesQuerySchema) q: z.infer<typeof placesQuerySchema>) {
     return this.places.list(q);
+  }
+
+  @Get('pins')
+  @Header('Cache-Control', 'public, max-age=120')
+  pins() {
+    return this.places.pins();
   }
 
   @Get('by-slug/:slug')

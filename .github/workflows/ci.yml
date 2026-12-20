@@ -37,6 +37,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: pnpm }
       - run: docker compose -f infra/docker-compose.yml up -d --wait
-      - run: pnpm i --frozen-lockfile && pnpm db:migrate && pnpm db:seed && pnpm build
+      - run: pnpm i --frozen-lockfile && pnpm db:migrate && pnpm db:seed && pnpm --filter @lokacia/db seed:places && pnpm build
       - run: npx playwright install --with-deps chromium
       - run: pnpm test:e2e

@@ -1,10 +1,10 @@
 {
-  "name": "lokacia.ge — კომერციული ფართები",
+  "name": "lokacia.ge",
   "short_name": "lokacia",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#EDF0EB",
-  "theme_color": "#1E4A42",
+  "background_color": "#F3F6FC",
+  "theme_color": "#123F9C",
   "lang": "ka",
   "icons": [
     {

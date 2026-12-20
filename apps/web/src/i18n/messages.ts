@@ -25,7 +25,21 @@ async function readDir(locale: Locale): Promise<Tree> {
 }
 
 /** messages/<locale>/<namespace>.json — one file per feature area so teams don't collide. */
-export async function loadMessages(locale: Locale): Promise<Tree> {
+const cache = new Map<Locale, Promise<Tree>>();
+
+export function loadMessages(locale: Locale): Promise<Tree> {
+  // files never change while a production server runs; in development every request reads them again
+  if (process.env.NODE_ENV !== 'production') return read(locale);
+  let hit = cache.get(locale);
+  if (!hit) {
+    hit = read(locale);
+    cache.set(locale, hit);
+    hit.catch(() => cache.delete(locale));
+  }
+  return hit;
+}
+
+async function read(locale: Locale): Promise<Tree> {
   const ka = await readDir('ka');
   return locale === 'ka' ? ka : mergeFallback(ka, await readDir(locale));
 }

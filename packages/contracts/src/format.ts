@@ -238,3 +238,14 @@ export function localizedText(ka: string, en: string | null | undefined, ru: str
   if (locale === 'ru' && ru && ru.trim()) return ru;
   return ka;
 }
+
+/** Normalize a Georgian phone number to E.164 (+995XXXXXXXXX). Returns null when impossible. */
+export function normalizePhone(input: string): string | null {
+  const digits = input.replace(/[^\d+]/g, '');
+  let d = digits.startsWith('+') ? digits.slice(1) : digits;
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.length === 9 && d.startsWith('5')) d = `995${d}`;
+  if (d.length === 10 && d.startsWith('0')) d = `995${d.slice(1)}`;
+  if (!/^\d{11,15}$/.test(d)) return null;
+  return `+${d}`;
+}

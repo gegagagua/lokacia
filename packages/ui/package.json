@@ -11,7 +11,8 @@
     "./tokens.css": "./tokens.css",
     "./theme.css": "./theme.css",
     "./map-style": "./src/map/style.ts",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./brand": "./src/brand/logo.tsx"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

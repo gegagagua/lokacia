@@ -37,7 +37,12 @@ const securityHeaders = [
 const config: NextConfig = {
   basePath: BASE_PATH || undefined,
   env: { NEXT_PUBLIC_BASE_PATH: BASE_PATH },
+  // infra/digitalfix/deploy.sh builds a self-contained folder next to the normal one
+  ...(process.env.NEXT_STANDALONE ? { output: 'standalone' as const, outputFileTracingRoot: path.resolve(process.cwd(), '../..') } : {}),
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   reactStrictMode: true,
+  // every visitor and every crawler gets title and description in <head>, never streamed later
+  htmlLimitedBots: /.*/,
   poweredByHeader: false,
   transpilePackages: ['@lokacia/ui', '@lokacia/contracts'],
   typedRoutes: false,

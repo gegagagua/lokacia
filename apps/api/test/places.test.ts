@@ -69,8 +69,10 @@ describe('booking platform', () => {
 
   it('never double-books: 12 simultaneous requests for 2 chairs give exactly 2 bookings', async () => {
     const p = await create();
+    const began = Date.now();
     const rs = await Promise.all(Array.from({ length: 12 }, () => book(p.slug, { serviceId: p.services[0]!.id, startsAt: at(day, 720) })));
     expect(rs.map((r) => r.status).sort()).toEqual([201, 201, ...Array.from({ length: 10 }, () => 409)]);
+    expect(Date.now() - began, 'nobody waits for a database deadlock to be broken').toBeLessThan(5000);
     // the database itself refuses an overlap, whoever writes it
     const [row] = await ctx.db.select().from(placeBookings).where(and(eq(placeBookings.placeId, p.id), eq(placeBookings.status, 'confirmed')));
     const { id: _id, token: _t, ...copy } = row!;

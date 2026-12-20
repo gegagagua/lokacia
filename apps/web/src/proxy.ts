@@ -38,6 +38,7 @@ export async function proxy(req: NextRequest) {
   const headers = new Headers(req.headers);
   headers.set(LOCALE_HEADER, locale);
   headers.set(PATHNAME_HEADER, path);
+  headers.set('x-lk-search', search);
   const setCookies: string[] = [];
 
   const refresh = req.cookies.get('lk_rt')?.value;

@@ -1,3 +1,19 @@
+# Brand: the address plate (since 2026-12-20)
+
+lokacia.ge gives a business an address people can find. The brand is the enamelled street plate on a Georgian house: blue, a white inner line, plain letters.
+
+- Mark: the plate with a corner (a place, the letter L) and one dot (the visitor). `packages/ui/src/brand`.
+- Colours: plate blue `#123f9c`, persimmon `#ff7a45`, wall `#f3f6fc`, ink `#0d1b33`. Tokens in `packages/ui/src/tokens.css`.
+- Persimmon means one thing: what the visitor has chosen, or where the visitor is. Taken time is hatched, so it never depends on colour alone.
+- `.plate` is the loud element: one per screen. Numbers of steps and search results use `house-number`, like numbers on a street.
+- Type: FiraGO 400 and 700. No capitals for labels, no gradients, no arrows on links.
+- Motion: one moment on the home page (the SMS arriving), off with reduced motion.
+- Voice: short sentences, „თქვენ“, what happens next. The button names the action.
+
+The sections below describe the earlier portal and apply only to pages behind `LEGACY_PORTAL`.
+
+---
+
 # Brand & design system
 
 Concept: **cadastral drawing**. The product must look like an architecture bureau's drawing — precise, calm, expensive — not a classifieds board.
