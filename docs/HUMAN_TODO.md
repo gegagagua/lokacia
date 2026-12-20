@@ -55,7 +55,7 @@ Items that need a person (contracts, keys, legal text, partners). Each has a wor
 
 | # | item | where | until then |
 |---|---|---|---|
-| B1 | Sendivos API key for lokacia (and an approved sender name) | `SMS_API_KEY`, `SMS_SENDER` in `shared/api.env` | nobody can log in: the code goes by SMS |
+| B1 | Sendivos key is set (2026-12-20, send-only, key name "Lokacia"). Left: keep the SMS package topped up, it is shared with Club Mirage; approved sender name | `SMS_SENDER` in `shared/api.env` | an empty package means no login codes and no reminders |
 | B2 | Two one-time Dodo products (39 and 79 GEL) and a webhook to `https://lokacia.ge/api/v1/places/webhooks/dodo` | `DODO_*` in `shared/api.env` | pay button says it is coming soon; admin can grant plans by hand |
 | B3 | Lawyer review of terms and privacy | `apps/web/messages/*/legal.json` | plain-language text written without a lawyer |
 | B4 | Map tiles come from the public OpenStreetMap server, meant for light use; get a MapTiler key when traffic grows | `MAPTILER_KEY` | works for small traffic |
