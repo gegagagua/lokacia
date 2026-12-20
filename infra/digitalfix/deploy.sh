@@ -5,6 +5,7 @@
 #
 #   infra/digitalfix/deploy.sh            # build, upload, migrate, restart, verify
 #   infra/digitalfix/deploy.sh --build    # only build into .deploy/
+#   infra/digitalfix/deploy.sh --upload   # send what --build made
 #
 # Secrets live only on the server, in $DEST/shared/api.env (see infra/digitalfix/README.md).
 set -euo pipefail
@@ -18,6 +19,7 @@ WEB_PORT=3111
 SHARP_VERSION=$(node -p "require('$ROOT/apps/api/node_modules/sharp/package.json').version")
 
 cd "$ROOT"
+if [[ "${1:-}" != "--upload" ]]; then
 rm -rf "$OUT" && mkdir -p "$OUT/api/bin"
 
 echo "▸ building packages and API"
@@ -43,6 +45,7 @@ rm -rf "$OUT"/web/node_modules/.pnpm/@img+sharp-*darwin* "$OUT"/web/node_modules
 find "$OUT/web" -maxdepth 3 -name '.env*' -delete
 cp infra/digitalfix/ecosystem.config.cjs "$OUT/ecosystem.config.cjs"
 du -sh "$OUT/api" "$OUT/web"
+fi
 [[ "${1:-}" == "--build" ]] && exit 0
 
 echo "▸ uploading"

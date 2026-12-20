@@ -20,6 +20,8 @@ const bool = z.preprocess((v) => v === 'true' || v === '1' || v === true, z.bool
 export const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().default(4000),
+  /** Address to listen on; 127.0.0.1 behind a proxy on the same machine. Empty = all. */
+  HOST: z.string().default(''),
   APP_URL: z.string().url().default('http://localhost:3100'),
   CRM_URL: z.string().url().default('http://localhost:3101'),
   ADMIN_URL: z.string().url().default('http://localhost:3102'),

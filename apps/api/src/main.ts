@@ -29,7 +29,7 @@ async function bootstrap() {
     SwaggerModule.setup('v1/docs', app, SwaggerModule.createDocument(app, doc), { jsonDocumentUrl: 'v1/openapi.json' });
   }
 
-  await app.listen(env.PORT);
+  await (env.HOST ? app.listen(env.PORT, env.HOST) : app.listen(env.PORT));
   app.get(Logger).log(`API on ${env.API_URL} (docs: /v1/docs)`);
 }
 void bootstrap();

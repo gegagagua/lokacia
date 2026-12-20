@@ -18,6 +18,7 @@ A release that does not answer within 40 seconds is replaced by the previous one
 ```
 NODE_ENV=production
 PORT=4110
+HOST=127.0.0.1                 # only nginx may reach the API
 APP_URL=https://lokacia.ge
 API_URL=http://127.0.0.1:4110
 DATABASE_URL=postgres://df_lokacia:...@127.0.0.1:5432/df_lokacia
@@ -27,7 +28,7 @@ STORAGE_DRIVER=local
 STORAGE_DIR=/var/www/digitalfix/projects/lokacia/shared/storage
 JWT_ACCESS_SECRET= JWT_REFRESH_SECRET= IP_HASH_SALT= PAYMENTS_WEBHOOK_SECRET=   # openssl rand -hex 32, one per line
 SMS_PROVIDER=sendivos
-SMS_API_KEY=                   # Sendivos API key; without it nobody can log in
+SMS_API_KEY=                   # Sendivos API key; must not be empty, without a real one nobody can log in
 SMS_SENDER=
 DODO_MODE=live                 # the pay button appears when all four DODO_ values are set
 DODO_API_KEY=
