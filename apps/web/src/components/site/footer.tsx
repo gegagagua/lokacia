@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import Link from '@/i18n/link';
+import { tagId } from './google-tag';
 
 export async function Footer() {
   const [t, n, c] = await Promise.all([getTranslations('site.footer'), getTranslations('site.nav'), getTranslations('site.categoriesPlural')]);
@@ -26,6 +27,13 @@ export async function Footer() {
                   </Link>
                 </li>
               ))}
+              {col.title === t('company') && tagId() && (
+                <li>
+                  <button type="button" data-consent="ask" className="inline-block cursor-pointer py-1.5 text-left text-[15px] text-muted hover:text-text hover:underline hover:underline-offset-4">
+                    {t('cookies')}
+                  </button>
+                </li>
+              )}
             </ul>
           </nav>
         ))}

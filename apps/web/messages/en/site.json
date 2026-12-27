@@ -147,7 +147,8 @@
     "company": "Lokacia",
     "terms": "Terms",
     "privacy": "Privacy",
-    "tagline": "A business page with online booking"
+    "tagline": "A business page with online booking",
+    "cookies": "Cookie choice"
   },
   "categories": {
     "salon": "Beauty salon",
@@ -336,5 +337,12 @@
       }
     },
     "reminder": "Reminder: today 15:00, Niavi Salon. See you soon."
+  },
+  "consent": {
+    "label": "Cookies",
+    "text": "We use Google Analytics for visit statistics, and it stores cookies. It stays off unless you agree.",
+    "more": "More",
+    "accept": "I agree",
+    "decline": "I do not agree"
   }
 }
