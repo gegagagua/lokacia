@@ -28,6 +28,8 @@ const fontCyr = localFont({
   display: 'swap',
   preload: false,
   adjustFontFallback: false,
+  // without a range the browser downloads this family for any sign the first one lacks, on every Georgian page
+  declarations: [{ prop: 'unicode-range', value: 'U+0400-052F, U+2116' }],
   src: [
     { path: '../../../../packages/ui/fonts/firago-cyr-400.woff2', weight: '400', style: 'normal' },
     { path: '../../../../packages/ui/fonts/firago-cyr-500.woff2', weight: '500 900', style: 'normal' },
