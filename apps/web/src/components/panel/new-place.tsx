@@ -7,6 +7,7 @@ import { DEFAULT_HOURS, PLACE_CATEGORIES, TRIAL_MAX_RESOURCES, type PlaceCategor
 import { slugify } from '@lokacia/contracts/format';
 import { useLocalizedPath } from '@/i18n/link';
 import { apiFetch } from '@/lib/api-client';
+import { RETIRED } from '@/lib/categories';
 import { Check, Field, toMinor, useAction } from './ui';
 
 type Row = { key: number; name: string; price: string; duration: string };
@@ -83,7 +84,7 @@ export function NewPlace({ name: initialName, category: initialCategory }: { nam
       <fieldset>
         <legend className="mb-2 text-[15px] font-bold">{t('category')}</legend>
         <div className="flex flex-wrap gap-2">
-          {PLACE_CATEGORIES.map((k) => (
+          {PLACE_CATEGORIES.filter((k) => !RETIRED.includes(k)).map((k) => (
             <label key={k} className="choice flex min-h-11 items-center px-4">
               <input
                 type="radio"

@@ -18,6 +18,8 @@ export const PLACE_CATEGORIES = [
   'other',
 ] as const;
 export type PlaceCategory = (typeof PLACE_CATEGORIES)[number];
+/** No longer offered (cottages by the day, 2026-12-28): kept in the data for pages made earlier, left out of every list, filter and form. */
+export const RETIRED_PLACE_CATEGORIES: readonly PlaceCategory[] = ['cottage'];
 
 export const PLACE_PLANS = ['free', 'standard', 'business'] as const;
 export type PlacePlan = (typeof PLACE_PLANS)[number];
@@ -246,6 +248,8 @@ export type PlaceCardDto = {
   phone: string;
   lat: number | null;
   lng: number | null;
+  /** The place the home map opens on. */
+  main?: boolean;
   updatedAt: string;
 };
 /** Every listed place that has a point on the map. The browser sorts them by distance, so a visitor's position is never sent to us. */

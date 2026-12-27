@@ -1,13 +1,12 @@
 {
   "meta": {
     "title": "Online booking and a business page in one link",
-    "description": "Create a page for your business in 5 minutes: prices, address, online booking and SMS reminders. For salons, internet cafes and private cottages by the day."
+    "description": "Create a page for your business in 5 minutes: prices, address, online booking and SMS reminders. For salons, barbers and internet cafes."
   },
   "nav": {
     "places": "Places",
     "forSalon": "For salons",
     "forCafe": "For internet cafes",
-    "forCottage": "For cottages",
     "pricing": "Pricing",
     "login": "Log in",
     "panel": "My panel",
@@ -48,12 +47,6 @@
       "text": "Friends reserve seats together, for as many hours as they like. Night hours work too.",
       "seat": "Seat {n}",
       "summary": "3 seats, 22:00 to 02:00"
-    },
-    "cottage": {
-      "tab": "Cottage",
-      "title": "A private house by the day",
-      "text": "Guests see free nights and the total price. You set the check-in and check-out hours.",
-      "summary": "3 nights, 1,350 ₾"
     },
     "more": "See it for salons",
     "link": {
@@ -102,7 +95,7 @@
         "items": {
           "0": "Online booking",
           "1": "{sms} SMS a month",
-          "2": "{resources} stylists, houses or seats",
+          "2": "{resources} stylists or seats",
           "3": "Client list and calendar"
         }
       },
@@ -112,7 +105,7 @@
         "items": {
           "0": "Everything in Standard",
           "1": "{sms} SMS a month",
-          "2": "Up to {resources} stylists, houses or seats"
+          "2": "Up to {resources} stylists or seats"
         }
       }
     }
@@ -131,10 +124,6 @@
       "2": {
         "q": "What happens after the 14-day trial?",
         "a": "Your page stays online for free with prices, a map and a call button. Online booking and SMS switch on when you choose a plan."
-      },
-      "3": {
-        "q": "Can I list an apartment?",
-        "a": "No. The cottage section is only for private houses rented by the day."
       }
     }
   },
@@ -251,25 +240,6 @@
           "text": "Each zone has its own price and its own seats."
         }
       }
-    },
-    "cottage": {
-      "title": "Bookings for private cottages by the day",
-      "description": "A page for your private house with free nights, photos and a price. Guests book themselves. Private houses only, no apartments. 14 days free.",
-      "lead": "A private house by the day: guests see the free nights and book themselves. We do not accept apartments.",
-      "points": {
-        "0": {
-          "title": "No double bookings",
-          "text": "One house has one guest per night, even when two people press the button together."
-        },
-        "1": {
-          "title": "Several houses on one page",
-          "text": "Each house has its own price, minimum stay and calendar."
-        },
-        "2": {
-          "title": "Guests will find the way",
-          "text": "The map, the gate and the parking are in the SMS link. No more \"where do I turn?\" calls."
-        }
-      }
     }
   },
   "errors": {
@@ -304,19 +274,18 @@
   },
   "city": {
     "title": "Find a place nearby and book it",
-    "lead": "A salon, game room or cottage on one map: address, directions and, where it exists, online booking.",
+    "lead": "A salon, barber or game room on one map: address, directions and, where it exists, online booking.",
     "filter": "Category",
     "tabs": {
       "salon": "Salon",
       "barber": "Barber",
-      "internet_cafe": "Internet cafe",
-      "cottage": "Cottage"
+      "internet_cafe": "Internet cafe"
     },
     "map": "Map of Tbilisi with places",
     "owner": "Have a business?",
     "add": "Add your place",
     "emptyTitle": "Be the first place here",
-    "emptyText": "We are filling the list now. Add your salon, internet cafe or cottage and clients will find it on the map.",
+    "emptyText": "We are filling the list now. Add your salon or internet cafe and clients will find it on the map.",
     "zoomWindows": "Hold Ctrl and scroll to zoom",
     "zoomMac": "Hold ⌘ and scroll to zoom",
     "zoomMobile": "Use two fingers to move the map",

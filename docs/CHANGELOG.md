@@ -10,6 +10,7 @@
 - Google tag and Google Analytics on public pages; off on booking links, login and the owner panel. Privacy page updated in three languages.
 - 2026-12-28: cookie question. Google Analytics starts only with the visitor's consent; the choice can be changed from the footer.
 - 2026-12-28: directory entries. 20 salons and 16 game rooms of Tbilisi are in the home list, on the map and on `/places`, each with address, number, route and call; they have no page and no online booking (`listed_places`, API `slug: null`).
+- 2026-12-28: 25 more directory entries from other districts (61 in all); the home map opens on Gaming Room Mirage at zoom 18, zooms 8–20 with buttons and shows every pin; cottages removed from the site; "ადგილები" is in the header menu.
 
 ## 2026-12-20 — New design
 - Home page opens with a 3D map of Tbilisi and the list of places next to it; the camera follows the list.

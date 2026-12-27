@@ -9,7 +9,7 @@ import { ClientMessages } from '@/i18n/messages-provider';
 import { categoryFromPath, OWNER_PAGES } from '@/lib/categories';
 
 type Props = { params: Promise<{ category: string }> };
-const BOARD: Record<(typeof OWNER_PAGES)[number], BoardKind> = { salon: 'salon', barber: 'salon', internet_cafe: 'cafe', cottage: 'cottage' };
+const BOARD: Record<(typeof OWNER_PAGES)[number], BoardKind> = { salon: 'salon', barber: 'salon', internet_cafe: 'cafe' };
 
 async function owner(params: Props['params']) {
   const c = categoryFromPath((await params).category);

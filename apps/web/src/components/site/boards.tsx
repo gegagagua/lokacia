@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 
-export type BoardKind = 'salon' | 'cafe' | 'cottage';
+export type BoardKind = 'salon' | 'cafe';
 
 const HOURS = [11, 12, 13, 14, 15, 16];
 /** [start row, length in rows, chosen] per stylist; a row is half an hour. */
@@ -13,7 +13,6 @@ const TINT = ['bg-[#e3e6f5] text-[#2f3565] dark:bg-[#2b3058] dark:text-[#cdd3f7]
 const PICK = 'bg-accent text-accent-contrast';
 const BUSY_SEATS = [1, 2, 5, 9, 12, 14, 18];
 const PICK_SEATS = [15, 16, 17];
-const BUSY_NIGHTS = [4, 5, 6, 12, 13, 23, 24, 25, 26];
 
 /** Example bookings for the three kinds of places. Illustrations, so screen readers get the caption instead. */
 export function Board({ kind }: { kind: BoardKind }) {
@@ -58,15 +57,6 @@ export function Board({ kind }: { kind: BoardKind }) {
                   </span>
                 ))}
               </div>
-            ))}
-          </div>
-        )}
-        {kind === 'cottage' && (
-          <div className="grid grid-cols-7 gap-y-1 text-[15px]">
-            {Array.from({ length: 28 }, (_, i) => i + 1).map((n) => (
-              <span key={n} className={`grid h-11 place-items-center ${n === 16 ? `${PICK} rounded-l-[10px]` : n === 17 ? 'bg-accent-soft' : n === 18 ? `${PICK} rounded-r-[10px]` : BUSY_NIGHTS.includes(n) ? 'text-muted line-through decoration-border-strong' : ''}`}>
-                {n}
-              </span>
             ))}
           </div>
         )}

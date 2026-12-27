@@ -5,8 +5,8 @@ import { tagId } from './google-tag';
 export async function Footer() {
   const [t, n, c] = await Promise.all([getTranslations('site.footer'), getTranslations('site.nav'), getTranslations('site.categoriesPlural')]);
   const cols = [
-    { title: t('owners'), links: [['/for/salon', n('forSalon')], ['/for/barber', c('barber')], ['/for/internet-cafe', n('forCafe')], ['/for/cottage', n('forCottage')], ['/#pricing', n('pricing')]] },
-    { title: t('clients'), links: [['/places', n('places')], ['/places/salon', c('salon')], ['/places/internet-cafe', c('internet_cafe')], ['/places/cottage', c('cottage')]] },
+    { title: t('owners'), links: [['/for/salon', n('forSalon')], ['/for/barber', c('barber')], ['/for/internet-cafe', n('forCafe')], ['/#pricing', n('pricing')]] },
+    { title: t('clients'), links: [['/places', n('places')], ['/places/salon', c('salon')], ['/places/internet-cafe', c('internet_cafe')]] },
     { title: t('company'), links: [['/pages/terms', t('terms')], ['/pages/privacy', t('privacy')]] },
   ] as const;
   return (

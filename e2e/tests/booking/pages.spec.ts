@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { settle } from '../../lib/pages';
 
-const PAGES = ['/', '/for/salon', '/for/internet-cafe', '/for/cottage', '/places', '/demo-salon', '/demo-cafe', '/demo-cottage', '/pages/privacy', '/login'];
+const PAGES = ['/', '/for/salon', '/for/internet-cafe', '/places', '/places/internet-cafe', '/demo-salon', '/demo-cafe', '/demo-cottage', '/pages/privacy', '/login'];
 
 for (const path of PAGES) {
   for (const theme of ['light', 'dark'] as const) {

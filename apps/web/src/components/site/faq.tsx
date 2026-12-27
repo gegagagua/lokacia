@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { JsonLd } from '@/components/portal/seo';
 
-const COUNT = 4;
+const COUNT = 3;
 
 export async function Faq() {
   const t = await getTranslations('site.faq');

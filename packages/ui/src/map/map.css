@@ -64,20 +64,24 @@
   border: 3px solid #ffffff;
   box-shadow: 0 0 0 10px rgb(47 91 232 / 0.2), 0 1px 4px rgb(0 0 0 / 0.4);
 }
-.lk-map .maplibregl-ctrl-group {
+.lk-map .maplibregl-ctrl-group,
+.lk-city .maplibregl-ctrl-group {
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--surface);
   box-shadow: var(--elev-sm);
 }
-.lk-map .maplibregl-ctrl-group button + button {
+.lk-map .maplibregl-ctrl-group button + button,
+.lk-city .maplibregl-ctrl-group button + button {
   border-top-color: var(--border);
 }
-.lk-map .maplibregl-ctrl-top-right {
+.lk-map .maplibregl-ctrl-top-right,
+.lk-city .maplibregl-ctrl-top-right {
   margin: 4px;
 }
-[data-theme='dark'] .lk-map .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+[data-theme='dark'] .lk-map .maplibregl-ctrl-group button .maplibregl-ctrl-icon,
+[data-theme='dark'] .lk-city .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
   filter: invert(1);
 }
 .lk-map .maplibregl-ctrl-attrib {
@@ -117,6 +121,16 @@
   background: var(--accent);
   color: var(--accent-contrast);
   scale: 1.08;
+}
+/* the place the map opens on: the same sign, lit in the accent colour and a little larger */
+.lk-flag[data-main='true'] > span {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 700;
+  font-size: 15px;
+}
+.lk-flag[data-main='true']::after {
+  height: 30px;
 }
 .lk-flag:focus-visible {
   outline: none;

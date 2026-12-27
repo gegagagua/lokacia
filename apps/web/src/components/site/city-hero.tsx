@@ -14,8 +14,10 @@ import { money, photoSize } from '@/lib/when';
 import { LocateIcon } from './pin-icon';
 
 const CityMap = dynamic(() => import('@lokacia/ui/map').then((m) => m.CityMap), { ssr: false });
-const TABS = ['salon', 'barber', 'internet_cafe', 'cottage'] as const satisfies readonly PlaceCategory[];
+const TABS = ['salon', 'barber', 'internet_cafe'] as const satisfies readonly PlaceCategory[];
 const STEP = 12;
+/** Flags are page elements, so their number on the map has a ceiling. */
+const MAP_PINS = 300;
 type Pin = PlacePinDto & { m?: number };
 const citySet = (name: string) => [720, 1080].map((w) => `${withBase(`/city/${name}-${w}.webp`)} ${w}w`).concat(`${withBase(`/city/${name}.webp`)} 1440w`).join(', ');
 const CITY = { light: citySet('light'), dark: citySet('dark') };
@@ -77,7 +79,12 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
 
   const list = React.useMemo(() => pins.filter((x) => !cat || x.category === cat).slice(0, shown), [pins, cat, shown]);
   const total = pins.filter((x) => !cat || x.category === cat).length;
-  const points = React.useMemo(() => list.map((x) => ({ id: x.id, lat: x.lat, lng: x.lng, label: x.fromMinor === null ? x.name : money(x.fromMinor, locale), title: x.name })), [list, locale]);
+  // the list grows in steps; the map shows every place of the chosen kind at once
+  const points = React.useMemo(
+    () => pins.filter((x) => !cat || x.category === cat).slice(0, MAP_PINS).map((x) => ({ id: x.id, lat: x.lat, lng: x.lng, label: x.fromMinor === null ? x.name : money(x.fromMinor, locale), title: x.name })),
+    [pins, cat, locale],
+  );
+  const mainId = React.useMemo(() => pins.find((x) => x.main)?.id ?? null, [pins]);
   // a place with a page opens it; a directory entry has none, so its pin opens the route
   const open = (id: string) => {
     const x = pins.find((y) => y.id === id);
@@ -98,7 +105,7 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
           <img src={withBase('/city/light.webp')} srcSet={CITY.light} sizes={CITY_SIZES} alt="" width={1440} height={960} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         </picture>
         {mapOn && (
-          <CityMap points={points} me={me} activeId={active} onPointClick={open} onReady={() => setLive(true)} ariaLabel={me ? n('map') : t('map')} hints={hints} className={`absolute inset-0 transition-opacity duration-700 ${live ? 'opacity-100' : 'opacity-0'}`} />
+          <CityMap points={points} me={me} activeId={active} mainId={mainId} onPointClick={open} onReady={() => setLive(true)} ariaLabel={me ? n('map') : t('map')} hints={hints} className={`absolute inset-0 transition-opacity duration-700 ${live ? 'opacity-100' : 'opacity-0'}`} />
         )}
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[62vw] bg-[linear-gradient(90deg,var(--bg)_0,var(--bg)_44%,transparent)] lg:block" />

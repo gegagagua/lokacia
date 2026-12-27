@@ -7,4 +7,4 @@ export const getPlace = cache((slug: string) => apiOrNull<PlacePublicDto>(`/plac
 /** Never breaks a page or the sitemap when the API is restarting. */
 export const listPlaces = cache((category?: PlaceCategory, limit = 60) => api<PlaceCardDto[]>(`/places?limit=${limit}${category ? `&category=${category}` : ''}`, { auth: false, revalidate: 300 }).catch(() => [] as PlaceCardDto[]));
 /** Places for the first screen; "near me" asks for all of them in the browser. */
-export const listPins = cache(() => api<PlacePinDto[]>('/places/pins', { auth: false, revalidate: 300 }).then((x) => x.slice(0, 60), () => [] as PlacePinDto[]));
+export const listPins = cache(() => api<PlacePinDto[]>('/places/pins', { auth: false, revalidate: 300 }).then((x) => x.slice(0, 200), () => [] as PlacePinDto[]));

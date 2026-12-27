@@ -9,9 +9,9 @@ export async function Header() {
   // a cookie check is enough to pick the label; the panel itself verifies the session
   const signedIn = jar.has('lk_at') || jar.has('lk_rt');
   const nav = [
+    { href: '/places', label: t('places') },
     { href: '/for/salon', label: t('forSalon') },
     { href: '/for/internet-cafe', label: t('forCafe') },
-    { href: '/for/cottage', label: t('forCottage') },
     { href: '/#pricing', label: t('pricing') },
   ];
   const account = signedIn ? { href: '/panel', label: t('panel') } : { href: '/login', label: t('login') };

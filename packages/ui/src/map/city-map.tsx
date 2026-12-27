@@ -11,6 +11,8 @@ export type CityMapProps = {
   points: CityPoint[];
   me?: { lat: number; lng: number } | null;
   activeId?: string | null;
+  /** The place the map opens on: close up, with its flag marked. Used until the visitor's own position is known. */
+  mainId?: string | null;
   onPointClick?: (id: string) => void;
   onReady?: () => void;
   ariaLabel: string;
@@ -22,10 +24,15 @@ export type CityMapProps = {
 /** The centre of Tbilisi with the river; the still picture under the map is taken from this camera. */
 export const CITY_CAMERA = { center: [44.7965, 41.7045] as [number, number], zoom: 15.1, pitch: 60, bearing: 24 };
 const CITY = { lat: 41.715, lng: 44.79 };
+/** From the whole region down to a single doorway. */
+const MIN_ZOOM = 8;
+const MAX_ZOOM = 20;
+/** How close the map opens on the main place. */
+const MAIN_ZOOM = 18;
 const near = (p: { lat: number; lng: number }, c = CITY) => Math.hypot((p.lat - c.lat) * 111, (p.lng - c.lng) * 83) < 18;
 
 /** The city in 3D with a flag on every place. The camera settles once after load, follows the list and tilts with the page scroll. */
-export function CityMap({ points, me, activeId, onPointClick, onReady, ariaLabel, hints, className }: CityMapProps) {
+export function CityMap({ points, me, activeId, mainId, onPointClick, onReady, ariaLabel, hints, className }: CityMapProps) {
   const el = React.useRef<HTMLDivElement>(null);
   const [m, setMap] = React.useState<{ map: MlMap; ml: typeof import('maplibre-gl') } | null>(null);
   const flags = React.useRef(new Map<string, MlMarker>());
@@ -44,12 +51,15 @@ export function CityMap({ points, me, activeId, onPointClick, onReady, ariaLabel
         style: mapStyle({ dark: isDark(), locale: document.documentElement.lang }),
         ...CITY_CAMERA,
         maxPitch: 70,
-        minZoom: 6,
+        minZoom: MIN_ZOOM,
+        maxZoom: MAX_ZOOM,
         attributionControl: { compact: false },
         cooperativeGestures: true,
         locale: { 'CooperativeGesturesHandler.WindowsHelpText': hints.windows, 'CooperativeGesturesHandler.MacHelpText': hints.mac, 'CooperativeGesturesHandler.MobileHelpText': hints.mobile },
       });
       const live = map;
+      // the wheel alone scrolls the page (cooperative gestures), so the whole zoom range needs buttons
+      live.addControl(new ml.NavigationControl({ showCompass: false }), 'top-right');
       (el.current as HTMLDivElement & { __lkMap?: MlMap }).__lkMap = live;
       const ro = new ResizeObserver(() => live.resize());
       ro.observe(el.current);
@@ -97,6 +107,7 @@ export function CityMap({ points, me, activeId, onPointClick, onReady, ariaLabel
       node.className = 'lk-flag';
       node.style.animationDelay = `${Math.min(i * 70, 700)}ms`;
       node.setAttribute('aria-label', p.title);
+      if (p.id === mainId) node.dataset.main = 'true';
       const label = document.createElement('span');
       label.textContent = p.label;
       node.append(label);
@@ -107,6 +118,11 @@ export function CityMap({ points, me, activeId, onPointClick, onReady, ariaLabel
       drawn.set(p.id, new m.ml.Marker({ element: node, anchor: 'bottom' }).setLngLat([p.lng, p.lat]).addTo(m.map));
     });
     const ms = still() ? 0 : 2600;
+    const main = me ? undefined : points.find((p) => p.id === mainId);
+    if (main) {
+      m.map.easeTo({ center: [main.lng, main.lat], zoom: MAIN_ZOOM, pitch: 60, bearing: -12, duration: ms, padding: { top: 40, bottom: 40, right: 0, left: m.map.getContainer().clientWidth > 700 ? 170 : 0 } });
+      return;
+    }
     const group = me ? points.slice(0, Math.max(1, points.filter((p) => near(p, me)).length)) : points.filter((p) => near(p));
     if (!group.length && !me) {
       m.map.easeTo({ ...CITY_CAMERA, center: [44.7995, 41.7085], zoom: 15.25, bearing: 10, duration: ms });
@@ -119,7 +135,7 @@ export function CityMap({ points, me, activeId, onPointClick, onReady, ariaLabel
     // never further out than where buildings are still drawn: a city, not a chart
     const zoom = Math.min(15.6, Math.max(13.9, Math.log2((Math.min(m.map.getContainer().clientWidth, 900) * 19.5) / km) + 0.1));
     m.map.easeTo({ center: [centre.lng, centre.lat], zoom, pitch: 58, bearing: -12, duration: ms, padding: { top: 40, bottom: 40, right: 0, left: m.map.getContainer().clientWidth > 700 ? 170 : 0 } });
-  }, [m, points, me]);
+  }, [m, points, me, mainId]);
 
   React.useEffect(() => {
     if (!m || !me) return;
@@ -132,13 +148,13 @@ export function CityMap({ points, me, activeId, onPointClick, onReady, ariaLabel
   React.useEffect(() => {
     flags.current.forEach((mk, id) => {
       mk.getElement().dataset.active = String(id === activeId);
-      mk.getElement().style.zIndex = id === activeId ? '3' : '';
+      mk.getElement().style.zIndex = id === activeId ? '3' : id === mainId ? '2' : '';
     });
     const p = points.find((x) => x.id === activeId);
     if (!m || !p) return;
     const go = setTimeout(() => m.map.flyTo({ center: [p.lng, p.lat], zoom: 16, pitch: 60, speed: 1.1, maxDuration: 1800, animate: !still() }), 180);
     return () => clearTimeout(go);
-  }, [m, activeId, points]);
+  }, [m, activeId, mainId, points]);
 
   return <div ref={el} data-ready={m ? 'true' : 'false'} role="region" aria-label={ariaLabel} className={`lk-city ${className ?? ''}`} />;
 }

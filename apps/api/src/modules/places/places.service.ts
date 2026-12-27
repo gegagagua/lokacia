@@ -1,8 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
-import { and, asc, businessTypes, desc, eq, gt, gte, ilike, inArray, isNotNull, isNull, listedPlaces, lt, ne, newId, or, placeBookings, placeOrders, placeResources, places, placeServices, placeSms, sql, users, type Tx } from '@lokacia/db';
+import { and, asc, businessTypes, desc, eq, gt, gte, ilike, inArray, isNotNull, isNull, listedPlaces, lt, ne, newId, notInArray, or, placeBookings, placeOrders, placeResources, places, placeServices, placeSms, sql, users, type Tx } from '@lokacia/db';
 import {
-  addDays, computeNights, computeSlots, type Night, type nightsQuerySchema, PLACE_PLAN_INFO, type PlacePlan, stayRange, tbilisiDate, tbilisiInstant, TRIAL_DAYS, TRIAL_MAX_RESOURCES, type adminPlacePlanSchema, type AdminPlaceRow, type bookingCreateSchema, type bookingManualSchema,
+  addDays, computeNights, computeSlots, RETIRED_PLACE_CATEGORIES, type Night, type nightsQuerySchema, PLACE_PLAN_INFO, type PlacePlan, stayRange, tbilisiDate, tbilisiInstant, TRIAL_DAYS, TRIAL_MAX_RESOURCES, type adminPlacePlanSchema, type AdminPlaceRow, type bookingCreateSchema, type bookingManualSchema,
   type BookingPublicDto, type BookingStatus, type PlaceBookingDto, type PlaceCardDto, PlacePinDto, type PlaceCategory, type placeCheckoutSchema, type placeCreateSchema, type PlaceCustomerDto, type PlaceOwnerDto, type PlacePublicDto,
   type placeResourceSchema, type placeServiceSchema, type placeUpdateSchema, type Slot, type slotsQuerySchema,
 } from '@lokacia/contracts';
@@ -47,7 +47,7 @@ export class PlacesService {
     const rows = await this.dbs.db
       .select({ p: places, fromMinor: sql<number | null>`(select min(ps.price_minor) from place_services ps where ps.place_id = "places"."id" and ps.active and ps.deleted_at is null)` })
       .from(places)
-      .where(and(eq(places.active, true), isNull(places.deletedAt), q.category ? eq(places.category, q.category) : undefined))
+      .where(and(eq(places.active, true), isNull(places.deletedAt), notInArray(places.category, [...RETIRED_PLACE_CATEGORIES]), q.category ? eq(places.category, q.category) : undefined))
       .orderBy(desc(places.createdAt))
       .limit(q.limit);
     const own: PlaceCardDto[] = rows.map(({ p, fromMinor }) => ({ id: p.id, slug: p.slug, name: p.name, category: p.category, address: p.address, photo: p.photos[0] ?? null, fromMinor, phone: p.phone, lat: p.lat, lng: p.lng, updatedAt: p.updatedAt.toISOString() }));
@@ -71,12 +71,12 @@ export class PlacesService {
     const rows = await this.dbs.db
       .select({ id: places.id, slug: places.slug, name: places.name, category: places.category, address: places.address, phone: places.phone, photos: places.photos, lat: places.lat, lng: places.lng, fromMinor: sql<number | null>`(select min(ps.price_minor) from place_services ps where ps.place_id = "places"."id" and ps.active and ps.deleted_at is null)` })
       .from(places)
-      .where(and(eq(places.active, true), isNull(places.deletedAt), isNotNull(places.lat), isNotNull(places.lng)))
+      .where(and(eq(places.active, true), isNull(places.deletedAt), notInArray(places.category, [...RETIRED_PLACE_CATEGORIES]), isNotNull(places.lat), isNotNull(places.lng)))
       .orderBy(desc(places.createdAt))
       .limit(5000);
     const own: PlacePinDto[] = rows.map(({ photos, lat, lng, ...r }) => ({ ...r, photo: photos[0] ?? null, lat: lat!, lng: lng! }));
     const listed = await this.listed(undefined, 5000);
-    return [...own, ...listed.flatMap((l) => (l.lat === null || l.lng === null ? [] : [{ id: l.id, slug: null, name: l.name, category: l.category, address: l.address, phone: l.phone, photo: null, fromMinor: null, lat: l.lat, lng: l.lng }]))];
+    return [...own, ...listed.flatMap((l) => (l.lat === null || l.lng === null ? [] : [{ id: l.id, slug: null, name: l.name, category: l.category, address: l.address, phone: l.phone, photo: null, fromMinor: null, lat: l.lat, lng: l.lng, ...(l.main ? { main: true } : {}) }]))];
   }
 
   private async publicPlace(slug: string) {

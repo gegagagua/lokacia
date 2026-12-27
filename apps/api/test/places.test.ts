@@ -85,6 +85,9 @@ describe('booking platform', () => {
       // every place that has its own page is ahead of every directory entry
       expect(all.findIndex((x) => x.slug === null), url).toBeGreaterThan(all.map((x) => x.slug !== null).lastIndexOf(true));
     }
+    // the home map opens on the entry marked as main
+    await ctx.db.update(listedPlaces).set({ main: true }).where(eq(listedPlaces.id, e!.id));
+    expect(((await ctx.http().get('/v1/places/pins')).body as { id: string; main?: boolean }[]).filter((x) => x.main).map((x) => x.id)).toContain(e!.id);
     expect(((await ctx.http().get('/v1/places?limit=60&category=auto')).body as { id: string }[]).some((x) => x.id === e!.id)).toBe(false);
     expect(((await ctx.http().get('/v1/places?limit=1&category=education')).body as { slug: string | null }[]).map((x) => x.slug)).toEqual([p.slug]);
     await ctx.db.update(listedPlaces).set({ deletedAt: new Date() }).where(eq(listedPlaces.id, e!.id));

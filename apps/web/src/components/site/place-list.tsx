@@ -11,7 +11,7 @@ import { routeUrl } from '@/lib/route';
 import { ListedNote } from './place-cards';
 import { money, photoSize, photoSrcSet } from '@/lib/when';
 
-const FILTERS = ['salon', 'barber', 'internet_cafe', 'cottage', 'sport', 'rental', 'studio'] as const;
+const FILTERS = ['salon', 'barber', 'internet_cafe', 'sport', 'rental', 'studio'] as const;
 
 export async function PlaceList({ category }: { category?: PlaceCategory }) {
   const [t, locale, places] = await Promise.all([getTranslations('site'), getAppLocale(), listPlaces(category)]);

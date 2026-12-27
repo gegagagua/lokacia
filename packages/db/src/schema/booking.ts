@@ -50,6 +50,8 @@ export const listedPlaces = pgTable(
     /** Where the entry was taken from. */
     source: text('source').notNull(),
     sort: integer('sort').notNull().default(0),
+    /** The place the home map opens on; one row at most. */
+    main: boolean('main').notNull().default(false),
   },
   (t) => [index('listed_places_category_idx').on(t.category)],
 );
