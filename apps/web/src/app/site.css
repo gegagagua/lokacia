@@ -1,0 +1,19 @@
+/*
+ * Stylesheet of the booking site: only the files its pages use are scanned, so visitors do not download
+ * the classes of the earlier portal (about 140 KB against 40). A new folder used by a (site) page must be listed here.
+ */
+@import 'tailwindcss' source(none);
+@import '@lokacia/ui/theme.css';
+@import './base.css';
+
+@source './(site)';
+@source './layout.tsx';
+@source './error.tsx';
+@source './not-found.tsx';
+@source '../components/site';
+@source '../components/panel';
+@source '../components/portal/seo.tsx';
+@source '../i18n';
+@source '../lib';
+@source '../../../../packages/ui/src/map';
+@source '../../../../packages/ui/src/brand';

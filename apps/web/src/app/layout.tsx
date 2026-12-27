@@ -7,7 +7,7 @@ import { HTML_LANG } from '@/i18n/locale';
 import { getAppLocale, getRequestPathname, localeSeo } from '@/i18n/server';
 import { withBase } from '@/lib/base-path';
 import { absUrl, SITE_NAME, SITE_URL } from '@/lib/site';
-import './globals.css';
+import './site.css';
 
 const font = localFont({
   variable: '--font-brand',

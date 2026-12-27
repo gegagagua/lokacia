@@ -16,6 +16,11 @@ const CityMap = dynamic(() => import('@lokacia/ui/map').then((m) => m.CityMap), 
 const TABS = ['salon', 'barber', 'internet_cafe', 'cottage'] as const satisfies readonly PlaceCategory[];
 const STEP = 12;
 type Pin = PlacePinDto & { m?: number };
+const citySet = (name: string) => [720, 1080].map((w) => `${withBase(`/city/${name}-${w}.webp`)} ${w}w`).concat(`${withBase(`/city/${name}.webp`)} 1440w`).join(', ');
+const CITY = { light: citySet('light'), dark: citySet('dark') };
+// a phone is told the picture is narrower than it is: it sits behind the page, and 720 px is plenty for it
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const CITY_SIZES = '(min-width: 1024px) 70vw, 55vw';
 
 /** First screen: the 3D city and, on top of it, the list of places. The list is in the HTML, so it is there before the map. */
 export function CityHero({ initial }: { initial: PlacePinDto[] }) {
@@ -36,16 +41,16 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
   const [live, setLive] = React.useState(false);
   const [mapOn, setMapOn] = React.useState(false);
 
-  // The map library is large: it starts after the page itself is ready, on a phone with the first touch or a few seconds later.
-  // The still picture of the same view is there until then.
+  // The map library is large. On a wide screen it starts once the page itself is ready; on a phone only when the visitor
+  // asks for it (the button on the picture, or "near me"), so scrolling the page never loads or runs it.
   React.useEffect(() => {
+    if (!window.matchMedia('(min-width: 1024px)').matches) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const on = () => setMapOn(true);
-    const wide = window.matchMedia('(min-width: 1024px)').matches;
-    const start = () => (timer = setTimeout(on, wide ? 200 : 6000));
+    const start = () => (timer = setTimeout(on, 200));
     if (document.readyState === 'complete') start();
     else window.addEventListener('load', start, { once: true });
-    const touch = ['pointerdown', 'touchstart', 'scroll', 'keydown'] as const;
+    const touch = ['pointerdown', 'keydown'] as const;
     touch.forEach((x) => window.addEventListener(x, on, { once: true, passive: true }));
     return () => {
       clearTimeout(timer);
@@ -76,11 +81,13 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
 
   return (
     <section className="relative isolate overflow-hidden bg-surface-3 lg:h-[calc(100svh-64px)] lg:max-h-[900px] lg:min-h-[620px]">
-      <div className="city-map relative h-[44svh] min-h-[280px] lg:absolute lg:inset-0 lg:left-[min(30vw,420px)] lg:h-auto">
+      <div className={`city-map relative lg:absolute lg:inset-0 lg:left-[min(30vw,420px)] lg:block lg:h-auto ${mapOn ? 'h-[44svh] min-h-[280px]' : 'hidden'}`}>
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcSet={withBase('/city/dark.webp')} />
-          {/* eslint-disable-next-line @next/next/no-img-element -- a fixed picture, already the right size */}
-          <img src={withBase('/city/light.webp')} alt="" width={1440} height={960} fetchPriority="low" className="absolute inset-0 h-full w-full object-cover" />
+          {/* a phone opens with the list alone; the map comes when the visitor asks for it, so no picture is downloaded there */}
+          <source media="(max-width: 1023px)" srcSet={BLANK} />
+          <source media="(prefers-color-scheme: dark)" srcSet={CITY.dark} sizes={CITY_SIZES} />
+          {/* eslint-disable-next-line @next/next/no-img-element -- a fixed picture, already the right sizes */}
+          <img src={withBase('/city/light.webp')} srcSet={CITY.light} sizes={CITY_SIZES} alt="" width={1440} height={960} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         </picture>
         {mapOn && (
           <CityMap points={points} me={me} activeId={active} onPointClick={(slug) => router.push(lp(`/${slug}`))} onReady={() => setLive(true)} ariaLabel={me ? n('map') : t('map')} hints={hints} className={`absolute inset-0 transition-opacity duration-700 ${live ? 'opacity-100' : 'opacity-0'}`} />
@@ -88,14 +95,21 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[62vw] bg-[linear-gradient(90deg,var(--bg)_0,var(--bg)_44%,transparent)] lg:block" />
 
-      <div className="container-page pointer-events-none relative z-10 -mt-7 max-lg:px-0 lg:mt-0 lg:flex lg:h-full lg:items-center lg:py-8">
+      <div className={`container-page pointer-events-none relative z-10 max-lg:px-0 lg:mt-0 lg:flex lg:h-full lg:items-center lg:py-8 ${mapOn ? '-mt-7' : ''}`}>
         <div className="pointer-events-auto flex min-h-0 flex-col rounded-t-[28px] bg-surface px-5 pb-8 pt-7 lg:max-h-full lg:w-[460px] lg:rounded-[28px] lg:p-8 lg:shadow-lg">
           <h1 className="text-[32px] leading-[1.14] tracking-tight sm:text-[38px] lg:text-[42px]">{t('title')}</h1>
           <p className="mt-3 text-[16px] text-muted">{t('lead')}</p>
-          <button type="button" onClick={find} disabled={busy} aria-busy={busy} className="btn btn-accent mt-5 w-full">
-            <LocateIcon />
-            {busy ? n('locating') : me ? n('again') : n('button')}
-          </button>
+          <div className="mt-5 flex gap-2">
+            <button type="button" onClick={find} disabled={busy} aria-busy={busy} className="btn btn-accent min-w-0 flex-1">
+              <LocateIcon />
+              {busy ? n('locating') : me ? n('again') : n('button')}
+            </button>
+            {!mapOn && (
+              <button type="button" onClick={() => setMapOn(true)} className="btn btn-quiet px-4 lg:hidden">
+                {t('openMap')}
+              </button>
+            )}
+          </div>
           <p role="alert" className={error ? 'mt-3 text-[15px]' : ''}>
             {error && n(error)}
           </p>

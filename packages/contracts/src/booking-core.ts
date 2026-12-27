@@ -241,10 +241,14 @@ export type PlaceCardDto = {
   address: string;
   photo: string | null;
   fromMinor: number | null;
+  /** The business number, the same one its page shows. */
+  phone: string;
+  lat: number | null;
+  lng: number | null;
   updatedAt: string;
 };
 /** Every listed place that has a point on the map. The browser sorts them by distance, so a visitor's position is never sent to us. */
-export type PlacePinDto = Omit<PlaceCardDto, 'updatedAt'> & { lat: number; lng: number };
+export type PlacePinDto = Omit<PlaceCardDto, 'updatedAt' | 'lat' | 'lng'> & { lat: number; lng: number };
 export type PlacePublicDto = {
   id: string;
   slug: string;

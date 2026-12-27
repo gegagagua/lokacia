@@ -182,7 +182,12 @@
     "all": "All",
     "from": "from {price}",
     "empty": "No places in this category yet",
-    "emptyText": "If you run one, your page will be the first here."
+    "emptyText": "If you run one, your page will be the first here.",
+    "homeTitle": "Places you can book right now",
+    "route": "Directions",
+    "call": "Call",
+    "book": "Book",
+    "seeAll": "See all places"
   },
   "owners": {
     "example": "What the client sees",
@@ -311,7 +316,8 @@
     "emptyText": "We are filling the list now. Add your salon, internet cafe or cottage and clients will find it on the map.",
     "zoomWindows": "Hold Ctrl and scroll to zoom",
     "zoomMac": "Hold ⌘ and scroll to zoom",
-    "zoomMobile": "Use two fingers to move the map"
+    "zoomMobile": "Use two fingers to move the map",
+    "openMap": "Map"
   },
   "story": {
     "title": "How a booking happens",

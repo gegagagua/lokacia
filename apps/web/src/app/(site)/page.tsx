@@ -1,13 +1,12 @@
 import { getTranslations } from 'next-intl/server';
 import { PLACE_PLAN_INFO, PLACE_PLANS } from '@lokacia/contracts/core';
 import { JsonLd, pageMetadata } from '@/components/portal/seo';
-import { Board, type BoardKind } from '@/components/site/boards';
 import { CityHero } from '@/components/site/city-hero';
 import { Faq } from '@/components/site/faq';
 import { NamePlate } from '@/components/site/name-plate';
+import { PlaceCards } from '@/components/site/place-cards';
 import { Pricing } from '@/components/site/pricing';
 import { Story } from '@/components/site/story';
-import Link from '@/i18n/link';
 import { ClientMessages } from '@/i18n/messages-provider';
 import { withBase } from '@/lib/base-path';
 import { listPins } from '@/lib/places';
@@ -19,21 +18,6 @@ export async function generateMetadata() {
   return { ...meta, title: { absolute: `${t('title')} | ${SITE_NAME}` } };
 }
 
-const BOARD_LINK: Record<BoardKind, string> = { salon: '/for/salon', cafe: '/for/internet-cafe', cottage: '/for/cottage' };
-
-async function BoardText({ kind }: { kind: BoardKind }) {
-  const t = await getTranslations('site.boards');
-  return (
-    <div>
-      <h3 className="text-[24px] leading-[1.25] md:text-[28px]">{t(`${kind}.title`)}</h3>
-      <p className="mt-3 max-w-[48ch] text-[17px] text-muted">{t(`${kind}.text`)}</p>
-      <Link href={BOARD_LINK[kind]} prefetch={false} className="link mt-3 inline-block py-1">
-        {t(`link.${kind}`)}
-      </Link>
-    </div>
-  );
-}
-
 export default async function Home() {
   const [t, m] = await Promise.all([getTranslations('site'), getTranslations('site.meta')]);
   return (
@@ -42,23 +26,7 @@ export default async function Home() {
         <CityHero initial={await listPins()} />
       </ClientMessages>
 
-      <section className="container-page py-16 md:py-24">
-        <h2 className="max-w-[24ch] text-[30px] leading-[1.2] md:text-[44px]">{t('boards.title')}</h2>
-        <div className="mt-10 grid items-center gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-          <BoardText kind="salon" />
-          <Board kind="salon" />
-        </div>
-        <div className="mt-16 grid gap-x-10 gap-y-16 md:mt-20 lg:grid-cols-2">
-          {(['cafe', 'cottage'] as const).map((kind) => (
-            <div key={kind} className="flex flex-col gap-6">
-              <BoardText kind={kind} />
-              <div className="mt-auto">
-                <Board kind={kind} />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <PlaceCards />
 
       <Story />
 
@@ -85,7 +53,7 @@ export default async function Home() {
       </div>
       <section className="relative isolate overflow-hidden bg-[#0e0f1a]">
         {/* eslint-disable-next-line @next/next/no-img-element -- a fixed picture, already the right size */}
-        <img src={withBase('/city/dark.webp')} alt="" width={1440} height={960} loading="lazy" className="city-back absolute inset-0 -z-10 h-full w-full object-cover opacity-70" />
+        <img src={withBase('/city/dark.webp')} srcSet={`${withBase('/city/dark-720.webp')} 720w, ${withBase('/city/dark-1080.webp')} 1080w, ${withBase('/city/dark.webp')} 1440w`} sizes="100vw" alt="" width={1440} height={960} loading="lazy" decoding="async" className="city-back absolute inset-0 -z-10 h-full w-full object-cover opacity-70" />
         <div className="container-page py-20 md:py-32">
           <ClientMessages only={['site.hero']}>
             <NamePlate title={t('final.title')} />

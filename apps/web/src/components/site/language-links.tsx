@@ -21,6 +21,8 @@ export function LanguageLinks({ label }: { label: string }) {
           aria-label={NAMES[l]}
           aria-current={l === locale ? 'true' : undefined}
           onClick={() => (document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`)}
+          // system font for the Russian label: otherwise three letters make every Georgian page download the Cyrillic font
+          style={l === 'ru' && locale !== 'ru' ? { fontFamily: 'system-ui, sans-serif' } : undefined}
           className="rounded-button px-2.5 py-2 text-muted hover:text-text aria-[current]:font-bold aria-[current]:text-text aria-[current]:underline aria-[current]:underline-offset-4"
         >
           {SHORT[l]}

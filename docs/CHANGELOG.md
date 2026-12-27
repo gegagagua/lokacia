@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27 — Places on the home page, faster phones, card payments on
+- Home page lists the places themselves: address, phone, route and booking buttons, in place of the example calendars.
+- Phones: the first screen is the title, "near me" and the list; the map opens on request; no scroll-driven 3D.
+- Speed: stylesheet 143 → 46 KB and inlined, Cyrillic font no longer loaded on Georgian pages, smaller city pictures with long caching. Lighthouse mobile on a local production build: 93–100 performance, 100 accessibility, best practices and SEO.
+- SEO: `llms.txt`, shorter `robots.txt` (only the booking site's private paths).
+- Dodo Payments switched on in production (two plan products and a webhook on the shared account).
+- Advertising videos: `video/` (Remotion), see its README.
+
 ## 2026-12-20 — New design
 - Home page opens with a 3D map of Tbilisi and the list of places next to it; the camera follows the list.
 - New mark, colours and lighter type on every page; scroll-driven 3D phone, cards and parallax.

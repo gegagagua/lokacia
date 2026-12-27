@@ -1,0 +1,25 @@
+# lokacia.ge
+
+> lokacia.ge is a Georgian service where a business makes its own page with prices, address and online booking, and customers book without a phone call. Languages: Georgian (default), English (/en), Russian (/ru).
+
+## For customers
+- [Places with online booking](https://lokacia.ge/places): salons, barbers, internet cafes, cottages and other places; price, address, route and free times.
+- Each place has a page at `https://lokacia.ge/<name>` with services, prices, working hours, map, entrance and parking notes, phone and a booking form.
+- Booking is free for the customer. The service itself is paid at the place. A confirmation and a cancel link arrive by SMS.
+
+## For business owners
+- [Salons](https://lokacia.ge/for/salon): booking by specialist and hour.
+- [Barbers](https://lokacia.ge/for/barber)
+- [Internet cafes](https://lokacia.ge/for/internet-cafe): several seats booked by the hour.
+- [Cottages](https://lokacia.ge/for/cottage): booking by night.
+- A page is made in about 5 minutes from a phone. It comes with a printable QR sign, a calendar, a customer list and SMS reminders.
+
+## Prices (GEL per month)
+- Free: the page without online booking.
+- Standard, 39 GEL: online booking, 200 SMS a month, up to 5 specialists or seats.
+- Business, 79 GEL: online booking, 600 SMS a month, up to 60 specialists or seats.
+- 14 days free trial for a new account. Paid in advance for 1, 3 or 12 months by card, without automatic renewal.
+
+## Legal
+- [Terms](https://lokacia.ge/pages/terms)
+- [Privacy](https://lokacia.ge/pages/privacy)

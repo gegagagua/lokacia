@@ -50,12 +50,12 @@ export class PlacesService {
       .where(and(eq(places.active, true), isNull(places.deletedAt), q.category ? eq(places.category, q.category) : undefined))
       .orderBy(desc(places.createdAt))
       .limit(q.limit);
-    return rows.map(({ p, fromMinor }) => ({ id: p.id, slug: p.slug, name: p.name, category: p.category, address: p.address, photo: p.photos[0] ?? null, fromMinor, updatedAt: p.updatedAt.toISOString() }));
+    return rows.map(({ p, fromMinor }) => ({ id: p.id, slug: p.slug, name: p.name, category: p.category, address: p.address, photo: p.photos[0] ?? null, fromMinor, phone: p.phone, lat: p.lat, lng: p.lng, updatedAt: p.updatedAt.toISOString() }));
   }
 
   async pins(): Promise<PlacePinDto[]> {
     const rows = await this.dbs.db
-      .select({ id: places.id, slug: places.slug, name: places.name, category: places.category, address: places.address, photos: places.photos, lat: places.lat, lng: places.lng, fromMinor: sql<number | null>`(select min(ps.price_minor) from place_services ps where ps.place_id = "places"."id" and ps.active and ps.deleted_at is null)` })
+      .select({ id: places.id, slug: places.slug, name: places.name, category: places.category, address: places.address, phone: places.phone, photos: places.photos, lat: places.lat, lng: places.lng, fromMinor: sql<number | null>`(select min(ps.price_minor) from place_services ps where ps.place_id = "places"."id" and ps.active and ps.deleted_at is null)` })
       .from(places)
       .where(and(eq(places.active, true), isNull(places.deletedAt), isNotNull(places.lat), isNotNull(places.lng)))
       .orderBy(desc(places.createdAt))

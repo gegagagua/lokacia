@@ -46,12 +46,19 @@ const config: NextConfig = {
   poweredByHeader: false,
   transpilePackages: ['@lokacia/ui', '@lokacia/contracts'],
   typedRoutes: false,
+  // one request less before the first paint: the stylesheet (about 25 KB) travels inside the HTML
+  experimental: { inlineCss: true },
   images: { dangerouslyAllowSVG: true, contentDispositionType: 'inline', localPatterns: [{ pathname: `${BASE_PATH}/api/v1/media/**` }] },
   async rewrites() {
     return [{ source: '/api/v1/:path*', destination: `${API_URL}/v1/:path*` }];
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // pictures of the city never change under the same name (a new picture gets a new name)
+      { source: '/city/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+      { source: '/:file(icon-192.png|icon-512.png|icon-maskable-512.png|favicon-32.png|logo.svg|logo-dark.svg|manifest.webmanifest)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
+    ];
   },
 };
 

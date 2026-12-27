@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/site';
 
-const PRIVATE = ['/panel', '/b/', '/account', '/login', '/checkout', '/confirm', '/compare/', '/alerts/', '/demand/new', '/listings/*/book', '/listings/*/offer', '/search?*bbox='];
+/** Owner panel, a customer's own booking and login. The earlier portal's private paths are listed only while it is served. */
+const PRIVATE = ['/panel', '/b/', '/login', ...(process.env.LEGACY_PORTAL === 'true' ? ['/account', '/checkout', '/confirm', '/compare/', '/alerts/', '/demand/new', '/listings/*/book', '/listings/*/offer', '/search?*bbox='] : [])];
 
 export default function robots(): MetadataRoute.Robots {
   return {

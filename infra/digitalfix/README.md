@@ -30,7 +30,7 @@ JWT_ACCESS_SECRET= JWT_REFRESH_SECRET= IP_HASH_SALT= PAYMENTS_WEBHOOK_SECRET=   
 SMS_PROVIDER=sendivos
 SMS_API_KEY=                   # Sendivos API key; must not be empty, without a real one nobody can log in
 SMS_SENDER=
-DODO_MODE=live                 # the pay button appears when all four DODO_ values are set
+DODO_MODE=live                 # the pay button appears when all four DODO_ values are set (set on 2026-12-27)
 DODO_API_KEY=
 DODO_WEBHOOK_SECRET=           # webhook: https://lokacia.ge/api/v1/places/webhooks/dodo
 DODO_PRODUCT_STANDARD=         # 39 GEL, one-time

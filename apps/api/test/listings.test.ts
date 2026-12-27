@@ -1,6 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp, loginAs, PHONES } from './helpers';
 
+const monthsAgo = (n: number) => {
+  const d = new Date();
+  d.setUTCMonth(d.getUTCMonth() - n, 1);
+  return d.toISOString().slice(0, 10);
+};
 const cafe = {
   businessTypes: ['cafe'],
   dealType: 'rent',
@@ -12,10 +17,11 @@ const cafe = {
   areaM2: 60,
   priceMinor: 300000,
   passport: { powerKw: 25, ceilingM: 3.4, hasHood: true, hasGas: true, wetPoints: 2, widthM: 6, depthM: 10 },
+  // three closures inside the last three years, whatever today's date is
   history: [
-    { businessName: 'A', startedAt: '2023-01-01', endedAt: '2023-12-01' },
-    { businessName: 'B', startedAt: '2024-01-01', endedAt: '2024-10-01' },
-    { businessName: 'C', startedAt: '2024-11-01', endedAt: '2025-12-01' },
+    { businessName: 'A', startedAt: monthsAgo(34), endedAt: monthsAgo(26) },
+    { businessName: 'B', startedAt: monthsAgo(25), endedAt: monthsAgo(16) },
+    { businessName: 'C', startedAt: monthsAgo(15), endedAt: monthsAgo(3) },
   ],
 };
 

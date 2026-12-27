@@ -71,7 +71,8 @@ describe('booking platform', () => {
     const p = await create({ lat: 41.71, lng: 44.79 });
     for (const url of ['/v1/places/pins', '/v1/places?limit=60']) {
       const row = ((await ctx.http().get(url)).body as { slug: string; fromMinor: number | null }[]).find((x) => x.slug === p.slug);
-      expect(row, url).toMatchObject({ fromMinor: 5000 });
+      // the home page list needs the route point and the number to call
+      expect(row, url).toMatchObject({ fromMinor: 5000, lat: 41.71, lng: 44.79, phone: expect.stringMatching(/^\+995/) });
     }
   });
 
