@@ -64,6 +64,13 @@
       "when": 1798407422860,
       "tag": "0008_listed_places_more",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798409291141,
+      "tag": "0009_listed_places_map",
+      "breakpoints": true
     }
   ]
 }

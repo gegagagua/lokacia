@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { PlaceCategory, PlacePinDto } from '@lokacia/contracts/core';
 import { toAppLocale } from '@lokacia/contracts/format';
 import Link, { useLocalizedPath } from '@/i18n/link';
-import { routeUrl } from '@/lib/route';
+import { placeUrl } from '@/lib/place-link';
 import { apiFetch } from '@/lib/api-client';
 import { LocateIcon } from './pin-icon';
 import { currentPosition, distanceM, distanceParts, PositionError, type LatLng } from '@/lib/geo';
@@ -57,11 +57,11 @@ function Results({ me, pins, onAgain }: { me: LatLng; pins: (PlacePinDto & { m: 
   React.useEffect(() => heading.current?.focus({ preventScroll: true }), []);
   const list = React.useMemo(() => pins.slice(0, shown), [pins, shown]);
   const points = React.useMemo(() => list.map((x, i) => ({ id: x.id, lat: x.lat, lng: x.lng, label: String(i + 1), title: x.name })), [list]);
-  // a place with a page opens it; a directory entry has none, so its pin opens the route
+  // a place with a page opens it; a directory entry has none, so its pin opens the place's card on Google Maps
   const open = (id: string) => {
     const x = list.find((y) => y.id === id);
     if (!x) return;
-    if (x.slug === null) window.open(routeUrl(x), '_blank', 'noopener');
+    if (x.slug === null) window.open(placeUrl(x), '_blank', 'noopener');
     else router.push(lp(`/${x.slug}`));
   };
   // zoom to what is really near; the rest is found by moving the map
@@ -94,7 +94,7 @@ function Results({ me, pins, onAgain }: { me: LatLng; pins: (PlacePinDto & { m: 
                     <div className="min-w-0 flex-1">
                       <h3 className="text-[18px] leading-snug">
                         {x.slug === null ? (
-                          <a href={routeUrl(x)} target="_blank" rel="noopener noreferrer" aria-label={`${p('route')}: ${x.name}`} className="after:absolute after:inset-0 hover:underline hover:underline-offset-4">
+                          <a href={placeUrl(x)} target="_blank" rel="noopener noreferrer" aria-label={`${x.name}, ${p('onMapNewTab')}`} className="after:absolute after:inset-0 hover:underline hover:underline-offset-4">
                             {x.name}
                           </a>
                         ) : (

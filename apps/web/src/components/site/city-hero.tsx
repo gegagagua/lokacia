@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { PlaceCategory, PlacePinDto } from '@lokacia/contracts/core';
 import { toAppLocale } from '@lokacia/contracts/format';
 import Link, { useLocalizedPath } from '@/i18n/link';
-import { routeUrl } from '@/lib/route';
+import { placeUrl } from '@/lib/place-link';
 import { apiFetch } from '@/lib/api-client';
 import { withBase } from '@/lib/base-path';
 import { currentPosition, distanceM, distanceParts, PositionError, type LatLng } from '@/lib/geo';
@@ -85,11 +85,11 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
     [pins, cat, locale],
   );
   const mainId = React.useMemo(() => pins.find((x) => x.main)?.id ?? null, [pins]);
-  // a place with a page opens it; a directory entry has none, so its pin opens the route
+  // a place with a page opens it; a directory entry has none, so its pin opens the place's card on Google Maps
   const open = (id: string) => {
     const x = pins.find((y) => y.id === id);
     if (!x) return;
-    if (x.slug === null) window.open(routeUrl(x), '_blank', 'noopener');
+    if (x.slug === null) window.open(placeUrl(x), '_blank', 'noopener');
     else router.push(lp(`/${x.slug}`));
   };
   const hints = { windows: t('zoomWindows'), mac: t('zoomMac'), mobile: t('zoomMobile') };
@@ -159,7 +159,7 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
                         <div className="min-w-0 flex-1">
                           <h2 className="text-[17px] leading-snug">
                             {x.slug === null ? (
-                              <a href={routeUrl(x)} target="_blank" rel="noopener noreferrer" aria-label={`${p('route')}: ${x.name}`} className="after:absolute after:inset-0 group-hover:text-link">
+                              <a href={placeUrl(x)} target="_blank" rel="noopener noreferrer" aria-label={`${x.name}, ${p('onMapNewTab')}`} className="after:absolute after:inset-0 group-hover:text-link">
                                 {x.name}
                               </a>
                             ) : (

@@ -250,6 +250,8 @@ export type PlaceCardDto = {
   lng: number | null;
   /** The place the home map opens on. */
   main?: boolean;
+  /** A directory entry's own card on Google Maps, when it is known. */
+  mapUrl?: string;
   updatedAt: string;
 };
 /** Every listed place that has a point on the map. The browser sorts them by distance, so a visitor's position is never sent to us. */

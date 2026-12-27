@@ -22,6 +22,8 @@ const MIN = 60_000;
 const UUID = /^[0-9a-f-]{36}$/i;
 const MAX_PLACES_PER_USER = 10;
 const token = () => randomBytes(9).toString('base64url');
+/** A directory entry's own card on Google Maps, made of the id kept with the entry. */
+const mapUrl = (ref: string | null) => (ref ? { mapUrl: `https://www.google.com/maps?cid=${ref}` } : {});
 
 /** Postgres error code through drizzle's wrapper. */
 function pgCode(e: unknown): string | undefined {
@@ -54,7 +56,7 @@ export class PlacesService {
     if (own.length >= q.limit) return own;
     // places with a page come first; directory entries fill the rest of the list
     const listed = await this.listed(q.category, q.limit - own.length);
-    return [...own, ...listed.map((l) => ({ id: l.id, slug: null, name: l.name, category: l.category, address: l.address, photo: null, fromMinor: null, phone: l.phone, lat: l.lat, lng: l.lng, updatedAt: l.updatedAt.toISOString() }))];
+    return [...own, ...listed.map((l) => ({ id: l.id, slug: null, name: l.name, category: l.category, address: l.address, photo: null, fromMinor: null, phone: l.phone, lat: l.lat, lng: l.lng, ...mapUrl(l.mapRef), updatedAt: l.updatedAt.toISOString() }))];
   }
 
   /** Directory entries: businesses listed with their public contact details, without a page or booking. */
@@ -76,7 +78,7 @@ export class PlacesService {
       .limit(5000);
     const own: PlacePinDto[] = rows.map(({ photos, lat, lng, ...r }) => ({ ...r, photo: photos[0] ?? null, lat: lat!, lng: lng! }));
     const listed = await this.listed(undefined, 5000);
-    return [...own, ...listed.flatMap((l) => (l.lat === null || l.lng === null ? [] : [{ id: l.id, slug: null, name: l.name, category: l.category, address: l.address, phone: l.phone, photo: null, fromMinor: null, lat: l.lat, lng: l.lng, ...(l.main ? { main: true } : {}) }]))];
+    return [...own, ...listed.flatMap((l) => (l.lat === null || l.lng === null ? [] : [{ id: l.id, slug: null, name: l.name, category: l.category, address: l.address, phone: l.phone, photo: null, fromMinor: null, lat: l.lat, lng: l.lng, ...(l.main ? { main: true } : {}), ...mapUrl(l.mapRef) }]))];
   }
 
   private async publicPlace(slug: string) {

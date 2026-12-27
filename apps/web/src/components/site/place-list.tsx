@@ -7,8 +7,7 @@ import { ClientMessages } from '@/i18n/messages-provider';
 import { Nearby } from './nearby';
 import { categoryPath, OWNER_PAGES } from '@/lib/categories';
 import { listPlaces } from '@/lib/places';
-import { routeUrl } from '@/lib/route';
-import { ListedNote } from './place-cards';
+import { ListedNote, PlaceCard } from './place-cards';
 import { money, photoSize, photoSrcSet } from '@/lib/when';
 
 const FILTERS = ['salon', 'barber', 'internet_cafe', 'sport', 'rental', 'studio'] as const;
@@ -18,6 +17,9 @@ export async function PlaceList({ category }: { category?: PlaceCategory }) {
   const title = category ? t(`categoriesPlural.${category}`) : t('places.title');
   const chip = 'choice inline-flex min-h-11 items-center px-4 text-[15px] aria-[current]:border-primary aria-[current]:bg-primary aria-[current]:text-primary-contrast';
   const ownerPage = OWNER_PAGES.find((x) => x === category);
+  // places with a page keep their photo cards; directory entries follow as compact cards
+  const own = places.filter((x) => x.slug !== null);
+  const listed = places.filter((x) => x.slug === null);
   return (
     <div className="container-page pb-20 pt-6">
       <Breadcrumbs items={[{ name: t('nav.home'), href: '/' }, { name: t('nav.places'), href: '/places' }, ...(category ? [{ name: title, href: `/places/${categoryPath(category)}` }] : [])]} />
@@ -49,47 +51,43 @@ export async function PlaceList({ category }: { category?: PlaceCategory }) {
           </Link>
         </div>
       ) : (
-        <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {places.map((p, i) =>
-            p.slug === null ? (
-              // a directory entry: no page here, so the card itself carries the route and the number
-              <li key={p.id} className="flex flex-col rounded-card border border-border bg-surface p-5">
-                <h2 className="text-[19px]">{p.name}</h2>
-                <p className="mt-1 text-[15px]">{t(`categories.${p.category}`)}</p>
-                <p className="mt-1 text-[15px] text-muted">{p.address}</p>
-                <a href={`tel:${p.phone}`} className="link mt-1 inline-flex min-h-11 items-center self-start text-[16px] tabular" aria-label={`${t('places.call')}: ${p.name}, ${p.phone}`}>
-                  {p.phone}
-                </a>
-                <a href={routeUrl(p)} target="_blank" rel="noopener noreferrer" className="btn btn-quiet mt-auto" aria-label={`${t('places.route')}: ${p.name}`}>
-                  {t('places.route')}
-                </a>
-              </li>
-            ) : (
-            <li key={p.id} className="relative">
-              {p.photo ? (
-                // eslint-disable-next-line @next/next/no-img-element -- already resized to webp by the media pipeline
-                <img src={photoSize(p.photo, 'md')} srcSet={photoSrcSet(p.photo)} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" alt="" width={480} height={320} loading={i < 2 ? 'eager' : 'lazy'} className="aspect-[3/2] w-full rounded-photo object-cover" />
-              ) : (
-                <div aria-hidden className="grid aspect-[3/2] w-full place-items-center rounded-photo bg-surface-3 px-6 text-center text-[22px] font-bold text-muted">
-                  {p.name}
-                </div>
-              )}
-              <h2 className="mt-3 text-[19px]">
-                <Link href={`/${p.slug}`} prefetch={false} className="after:absolute after:inset-0 hover:underline hover:underline-offset-4">
-                  {p.name}
-                </Link>
-              </h2>
-              <p className="text-[15px] text-muted">{p.address}</p>
-              <p className="mt-1 text-[15px]">
-                {t(`categories.${p.category}`)}
-                {p.fromMinor !== null && <span className="font-bold">, {t('places.from', { price: money(p.fromMinor, locale) })}</span>}
-              </p>
-            </li>
-            ),
+        <>
+          {own.length > 0 && (
+            <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {own.map((p, i) => (
+                <li key={p.id} className="relative">
+                  {p.photo ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- already resized to webp by the media pipeline
+                    <img src={photoSize(p.photo, 'md')} srcSet={photoSrcSet(p.photo)} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" alt="" width={480} height={320} loading={i < 2 ? 'eager' : 'lazy'} className="aspect-[3/2] w-full rounded-photo object-cover" />
+                  ) : (
+                    <div aria-hidden className="grid aspect-[3/2] w-full place-items-center rounded-photo bg-surface-3 px-6 text-center text-[22px] font-bold text-muted">
+                      {p.name}
+                    </div>
+                  )}
+                  <h2 className="mt-3 text-[19px]">
+                    <Link href={`/${p.slug}`} prefetch={false} className="after:absolute after:inset-0 hover:underline hover:underline-offset-4">
+                      {p.name}
+                    </Link>
+                  </h2>
+                  <p className="text-[15px] text-muted">{p.address}</p>
+                  <p className="mt-1 text-[15px]">
+                    {t(`categories.${p.category}`)}
+                    {p.fromMinor !== null && <span className="font-bold">, {t('places.from', { price: money(p.fromMinor, locale) })}</span>}
+                  </p>
+                </li>
+              ))}
+            </ul>
           )}
-        </ul>
+          {listed.length > 0 && (
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+              {listed.map((x) => (
+                <PlaceCard key={x.id} place={x} heading="h2" />
+              ))}
+            </ul>
+          )}
+        </>
       )}
-      {places.some((p) => p.slug === null) && <ListedNote className="mt-8" />}
+      {listed.length > 0 && <ListedNote className="mt-6" />}
     </div>
   );
 }
