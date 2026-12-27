@@ -1,4 +1,5 @@
 import { Footer } from '@/components/site/footer';
+import { GoogleTag } from '@/components/site/google-tag';
 import { Header } from '@/components/site/header';
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -9,6 +10,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         {children}
       </main>
       <Footer />
+      <GoogleTag />
     </>
   );
 }

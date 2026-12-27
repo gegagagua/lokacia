@@ -4,7 +4,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { BookingPublicDto, Night, PlacePublicDto, PlaceServiceDto } from '@lokacia/contracts/core';
 import { MAX_SEATS } from '@lokacia/contracts/core';
 import { normalizePhone, toAppLocale } from '@lokacia/contracts/format';
-import Link from '@/i18n/link';
+import Link, { useLocalizedPath } from '@/i18n/link';
+import { withBase } from '@/lib/base-path';
 import { apiFetch, ClientApiError } from '@/lib/api-client';
 import { addDays, dayLabel, durationParts, money, stayStart, tbilisiDate, weekdayIndex } from '@/lib/when';
 import { NightPicker } from './night-picker';
@@ -68,6 +69,7 @@ function Stepper({ label, value, text, min, max, onChange }: { label: string; va
 export function BookingFlow({ place, today }: Props) {
   const t = useTranslations('booking');
   const locale = toAppLocale(useLocale());
+  const lp = useLocalizedPath();
   const services = place.services;
   const [serviceId, setServiceId] = React.useState(services[0]!.id);
   const service = services.find((s) => s.id === serviceId)!;
@@ -164,9 +166,10 @@ export function BookingFlow({ place, today }: Props) {
         {done.resourceName && <p className="mt-1">{done.resourceName}</p>}
         <p className="mt-4">{t('doneText')}</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href={`/b/${done.token}`} className="btn btn-accent">
+          {/* a full page load, not a client transition: the page behind this link must start without the Google tag */}
+          <a href={withBase(lp(`/b/${done.token}`))} className="btn btn-accent">
             {t('details')}
-          </Link>
+          </a>
           <button
             type="button"
             className="btn border border-white text-white"

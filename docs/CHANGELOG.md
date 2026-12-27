@@ -7,6 +7,7 @@
 - SEO: `llms.txt`, shorter `robots.txt` (only the booking site's private paths).
 - Dodo Payments switched on in production (two plan products and a webhook on the shared account).
 - Advertising videos: `video/` (Remotion), see its README.
+- Google tag and Google Analytics on public pages; off on booking links, login and the owner panel. Privacy page updated in three languages.
 
 ## 2026-12-20 — New design
 - Home page opens with a 3D map of Tbilisi and the list of places next to it; the camera follows the list.

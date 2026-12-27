@@ -20,7 +20,7 @@ module.exports = {
       script: 'server.js',
       node_args: '--max-old-space-size=224',
       // must be localhost: Next normalises 127.0.0.1 to localhost and would treat the /en and /ru rewrites as another site
-      env: { NODE_ENV: 'production', HOSTNAME: 'localhost', PORT: '3111', APP_URL: 'https://lokacia.ge', API_URL: 'http://127.0.0.1:4110', LEGACY_PORTAL: 'false' },
+      env: { NODE_ENV: 'production', HOSTNAME: 'localhost', PORT: '3111', APP_URL: 'https://lokacia.ge', API_URL: 'http://127.0.0.1:4110', LEGACY_PORTAL: 'false', GTM_ID: 'GTM-W5ZTZ6KK' },
     },
   ],
 };
