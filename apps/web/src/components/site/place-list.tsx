@@ -7,6 +7,8 @@ import { ClientMessages } from '@/i18n/messages-provider';
 import { Nearby } from './nearby';
 import { categoryPath, OWNER_PAGES } from '@/lib/categories';
 import { listPlaces } from '@/lib/places';
+import { routeUrl } from '@/lib/route';
+import { ListedNote } from './place-cards';
 import { money, photoSize, photoSrcSet } from '@/lib/when';
 
 const FILTERS = ['salon', 'barber', 'internet_cafe', 'cottage', 'sport', 'rental', 'studio'] as const;
@@ -48,7 +50,21 @@ export async function PlaceList({ category }: { category?: PlaceCategory }) {
         </div>
       ) : (
         <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {places.map((p, i) => (
+          {places.map((p, i) =>
+            p.slug === null ? (
+              // a directory entry: no page here, so the card itself carries the route and the number
+              <li key={p.id} className="flex flex-col rounded-card border border-border bg-surface p-5">
+                <h2 className="text-[19px]">{p.name}</h2>
+                <p className="mt-1 text-[15px]">{t(`categories.${p.category}`)}</p>
+                <p className="mt-1 text-[15px] text-muted">{p.address}</p>
+                <a href={`tel:${p.phone}`} className="link mt-1 inline-flex min-h-11 items-center self-start text-[16px] tabular" aria-label={`${t('places.call')}: ${p.name}, ${p.phone}`}>
+                  {p.phone}
+                </a>
+                <a href={routeUrl(p)} target="_blank" rel="noopener noreferrer" className="btn btn-quiet mt-auto" aria-label={`${t('places.route')}: ${p.name}`}>
+                  {t('places.route')}
+                </a>
+              </li>
+            ) : (
             <li key={p.id} className="relative">
               {p.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element -- already resized to webp by the media pipeline
@@ -69,9 +85,11 @@ export async function PlaceList({ category }: { category?: PlaceCategory }) {
                 {p.fromMinor !== null && <span className="font-bold">, {t('places.from', { price: money(p.fromMinor, locale) })}</span>}
               </p>
             </li>
-          ))}
+            ),
+          )}
         </ul>
       )}
+      {places.some((p) => p.slug === null) && <ListedNote className="mt-8" />}
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { PlaceCategory, PlacePinDto } from '@lokacia/contracts/core';
 import { toAppLocale } from '@lokacia/contracts/format';
 import Link, { useLocalizedPath } from '@/i18n/link';
+import { routeUrl } from '@/lib/route';
 import { apiFetch } from '@/lib/api-client';
 import { LocateIcon } from './pin-icon';
 import { currentPosition, distanceM, distanceParts, PositionError, type LatLng } from '@/lib/geo';
@@ -55,7 +56,14 @@ function Results({ me, pins, onAgain }: { me: LatLng; pins: (PlacePinDto & { m: 
   const heading = React.useRef<HTMLHeadingElement>(null);
   React.useEffect(() => heading.current?.focus({ preventScroll: true }), []);
   const list = React.useMemo(() => pins.slice(0, shown), [pins, shown]);
-  const points = React.useMemo(() => list.map((x, i) => ({ id: x.slug, lat: x.lat, lng: x.lng, label: String(i + 1), title: x.name })), [list]);
+  const points = React.useMemo(() => list.map((x, i) => ({ id: x.id, lat: x.lat, lng: x.lng, label: String(i + 1), title: x.name })), [list]);
+  // a place with a page opens it; a directory entry has none, so its pin opens the route
+  const open = (id: string) => {
+    const x = list.find((y) => y.id === id);
+    if (!x) return;
+    if (x.slug === null) window.open(routeUrl(x), '_blank', 'noopener');
+    else router.push(lp(`/${x.slug}`));
+  };
   // zoom to what is really near; the rest is found by moving the map
   const close = Math.max(1, list.filter((x) => x.m <= Math.max(5000, (list[0]?.m ?? 0) * 3)).length);
   return (
@@ -73,7 +81,7 @@ function Results({ me, pins, onAgain }: { me: LatLng; pins: (PlacePinDto & { m: 
         <p className="mt-3 max-w-[55ch] text-muted">{t('emptyText')}</p>
       ) : (
         <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
-          <MapView center={[me.lng, me.lat]} zoom={13} me={me} points={points} fitToPoints={close} onPointClick={(slug) => router.push(lp(`/${slug}`))} ariaLabel={t('map')} className="h-[300px] w-full overflow-hidden rounded-photo lg:order-2 lg:h-[520px]" />
+          <MapView center={[me.lng, me.lat]} zoom={13} me={me} points={points} fitToPoints={close} onPointClick={open} ariaLabel={t('map')} className="h-[300px] w-full overflow-hidden rounded-photo lg:order-2 lg:h-[520px]" />
           <div>
             <ol aria-label={t('found')} className="divide-y divide-border border-y border-border">
               {list.map((x, i) => {
@@ -85,9 +93,15 @@ function Results({ me, pins, onAgain }: { me: LatLng; pins: (PlacePinDto & { m: 
                     </span>
                     <div className="min-w-0 flex-1">
                       <h3 className="text-[18px] leading-snug">
-                        <Link href={`/${x.slug}`} prefetch={false} className="after:absolute after:inset-0 hover:underline hover:underline-offset-4">
-                          {x.name}
-                        </Link>
+                        {x.slug === null ? (
+                          <a href={routeUrl(x)} target="_blank" rel="noopener noreferrer" aria-label={`${p('route')}: ${x.name}`} className="after:absolute after:inset-0 hover:underline hover:underline-offset-4">
+                            {x.name}
+                          </a>
+                        ) : (
+                          <Link href={`/${x.slug}`} prefetch={false} className="after:absolute after:inset-0 hover:underline hover:underline-offset-4">
+                            {x.name}
+                          </Link>
+                        )}
                       </h3>
                       <p className="text-[15px] text-muted">
                         {c(x.category)}, {x.address}
@@ -95,6 +109,14 @@ function Results({ me, pins, onAgain }: { me: LatLng; pins: (PlacePinDto & { m: 
                       <p className="text-[15px]">
                         <strong className="tabular">{t(unit, { n })}</strong>
                         {x.fromMinor !== null && <span className="text-muted">, {p('from', { price: money(x.fromMinor, locale) })}</span>}
+                        {x.slug === null && (
+                          <>
+                            {', '}
+                            <a href={`tel:${x.phone}`} aria-label={`${p('call')}: ${x.name}, ${x.phone}`} className="link relative z-10 tabular">
+                              {x.phone}
+                            </a>
+                          </>
+                        )}
                       </p>
                     </div>
                     {x.photo && (

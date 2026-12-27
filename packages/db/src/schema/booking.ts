@@ -34,6 +34,26 @@ export const places = pgTable(
   (t) => [uniqueIndex('places_slug_uq').on(t.slug), index('places_owner_idx').on(t.ownerId), index('places_category_idx').on(t.category)],
 );
 
+/**
+ * Directory entries: real businesses shown in the public list and on the map with their public address and number.
+ * Nobody owns them here, they have no page and take no bookings; when the business makes its own page, its entry is soft-deleted.
+ */
+export const listedPlaces = pgTable(
+  'listed_places',
+  {
+    ...baseColumns,
+    name: text('name').notNull(),
+    category: text('category', { enum: PLACE_CATEGORIES }).notNull(),
+    phone: text('phone').notNull(),
+    address: text('address').notNull(),
+    ...pointColumns(),
+    /** Where the entry was taken from. */
+    source: text('source').notNull(),
+    sort: integer('sort').notNull().default(0),
+  },
+  (t) => [index('listed_places_category_idx').on(t.category)],
+);
+
 /** Something one client occupies at a time: a person, a court, a PC, a quad bike. */
 export const placeResources = pgTable(
   'place_resources',

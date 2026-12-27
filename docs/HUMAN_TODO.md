@@ -60,3 +60,7 @@ Items that need a person (contracts, keys, legal text, partners). Each has a wor
 | B3 | Lawyer review of terms and privacy | `apps/web/messages/*/legal.json` | plain-language text written without a lawyer |
 | B4 | Decide on Google Maps: needs a Google Maps key and a billing account | not built | the site uses a free 3D map (OpenFreeMap), which has no uptime promise |
 
+## Directory entries (2026-12-28)
+- The 36 salons and game rooms in `listed_places` were copied by hand from Google Maps search results (name, address, phone, point). Check the entries you know; a wrong or closed one is removed with `update listed_places set deleted_at = now() where name = '…'`.
+- If a listed business asks to be removed, or makes its own page, soft-delete its row the same way.
+

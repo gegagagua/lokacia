@@ -177,18 +177,20 @@
     "other": "Other"
   },
   "places": {
-    "title": "Places with online booking",
-    "lead": "Pick a place, see the price and book without a call.",
-    "categoryLead": "{category}: prices, address and free times. Book online without a call.",
+    "title": "List of places",
+    "lead": "See the address and number, get directions. Where there is online booking, book without a call.",
+    "categoryLead": "{category}: address, number and directions. Where there is online booking, book without a call.",
     "all": "All",
     "from": "from {price}",
     "empty": "No places in this category yet",
     "emptyText": "If you run one, your page will be the first here.",
-    "homeTitle": "Places you can book right now",
+    "homeTitle": "Salons, game rooms and other places",
     "route": "Directions",
     "call": "Call",
     "book": "Book",
-    "seeAll": "See all places"
+    "seeAll": "See all places",
+    "listedNote": "Addresses and numbers come from public sources. Only a place with its own page here takes online bookings.",
+    "listedClaim": "Is this your business? Create its page"
   },
   "owners": {
     "example": "What the client sees",
@@ -302,7 +304,7 @@
   },
   "city": {
     "title": "Find a place nearby and book it",
-    "lead": "A salon, internet cafe or cottage: prices and free times on one map, no phone calls.",
+    "lead": "A salon, game room or cottage on one map: address, directions and, where it exists, online booking.",
     "filter": "Category",
     "tabs": {
       "salon": "Salon",

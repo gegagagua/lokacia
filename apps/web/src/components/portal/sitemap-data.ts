@@ -58,7 +58,8 @@ async function entryInputs(id: string): Promise<EntryInput[]> {
     return [...own, ...legacy].map((p) => ({ path: p }));
   }
   if (id === 'places') {
-    return (await listPlaces(undefined, 60)).map((p) => ({ path: `/${p.slug}`, lastModified: new Date(p.updatedAt) }));
+    // directory entries have no page of their own
+    return (await listPlaces(undefined, 60)).flatMap((p) => (p.slug === null ? [] : [{ path: `/${p.slug}`, lastModified: new Date(p.updatedAt) }]));
   }
   if (id === 'business-types') {
     const types = await get<{ slug: string }[]>('/v1/taxonomy/business-types', []);

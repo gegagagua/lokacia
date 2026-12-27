@@ -235,7 +235,8 @@ export type PlaceServiceDto = {
 };
 export type PlaceCardDto = {
   id: string;
-  slug: string;
+  /** null = a directory entry: a real business listed with its public address and number. It has no page here and cannot be booked online. */
+  slug: string | null;
   name: string;
   category: PlaceCategory;
   address: string;

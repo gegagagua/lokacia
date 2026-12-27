@@ -1,13 +1,9 @@
 import { getTranslations } from 'next-intl/server';
-import type { PlaceCardDto } from '@lokacia/contracts/core';
 import Link from '@/i18n/link';
 import { getAppLocale } from '@/i18n/server';
 import { listPlaces } from '@/lib/places';
+import { routeUrl } from '@/lib/route';
 import { money, photoSize, photoSrcSet } from '@/lib/when';
-
-/** Opens the visitor's own maps app with the route; works with the address alone when the place has no point. */
-export const routeUrl = (p: Pick<PlaceCardDto, 'lat' | 'lng' | 'address'>) =>
-  `https://www.google.com/maps/dir/?api=1&destination=${p.lat !== null && p.lng !== null ? `${p.lat},${p.lng}` : encodeURIComponent(p.address)}`;
 
 /** Home page: the places themselves, each with what a visitor needs to get there or get in touch. */
 export async function PlaceCards({ limit = 9 }: { limit?: number }) {
@@ -29,19 +25,25 @@ export async function PlaceCards({ limit = 9 }: { limit?: number }) {
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {places.map((p) => (
               <li key={p.id} className="flex flex-col overflow-hidden rounded-card border border-border bg-surface">
-                <Link href={`/${p.slug}`} prefetch={false} tabIndex={-1} aria-hidden className="block">
-                  {p.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- already resized to webp by the media pipeline
-                    <img src={photoSize(p.photo, 'md')} srcSet={photoSrcSet(p.photo)} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" alt="" width={480} height={320} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />
-                  ) : (
-                    <div className="hidden aspect-[3/2] w-full place-items-center bg-surface-3 px-6 text-center text-[22px] font-bold text-muted sm:grid">{p.name}</div>
-                  )}
-                </Link>
+                {p.slug !== null && (
+                  <Link href={`/${p.slug}`} prefetch={false} tabIndex={-1} aria-hidden className="block">
+                    {p.photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- already resized to webp by the media pipeline
+                      <img src={photoSize(p.photo, 'md')} srcSet={photoSrcSet(p.photo)} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" alt="" width={480} height={320} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />
+                    ) : (
+                      <div className="hidden aspect-[3/2] w-full place-items-center bg-surface-3 px-6 text-center text-[22px] font-bold text-muted sm:grid">{p.name}</div>
+                    )}
+                  </Link>
+                )}
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="text-[20px] leading-snug">
-                    <Link href={`/${p.slug}`} prefetch={false} className="hover:underline hover:underline-offset-4">
-                      {p.name}
-                    </Link>
+                    {p.slug === null ? (
+                      p.name
+                    ) : (
+                      <Link href={`/${p.slug}`} prefetch={false} className="hover:underline hover:underline-offset-4">
+                        {p.name}
+                      </Link>
+                    )}
                   </h3>
                   <p className="mt-1 text-[15px]">
                     {t(`categories.${p.category}`)}
@@ -55,9 +57,16 @@ export async function PlaceCards({ limit = 9 }: { limit?: number }) {
                     <a href={routeUrl(p)} target="_blank" rel="noopener noreferrer" className="btn btn-quiet" aria-label={`${t('places.route')}: ${p.name}`}>
                       {t('places.route')}
                     </a>
-                    <Link href={`/${p.slug}`} prefetch={false} className="btn btn-primary" aria-label={`${t('places.book')}: ${p.name}`}>
-                      {t('places.book')}
-                    </Link>
+                    {p.slug === null ? (
+                      // a directory entry has no page here: the second button calls the place instead of booking it
+                      <a href={`tel:${p.phone}`} className="btn btn-primary" aria-label={`${t('places.call')}: ${p.name}`}>
+                        {t('places.call')}
+                      </a>
+                    ) : (
+                      <Link href={`/${p.slug}`} prefetch={false} className="btn btn-primary" aria-label={`${t('places.book')}: ${p.name}`}>
+                        {t('places.book')}
+                      </Link>
+                    )}
                   </div>
                 </div>
               </li>
@@ -68,8 +77,22 @@ export async function PlaceCards({ limit = 9 }: { limit?: number }) {
               {t('places.seeAll')}
             </Link>
           )}
+          {all.some((p) => p.slug === null) && <ListedNote className="mt-6" />}
         </>
       )}
     </section>
+  );
+}
+
+/** Shown wherever directory entries are: where the details come from and how the business takes its entry over. */
+export async function ListedNote({ className = '' }: { className?: string }) {
+  const t = await getTranslations('site.places');
+  return (
+    <p className={`max-w-[70ch] text-[15px] text-muted ${className}`}>
+      {t('listedNote')}{' '}
+      <Link href="/panel/new" prefetch={false} className="link">
+        {t('listedClaim')}
+      </Link>
+    </p>
   );
 }

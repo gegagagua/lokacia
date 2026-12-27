@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { PlaceCategory, PlacePinDto } from '@lokacia/contracts/core';
 import { toAppLocale } from '@lokacia/contracts/format';
 import Link, { useLocalizedPath } from '@/i18n/link';
+import { routeUrl } from '@/lib/route';
 import { apiFetch } from '@/lib/api-client';
 import { withBase } from '@/lib/base-path';
 import { currentPosition, distanceM, distanceParts, PositionError, type LatLng } from '@/lib/geo';
@@ -76,7 +77,14 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
 
   const list = React.useMemo(() => pins.filter((x) => !cat || x.category === cat).slice(0, shown), [pins, cat, shown]);
   const total = pins.filter((x) => !cat || x.category === cat).length;
-  const points = React.useMemo(() => list.map((x) => ({ id: x.slug, lat: x.lat, lng: x.lng, label: x.fromMinor === null ? x.name : money(x.fromMinor, locale), title: x.name })), [list, locale]);
+  const points = React.useMemo(() => list.map((x) => ({ id: x.id, lat: x.lat, lng: x.lng, label: x.fromMinor === null ? x.name : money(x.fromMinor, locale), title: x.name })), [list, locale]);
+  // a place with a page opens it; a directory entry has none, so its pin opens the route
+  const open = (id: string) => {
+    const x = pins.find((y) => y.id === id);
+    if (!x) return;
+    if (x.slug === null) window.open(routeUrl(x), '_blank', 'noopener');
+    else router.push(lp(`/${x.slug}`));
+  };
   const hints = { windows: t('zoomWindows'), mac: t('zoomMac'), mobile: t('zoomMobile') };
 
   return (
@@ -90,7 +98,7 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
           <img src={withBase('/city/light.webp')} srcSet={CITY.light} sizes={CITY_SIZES} alt="" width={1440} height={960} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         </picture>
         {mapOn && (
-          <CityMap points={points} me={me} activeId={active} onPointClick={(slug) => router.push(lp(`/${slug}`))} onReady={() => setLive(true)} ariaLabel={me ? n('map') : t('map')} hints={hints} className={`absolute inset-0 transition-opacity duration-700 ${live ? 'opacity-100' : 'opacity-0'}`} />
+          <CityMap points={points} me={me} activeId={active} onPointClick={open} onReady={() => setLive(true)} ariaLabel={me ? n('map') : t('map')} hints={hints} className={`absolute inset-0 transition-opacity duration-700 ${live ? 'opacity-100' : 'opacity-0'}`} />
         )}
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[62vw] bg-[linear-gradient(90deg,var(--bg)_0,var(--bg)_44%,transparent)] lg:block" />
@@ -136,16 +144,22 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
                   {list.map((x) => {
                     const d = x.m === undefined ? null : distanceParts(x.m, locale);
                     return (
-                      <li key={x.id} onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(x.slug)} onFocus={() => setActive(x.slug)} className="group relative flex items-center gap-4 py-4">
+                      <li key={x.id} onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(x.id)} onFocus={() => setActive(x.id)} className="group relative flex items-center gap-4 py-4">
                         {x.photo && (
                           // eslint-disable-next-line @next/next/no-img-element -- already resized to webp by the media pipeline
                           <img src={photoSize(x.photo, 'sm')} alt="" width={60} height={60} loading="lazy" className="size-[60px] shrink-0 rounded-[12px] object-cover" />
                         )}
                         <div className="min-w-0 flex-1">
                           <h2 className="text-[17px] leading-snug">
-                            <Link href={`/${x.slug}`} prefetch={false} className="after:absolute after:inset-0 group-hover:text-link">
-                              {x.name}
-                            </Link>
+                            {x.slug === null ? (
+                              <a href={routeUrl(x)} target="_blank" rel="noopener noreferrer" aria-label={`${p('route')}: ${x.name}`} className="after:absolute after:inset-0 group-hover:text-link">
+                                {x.name}
+                              </a>
+                            ) : (
+                              <Link href={`/${x.slug}`} prefetch={false} className="after:absolute after:inset-0 group-hover:text-link">
+                                {x.name}
+                              </Link>
+                            )}
                           </h2>
                           <p className="truncate text-[14.5px] text-muted">
                             {c(x.category)}, {x.address}
@@ -153,6 +167,11 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
                         </div>
                         <p className="shrink-0 text-right text-[15px] tabular">
                           {x.fromMinor !== null && <span className="block font-bold">{p('from', { price: money(x.fromMinor, locale) })}</span>}
+                          {x.slug === null && (
+                            <a href={`tel:${x.phone}`} aria-label={`${p('call')}: ${x.name}, ${x.phone}`} className="link relative z-10 block">
+                              {p('call')}
+                            </a>
+                          )}
                           {d && <span className="block text-muted">{n(d[0], { n: d[1] })}</span>}
                         </p>
                       </li>

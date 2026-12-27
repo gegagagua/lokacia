@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
-import { and, asc, businessTypes, desc, eq, gt, gte, ilike, inArray, isNotNull, isNull, lt, ne, newId, or, placeBookings, placeOrders, placeResources, places, placeServices, placeSms, sql, users, type Tx } from '@lokacia/db';
+import { and, asc, businessTypes, desc, eq, gt, gte, ilike, inArray, isNotNull, isNull, listedPlaces, lt, ne, newId, or, placeBookings, placeOrders, placeResources, places, placeServices, placeSms, sql, users, type Tx } from '@lokacia/db';
 import {
   addDays, computeNights, computeSlots, type Night, type nightsQuerySchema, PLACE_PLAN_INFO, type PlacePlan, stayRange, tbilisiDate, tbilisiInstant, TRIAL_DAYS, TRIAL_MAX_RESOURCES, type adminPlacePlanSchema, type AdminPlaceRow, type bookingCreateSchema, type bookingManualSchema,
   type BookingPublicDto, type BookingStatus, type PlaceBookingDto, type PlaceCardDto, PlacePinDto, type PlaceCategory, type placeCheckoutSchema, type placeCreateSchema, type PlaceCustomerDto, type PlaceOwnerDto, type PlacePublicDto,
@@ -50,7 +50,21 @@ export class PlacesService {
       .where(and(eq(places.active, true), isNull(places.deletedAt), q.category ? eq(places.category, q.category) : undefined))
       .orderBy(desc(places.createdAt))
       .limit(q.limit);
-    return rows.map(({ p, fromMinor }) => ({ id: p.id, slug: p.slug, name: p.name, category: p.category, address: p.address, photo: p.photos[0] ?? null, fromMinor, phone: p.phone, lat: p.lat, lng: p.lng, updatedAt: p.updatedAt.toISOString() }));
+    const own: PlaceCardDto[] = rows.map(({ p, fromMinor }) => ({ id: p.id, slug: p.slug, name: p.name, category: p.category, address: p.address, photo: p.photos[0] ?? null, fromMinor, phone: p.phone, lat: p.lat, lng: p.lng, updatedAt: p.updatedAt.toISOString() }));
+    if (own.length >= q.limit) return own;
+    // places with a page come first; directory entries fill the rest of the list
+    const listed = await this.listed(q.category, q.limit - own.length);
+    return [...own, ...listed.map((l) => ({ id: l.id, slug: null, name: l.name, category: l.category, address: l.address, photo: null, fromMinor: null, phone: l.phone, lat: l.lat, lng: l.lng, updatedAt: l.updatedAt.toISOString() }))];
+  }
+
+  /** Directory entries: businesses listed with their public contact details, without a page or booking. */
+  private listed(category: PlaceCategory | undefined, limit: number) {
+    return this.dbs.db
+      .select()
+      .from(listedPlaces)
+      .where(and(isNull(listedPlaces.deletedAt), category ? eq(listedPlaces.category, category) : undefined))
+      .orderBy(asc(listedPlaces.sort), asc(listedPlaces.createdAt))
+      .limit(limit);
   }
 
   async pins(): Promise<PlacePinDto[]> {
@@ -60,7 +74,9 @@ export class PlacesService {
       .where(and(eq(places.active, true), isNull(places.deletedAt), isNotNull(places.lat), isNotNull(places.lng)))
       .orderBy(desc(places.createdAt))
       .limit(5000);
-    return rows.map(({ photos, lat, lng, ...r }) => ({ ...r, photo: photos[0] ?? null, lat: lat!, lng: lng! }));
+    const own: PlacePinDto[] = rows.map(({ photos, lat, lng, ...r }) => ({ ...r, photo: photos[0] ?? null, lat: lat!, lng: lng! }));
+    const listed = await this.listed(undefined, 5000);
+    return [...own, ...listed.flatMap((l) => (l.lat === null || l.lng === null ? [] : [{ id: l.id, slug: null, name: l.name, category: l.category, address: l.address, phone: l.phone, photo: null, fromMinor: null, lat: l.lat, lng: l.lng }]))];
   }
 
   private async publicPlace(slug: string) {

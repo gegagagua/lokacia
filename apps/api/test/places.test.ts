@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { and, eq, placeBookings, placeOrders, places, placeSms, sql } from '@lokacia/db';
+import { and, eq, listedPlaces, placeBookings, placeOrders, places, placeSms, sql } from '@lokacia/db';
 import { addDays, computeSlots, tbilisiDate, tbilisiInstant, weekdayIndex, type PlaceOwnerDto, type PlacePublicDto } from '@lokacia/contracts';
 import { PlacesSmsService } from '../src/modules/places/places-sms.service';
 import { smsSegments, smsText } from '../src/modules/places/sms-text';
@@ -74,6 +74,21 @@ describe('booking platform', () => {
       // the home page list needs the route point and the number to call
       expect(row, url).toMatchObject({ fromMinor: 5000, lat: 41.71, lng: 44.79, phone: expect.stringMatching(/^\+995/) });
     }
+  });
+
+  it('directory entries are listed and pinned after the places with a page, without a page of their own', async () => {
+    const p = await create({ category: 'education', lat: 41.71, lng: 44.79 });
+    const [e] = await ctx.db.insert(listedPlaces).values({ name: `ცნობარი ${Date.now()}`, category: 'education', phone: '+995555000111', address: 'ქუჩა 2, თბილისი', lat: 41.72, lng: 44.78, source: 'test', sort: -1 }).returning();
+    for (const url of ['/v1/places/pins', '/v1/places?limit=60&category=education']) {
+      const all = (await ctx.http().get(url)).body as { id: string; slug: string | null }[];
+      expect(all.find((x) => x.id === e!.id), url).toMatchObject({ slug: null, name: e!.name, phone: '+995555000111', lat: 41.72, lng: 44.78, fromMinor: null, photo: null });
+      // every place that has its own page is ahead of every directory entry
+      expect(all.findIndex((x) => x.slug === null), url).toBeGreaterThan(all.map((x) => x.slug !== null).lastIndexOf(true));
+    }
+    expect(((await ctx.http().get('/v1/places?limit=60&category=auto')).body as { id: string }[]).some((x) => x.id === e!.id)).toBe(false);
+    expect(((await ctx.http().get('/v1/places?limit=1&category=education')).body as { slug: string | null }[]).map((x) => x.slug)).toEqual([p.slug]);
+    await ctx.db.update(listedPlaces).set({ deletedAt: new Date() }).where(eq(listedPlaces.id, e!.id));
+    expect(((await ctx.http().get('/v1/places/pins')).body as { id: string }[]).some((x) => x.id === e!.id)).toBe(false);
   });
 
   it('never double-books: 12 simultaneous requests for 2 chairs give exactly 2 bookings', async () => {
