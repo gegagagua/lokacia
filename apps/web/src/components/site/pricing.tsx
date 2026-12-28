@@ -1,10 +1,11 @@
 import { getTranslations } from 'next-intl/server';
+import { ev } from '@/lib/track';
 import { PLACE_PLAN_INFO, PLACE_PLANS } from '@lokacia/contracts/core';
 import Link from '@/i18n/link';
 import { getAppLocale } from '@/i18n/server';
 import { money } from '@/lib/when';
 
-const ITEMS = { free: 4, standard: 4, business: 3 } as const;
+const ITEMS = { free: 5, standard: 4, business: 3 } as const;
 
 export async function Pricing() {
   const [t, locale] = await Promise.all([getTranslations('site.pricing'), getAppLocale()]);
@@ -33,7 +34,7 @@ export async function Pricing() {
                   </li>
                 ))}
               </ul>
-              <Link href="/panel/new" prefetch={false} className={`btn mt-auto ${p === 'standard' ? 'btn-primary' : 'btn-quiet'}`}>
+              <Link href="/panel/new" prefetch={false} className={`btn mt-auto ${p === 'standard' ? 'btn-primary' : 'btn-quiet'}`} {...ev('select_plan', { plan: p })}>
                 {t('start')}
               </Link>
             </div>

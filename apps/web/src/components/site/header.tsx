@@ -1,3 +1,4 @@
+import { ev } from '@/lib/track';
 import { cookies } from 'next/headers';
 import { getTranslations } from 'next-intl/server';
 import Link from '@/i18n/link';
@@ -36,7 +37,7 @@ export async function Header() {
           <Link href={account.href} prefetch={false} className="btn btn-quiet min-h-11 px-4 text-[15px]">
             {account.label}
           </Link>
-          <Link href="/panel/new" prefetch={false} className="btn btn-primary min-h-11 whitespace-nowrap px-4 text-[15px] max-xl:hidden">
+          <Link href="/panel/new" prefetch={false} className="btn btn-primary min-h-11 whitespace-nowrap px-4 text-[15px] max-xl:hidden" {...ev('cta_create', { where: 'header' })}>
             {t('create')}
           </Link>
           <details className="group relative lg:hidden">

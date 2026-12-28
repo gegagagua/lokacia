@@ -72,6 +72,9 @@ export const envSchema = z.object({
   DODO_WEBHOOK_SECRET: z.string().default(''),
   DODO_PRODUCT_STANDARD: z.string().default(''),
   DODO_PRODUCT_BUSINESS: z.string().default(''),
+  /** Server-side Analytics events (sign-up, page created, plan paid). Both values are needed; empty = events are kept in memory only. */
+  GA_MEASUREMENT_ID: z.string().default(''),
+  GA_API_SECRET: z.string().default(''),
   /** The earlier commercial-space portal (listings, CRM, billing). Off: only the booking platform is loaded. */
   LEGACY_PORTAL: bool.default(false),
   PAYMENTS_WEBHOOK_SECRET: z.string().default('dev_webhook_secret'),

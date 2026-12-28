@@ -14,9 +14,10 @@
 - A page is made in about 5 minutes from a phone. It comes with a printable QR sign, a calendar, a customer list and SMS reminders.
 
 ## Prices (GEL per month)
-- Free: the page without online booking.
+- Free: the page, a calendar for bookings written by hand and 50 booking SMS a month; no online booking.
 - Standard, 39 GEL: online booking, 200 SMS a month, up to 5 specialists or seats.
 - Business, 79 GEL: online booking, 600 SMS a month, up to 60 specialists or seats.
+- Booking SMS notifications (confirmation, reminder, cancellation, the owner's notice of a new booking) are free on every plan, the free one included.
 - 14 days free trial for a new account. Paid in advance for 1, 3 or 12 months by card, without automatic renewal.
 
 ## Legal

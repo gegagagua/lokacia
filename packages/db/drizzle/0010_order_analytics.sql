@@ -1,0 +1,1 @@
+ALTER TABLE "place_orders" ADD COLUMN "analytics_id" text;

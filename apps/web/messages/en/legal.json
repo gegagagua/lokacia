@@ -17,7 +17,7 @@
       },
       "3": {
         "title": "Plans and payment",
-        "text": "The first 14 days are free. A plan is paid in advance for the months you choose and does not renew automatically. Payments are processed by Dodo Payments. When a plan ends the page stays, and online booking and SMS switch off."
+        "text": "The first 14 days are free. A plan is paid in advance for the chosen months and does not renew automatically. Payments are processed by Dodo Payments. When the period ends the page stays and online booking turns off. Booking SMS notifications are free: a free page has 50 SMS a month."
       }
     }
   },
@@ -34,7 +34,7 @@
       },
       "2": {
         "title": "Cookies",
-        "text": "We use the cookies we need: for logging in, language and colour mode. Google Analytics collects visit statistics and stores its own cookies for that. It is switched on only if you agree. We keep your answer in your browser, and you can change it at any time with the “Cookie choice” link at the bottom of the page. Google Analytics is never switched on for your booking link, the login page or the owner panel. Cloudflare counts visits without cookies."
+        "text": "We use the cookies we need: for logging in, language and colour mode. Google Analytics collects visit statistics and stores its own cookies for that. It is switched on only if you agree. After you agree it is told which pages you open and which buttons you press (a call or a booking, for example). For an owner it is also told that they signed up, created a page or paid for a plan. Names, phone numbers and booking links are not sent. We keep your answer in your browser, and you can change it at any time with the “Cookie choice” link at the bottom of the page. Google Analytics is never switched on for your booking link, the login page or the owner panel. Cloudflare counts visits without cookies."
       },
       "3": {
         "title": "Your rights",

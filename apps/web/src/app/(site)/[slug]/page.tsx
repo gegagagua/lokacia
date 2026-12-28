@@ -1,3 +1,4 @@
+import { ev } from '@/lib/track';
 import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import type { DayHours } from '@lokacia/contracts/core';
@@ -77,7 +78,7 @@ export default async function BusinessPage({ params }: Props) {
             <div className="rounded-card border border-border bg-surface p-6 sm:p-7">
               <h2 className="text-[26px]">{t('closedTitle')}</h2>
               <p className="mt-2 text-muted">{t('closedText')}</p>
-              <a href={`tel:${place.phone}`} className="btn btn-primary mt-5 tabular">
+              <a href={`tel:${place.phone}`} className="btn btn-primary mt-5 tabular" {...ev('place_call', { place: place.name, category: place.category })}>
                 {place.phone}
               </a>
             </div>
@@ -125,7 +126,7 @@ export default async function BusinessPage({ params }: Props) {
             </section>
           )}
           <p className="flex flex-wrap gap-x-6 gap-y-2">
-            <a href={`tel:${place.phone}`} className="link tabular">
+            <a href={`tel:${place.phone}`} className="link tabular" {...ev('place_call', { place: place.name, category: place.category })}>
               {place.phone}
             </a>
             {place.instagram && (

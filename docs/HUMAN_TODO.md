@@ -64,3 +64,8 @@ Items that need a person (contracts, keys, legal text, partners). Each has a wor
 - The 36 salons and game rooms in `listed_places` were copied by hand from Google Maps search results (name, address, phone, point). Check the entries you know; a wrong or closed one is removed with `update listed_places set deleted_at = now() where name = '…'`.
 - If a listed business asks to be removed, or makes its own page, soft-delete its row the same way.
 
+## Analytics and free SMS (2026-12-29)
+- [ ] Server-side Analytics events (sign-up, page created, plan paid) are off until the API has a secret: in Google Analytics open Admin → Data streams → the lokacia.ge stream → Measurement Protocol API secrets → Create, then put it into `shared/api.env` on the server as `GA_API_SECRET=…` (with `GA_MEASUREMENT_ID=G-EDE6FJMFNR`) and restart `lokacia-api`.
+- [ ] In Google Analytics mark the key events: `booking_complete`, `place_call`, `sign_up`, `place_created`, `purchase` (Admin → Events), and register the custom dimensions `place`, `category`, `where`, `plan` (Admin → Custom definitions), otherwise the parameters are collected but not shown in reports.
+- [ ] Free SMS costs money: every free page may send up to 50 SMS a month and one account may own 10 pages. Watch the Sendivos balance; the number is `PLACE_PLAN_INFO.free.smsPerMonth` in `packages/contracts/src/booking-core.ts`.
+

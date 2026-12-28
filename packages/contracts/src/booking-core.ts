@@ -29,7 +29,8 @@ export const PLACE_PLAN_INFO: Record<
   PlacePlan,
   { priceMinor: number; smsPerMonth: number; maxResources: number; booking: boolean }
 > = {
-  free: { priceMinor: 0, smsPerMonth: 0, maxResources: 1, booking: false },
+  // booking SMS (confirmation, reminder, cancellation, the owner's own notice) is free for every registered place
+  free: { priceMinor: 0, smsPerMonth: 50, maxResources: 1, booking: false },
   standard: { priceMinor: 3900, smsPerMonth: 200, maxResources: 5, booking: true },
   business: { priceMinor: 7900, smsPerMonth: 600, maxResources: 60, booking: true },
 };

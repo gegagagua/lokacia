@@ -7,6 +7,7 @@ import { normalizePhone, toAppLocale } from '@lokacia/contracts/format';
 import Link, { useLocalizedPath } from '@/i18n/link';
 import { withBase } from '@/lib/base-path';
 import { apiFetch, ClientApiError } from '@/lib/api-client';
+import { track } from '@/lib/track';
 import { addDays, dayLabel, durationParts, money, stayStart, tbilisiDate, weekdayIndex } from '@/lib/when';
 import { NightPicker } from './night-picker';
 
@@ -125,6 +126,14 @@ export function BookingFlow({ place, today }: Props) {
   };
 
   const chosen = daily ? stay && { startsAt: stayStart(stay.from, service.checkInMin), units: stay.nights } : startsAt && { startsAt, units };
+  // once per visit: the visitor picked a time, the step before the name and number
+  const picked = !!chosen;
+  const started = React.useRef(false);
+  React.useEffect(() => {
+    if (!picked || started.current) return;
+    started.current = true;
+    track('booking_start', { place: place.slug, category: place.category });
+  }, [picked, place.slug, place.category]);
   const total = chosen && service.priceMinor !== null ? service.priceMinor * chosen.units * seats : null;
   const slot = slots.state === 'ready' ? slots.data.slots.find((s) => s.startsAt === startsAt) : undefined;
 
@@ -138,7 +147,10 @@ export function BookingFlow({ place, today }: Props) {
     if (next.phone) return phoneRef.current?.focus();
     setBusy(true);
     try {
-      setDone(await apiFetch<BookingPublicDto>(`${base}/bookings`, { method: 'POST', body: { serviceId: service.id, resourceId: resourceId || null, startsAt: chosen.startsAt, units: chosen.units, seats, name: name.trim(), phone: normalized, note } }));
+      const made = await apiFetch<BookingPublicDto>(`${base}/bookings`, { method: 'POST', body: { serviceId: service.id, resourceId: resourceId || null, startsAt: chosen.startsAt, units: chosen.units, seats, name: name.trim(), phone: normalized, note } });
+      // the booking itself, without the client's name, number or link
+      track('booking_complete', { place: place.slug, category: place.category, service: service.name, currency: 'GEL', value: made.priceMinor == null ? undefined : made.priceMinor / 100 });
+      setDone(made);
     } catch (err) {
       const known = err instanceof ClientApiError && err.status >= 400 && err.status < 500;
       setErrors({ form: known ? err.message : t('error') });

@@ -4,6 +4,8 @@ import { and, eq, listedPlaces, placeBookings, placeOrders, places, placeSms, sq
 import { addDays, computeSlots, tbilisiDate, tbilisiInstant, weekdayIndex, type PlaceOwnerDto, type PlacePublicDto } from '@lokacia/contracts';
 import { PlacesSmsService } from '../src/modules/places/places-sms.service';
 import { smsSegments, smsText } from '../src/modules/places/sms-text';
+import { ANALYTICS } from '../src/integrations/analytics/analytics';
+import type { MockAnalytics } from '../src/integrations/analytics/analytics.mock';
 import { SMS } from '../src/integrations/sms/sms';
 import type { MockSms } from '../src/integrations/sms/sms.mock';
 import { createApp, loginAs, PHONES } from './helpers';
@@ -171,11 +173,18 @@ describe('booking platform', () => {
     expect(codes).toEqual([201, 201, 201, 409]);
   });
 
-  it('expired trial: page stays, online booking stops', async () => {
+  it('expired trial: page stays, online booking stops, booking SMS stays', async () => {
     const p = await create();
     await ctx.db.update(places).set({ trialEndsAt: new Date(Date.now() - 1000) }).where(eq(places.id, p.id));
     expect((await ctx.http().get(`/v1/places/by-slug/${p.slug}`)).body.bookable).toBe(false);
     expect((await book(p.slug, { serviceId: p.services[0]!.id, startsAt: at(day, 720) })).status).toBe(409);
+    // booking SMS stays free for every registered place: an entry the owner writes in the calendar still texts the client
+    expect((await owner.get(`/v1/my/places/${p.id}`)).body).toMatchObject({ access: 'ended', smsLimit: 50 });
+    const to = phone();
+    const m = await owner.post(`/v1/my/places/${p.id}/bookings`).send({ kind: 'booking', resourceId: p.resources[0]!.id, serviceId: p.services[0]!.id, startsAt: at(day, 720), durationMin: 60, name: 'ნანა', phone: to, sms: true });
+    expect(m.status, JSON.stringify(m.body)).toBe(201);
+    await ctx.queue.drain();
+    expect(sms.outbox.filter((x) => x.to === to)).toHaveLength(1);
   });
 
   it('SMS: monthly limit stops sending but not booking; reminders go once; failures are retried', async () => {
@@ -269,6 +278,32 @@ describe('booking platform', () => {
       expect((await ctx.db.select().from(placeOrders).where(eq(placeOrders.placeId, p.id)))[0]!.status).toBe('paid');
       const foreign = JSON.stringify({ type: 'payment.succeeded', data: { metadata: { order_id: '12' } } });
       expect((await hook(foreign, sign(foreign))).body.ignored).toBe(true);
+    });
+
+    it('reports the owner funnel to Analytics only for a visitor who agreed, and a purchase once', async () => {
+      const analytics = ctx.app.get<MockAnalytics>(ANALYTICS);
+      const mine = (id: string) => analytics.sent.filter((x) => x.clientId === id).map((x) => x.event);
+      // no `_ga` cookie = no consent = nothing leaves
+      const before = analytics.sent.length;
+      await create();
+      await ctx.queue.drain();
+      expect(analytics.sent).toHaveLength(before);
+
+      const id = `${Date.now()}.1700000000`;
+      owner.jar.setCookie(`_ga=GA1.1.${id}`, '127.0.0.1', '/');
+      const p = await create({ category: 'barber' });
+      const f = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ session_id: 's2', checkout_url: 'https://checkout.dodopayments.com/s2' }), { status: 200 }));
+      await owner.post(`/v1/my/places/${p.id}/checkout`).send({ plan: 'business', months: 1 });
+      const sent = JSON.parse(String(f.mock.calls[0]![1]!.body));
+      f.mockRestore();
+      const body = JSON.stringify({ type: 'payment.succeeded', data: { payment_id: `pay_${p.id}`, metadata: sent.metadata } });
+      await hook(body, sign(body));
+      await hook(body, sign(body)); // Dodo redelivers
+      await ctx.queue.drain();
+      owner.jar.setCookie('_ga=; Max-Age=0', '127.0.0.1', '/');
+      expect(mine(id)).toEqual(['place_created', 'begin_checkout', 'purchase']);
+      expect(analytics.sent.find((x) => x.clientId === id && x.event === 'purchase')!.params).toMatchObject({ currency: 'GEL', value: 79, plan: 'business', months: 1 });
+      expect(analytics.sent.find((x) => x.clientId === id && x.event === 'place_created')!.params).toEqual({ category: 'barber' });
     });
   });
 

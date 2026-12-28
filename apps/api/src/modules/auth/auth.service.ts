@@ -64,6 +64,7 @@ export class AuthService {
     }
 
     let user = await this.dbs.db.query.users.findFirst({ where: and(eq(users.phone, phone), isNull(users.deletedAt)) });
+    const created = !user;
     if (!user) {
       [user] = await this.dbs.db.insert(users).values({ phone, name: name ?? null, verifiedAt: new Date(), consentAt: new Date() }).returning();
       // accept pending org invites for this phone
@@ -73,7 +74,7 @@ export class AuthService {
         .where(and(eq(memberships.invitedPhone, phone), isNull(memberships.userId)));
     }
     if (user!.bannedAt) throw new ProblemException(403, 'banned', 'ანგარიში დაბლოკილია', user!.banReason ?? undefined);
-    return this.issue(user!.id, user!.role, meta);
+    return { ...(await this.issue(user!.id, user!.role, meta)), created };
   }
 
   async issue(userId: string, role: SessionUser['role'], meta: { ip: string; userAgent?: string }, familyId = uuidv7(), impersonatorId: string | null = null, expiresAt?: Date) {

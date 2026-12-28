@@ -19,12 +19,18 @@ import { ESIGN, MockESign } from './esign/esign';
 import { CALENDAR, MockCalendarSync } from './calendar/ics';
 import { MockTraffic, TRAFFIC } from './traffic/traffic';
 import { COMPETITORS, MockCompetitorChecker } from './competitors/competitors';
+import { ANALYTICS } from './analytics/analytics';
+import { GoogleAnalytics } from './analytics/analytics.ga';
+import { MockAnalytics } from './analytics/analytics.mock';
+import { AnalyticsService } from './analytics/analytics.service';
 
 export const AI = Symbol('AI');
 
 @Global()
 @Module({
   providers: [
+    { provide: ANALYTICS, inject: [ENV], useFactory: (env: Env) => (env.GA_MEASUREMENT_ID && env.GA_API_SECRET ? new GoogleAnalytics(env.GA_MEASUREMENT_ID, env.GA_API_SECRET) : new MockAnalytics()) },
+    AnalyticsService,
     { provide: SMS, inject: [ENV], useFactory: (env: Env) => (env.SMS_PROVIDER === 'sendivos' ? new SendivosSms(env.SMS_API_URL, env.SMS_API_KEY, env.SMS_SENDER) : new MockSms()) },
     {
       provide: CHANNELS,
@@ -74,6 +80,6 @@ export const AI = Symbol('AI');
       },
     },
   ],
-  exports: [SMS, CHANNELS, PAYMENTS, STORAGE, ESIGN, CALENDAR, TRAFFIC, COMPETITORS, AI],
+  exports: [SMS, CHANNELS, PAYMENTS, STORAGE, ESIGN, CALENDAR, TRAFFIC, COMPETITORS, AI, ANALYTICS, AnalyticsService],
 })
 export class IntegrationsModule {}

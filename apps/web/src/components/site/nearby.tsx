@@ -7,6 +7,7 @@ import type { PlaceCategory, PlacePinDto } from '@lokacia/contracts/core';
 import { toAppLocale } from '@lokacia/contracts/format';
 import Link, { useLocalizedPath } from '@/i18n/link';
 import { placeUrl } from '@/lib/place-link';
+import { ev, track } from '@/lib/track';
 import { apiFetch } from '@/lib/api-client';
 import { LocateIcon } from './pin-icon';
 import { currentPosition, distanceM, distanceParts, PositionError, type LatLng } from '@/lib/geo';
@@ -34,7 +35,7 @@ export function Nearby({ category }: { category?: PlaceCategory }) {
   if (state.at === 'ready') return <Results me={state.me} pins={state.pins} onAgain={find} />;
   return (
     <div>
-      <button type="button" onClick={find} disabled={state.at === 'busy'} aria-busy={state.at === 'busy'} className="btn btn-quiet">
+      <button type="button" onClick={find} disabled={state.at === 'busy'} aria-busy={state.at === 'busy'} className="btn btn-quiet" {...ev('near_me', { where: 'places' })}>
         <LocateIcon />
         {state.at === 'busy' ? t('locating') : t('button')}
       </button>
@@ -61,6 +62,7 @@ function Results({ me, pins, onAgain }: { me: LatLng; pins: (PlacePinDto & { m: 
   const open = (id: string) => {
     const x = list.find((y) => y.id === id);
     if (!x) return;
+    track('map_pin', { place: x.name, category: x.category });
     if (x.slug === null) window.open(placeUrl(x), '_blank', 'noopener');
     else router.push(lp(`/${x.slug}`));
   };
@@ -94,11 +96,11 @@ function Results({ me, pins, onAgain }: { me: LatLng; pins: (PlacePinDto & { m: 
                     <div className="min-w-0 flex-1">
                       <h3 className="text-[18px] leading-snug">
                         {x.slug === null ? (
-                          <a href={placeUrl(x)} target="_blank" rel="noopener noreferrer" aria-label={`${x.name}, ${p('onMapNewTab')}`} className="after:absolute after:inset-0 hover:underline hover:underline-offset-4">
+                          <a href={placeUrl(x)} target="_blank" rel="noopener noreferrer" {...ev('place_map', { place: x.name, category: x.category })} aria-label={`${x.name}, ${p('onMapNewTab')}`} className="after:absolute after:inset-0 hover:underline hover:underline-offset-4">
                             {x.name}
                           </a>
                         ) : (
-                          <Link href={`/${x.slug}`} prefetch={false} className="after:absolute after:inset-0 hover:underline hover:underline-offset-4">
+                          <Link href={`/${x.slug}`} prefetch={false} {...ev('place_open', { place: x.name, category: x.category })} className="after:absolute after:inset-0 hover:underline hover:underline-offset-4">
                             {x.name}
                           </Link>
                         )}
@@ -112,7 +114,7 @@ function Results({ me, pins, onAgain }: { me: LatLng; pins: (PlacePinDto & { m: 
                         {x.slug === null && (
                           <>
                             {', '}
-                            <a href={`tel:${x.phone}`} aria-label={`${p('call')}: ${x.name}, ${x.phone}`} className="link relative z-10 tabular">
+                            <a href={`tel:${x.phone}`} {...ev('place_call', { place: x.name, category: x.category })} aria-label={`${p('call')}: ${x.name}, ${x.phone}`} className="link relative z-10 tabular">
                               {x.phone}
                             </a>
                           </>

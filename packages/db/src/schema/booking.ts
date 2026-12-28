@@ -156,6 +156,8 @@ export const placeOrders = pgTable(
     sessionId: text('session_id'),
     paymentId: text('payment_id'),
     paidAt: ts('paid_at'),
+    /** The buyer's Google Analytics client id, kept only when they agreed to Analytics, so the paid plan is counted as their purchase. */
+    analyticsId: text('analytics_id'),
   },
   (t) => [index('place_orders_place_idx').on(t.placeId, t.createdAt), uniqueIndex('place_orders_payment_uq').on(t.paymentId).where(sql`payment_id IS NOT NULL`)],
 );

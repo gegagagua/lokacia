@@ -14,7 +14,8 @@ export function placeAccess(p: Pick<PlaceRow, 'plan' | 'paidUntil' | 'trialEndsA
   if (p.plan !== 'free' && p.paidUntil && p.paidUntil > now) return 'paid';
   return p.trialEndsAt > now ? 'trial' : 'ended';
 }
-export const smsLimit = (p: PlaceRow) => ({ paid: PLACE_PLAN_INFO[p.plan].smsPerMonth, trial: TRIAL_SMS, ended: 0 })[placeAccess(p)];
+/** Booking SMS is free for every registered place: after the trial, and without a paid plan, the free plan's monthly number applies. */
+export const smsLimit = (p: PlaceRow) => ({ paid: PLACE_PLAN_INFO[p.plan].smsPerMonth, trial: TRIAL_SMS, ended: PLACE_PLAN_INFO.free.smsPerMonth })[placeAccess(p)];
 export const monthStart = (now = new Date()) => tbilisiInstant(`${tbilisiDate(now).slice(0, 7)}-01`, 0);
 
 @Injectable()

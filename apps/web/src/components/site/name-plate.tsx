@@ -3,6 +3,7 @@ import * as React from 'react';
 import { useTranslations } from 'next-intl';
 import { slugify } from '@lokacia/contracts/format';
 import { useLocalizedPath } from '@/i18n/link';
+import { ev } from '@/lib/track';
 import { withBase } from '@/lib/base-path';
 
 /** Typing a business name writes its link, the button carries the name into the sign-up form. */
@@ -25,7 +26,7 @@ export function NamePlate({ category, title }: { category?: string; title?: stri
           <span className="sr-only">{t('label')}</span>
           <input name="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="organization" placeholder={t('inputHint')} className="field h-full border-white bg-white text-[#15172b] placeholder:text-[#565b74]" />
         </label>
-        <button type="submit" className="btn btn-accent">
+        <button type="submit" className="btn btn-accent" {...ev('cta_create', { where: category ? `owner_${category}` : 'hero' })}>
           {t('cta')}
         </button>
       </div>

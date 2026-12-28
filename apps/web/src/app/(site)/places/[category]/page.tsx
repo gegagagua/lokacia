@@ -12,8 +12,9 @@ export async function generateMetadata({ params }: Props) {
   const category = categoryFromPath(path);
   if (!category) notFound();
   const [t, places] = await Promise.all([getTranslations('site'), listPlaces(category)]);
-  const title = t(`categoriesPlural.${category}`);
-  return pageMetadata({ title, description: t('places.categoryLead', { category: title }), path: `/places/${path}`, noindex: places.length === 0 });
+  // the name people search by: a game room is filed under internet cafes
+  const name = t.has(`places.seoName.${category}`) ? t(`places.seoName.${category}`) : t(`categoriesPlural.${category}`);
+  return pageMetadata({ title: t('places.categoryMetaTitle', { category: name }), description: t('places.categoryMetaDescription', { category: name }), path: `/places/${path}`, noindex: places.length === 0 });
 }
 
 export default async function PlacesInCategory({ params }: Props) {

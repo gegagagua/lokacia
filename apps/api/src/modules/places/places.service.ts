@@ -12,6 +12,7 @@ import { problems } from '../../common/problem';
 import { RateLimitService } from '../../common/redis.service';
 import type { AuthUser } from '../../common/request';
 import { DodoClient } from './dodo.client';
+import { AnalyticsService } from '../../integrations/analytics/analytics.service';
 import { monthStart, placeAccess, PlacesSmsService, smsLimit } from './places-sms.service';
 
 type PlaceRow = typeof places.$inferSelect;
@@ -41,6 +42,7 @@ export class PlacesService {
     private readonly rate: RateLimitService,
     private readonly sms: PlacesSmsService,
     private readonly dodo: DodoClient,
+    private readonly analytics: AnalyticsService,
   ) {}
 
   // ---------- public ----------
@@ -565,17 +567,19 @@ export class PlacesService {
 
   // ---------- plan payments (Dodo) ----------
 
-  async checkout(user: AuthUser, id: string, input: z.infer<typeof placeCheckoutSchema>) {
+  /** `analyticsId`: the buyer's Analytics client id when they agreed to Analytics; kept on the order so the webhook can report the purchase. */
+  async checkout(user: AuthUser, id: string, input: z.infer<typeof placeCheckoutSchema>, analyticsId: string | null = null) {
     const p = await this.own(user, id);
     if (!this.dodo.configured) throw problems.conflict('ონლაინ გადახდა ჯერ არ არის ჩართული');
     await this.rate.hit(`place-checkout:${user.id}`, 10, 3600);
-    const [order] = await this.dbs.db.insert(placeOrders).values({ placeId: p.id, userId: user.id, plan: input.plan, months: input.months, amountMinor: PLACE_PLAN_INFO[input.plan].priceMinor * input.months }).returning();
+    const [order] = await this.dbs.db.insert(placeOrders).values({ placeId: p.id, userId: user.id, plan: input.plan, months: input.months, amountMinor: PLACE_PLAN_INFO[input.plan].priceMinor * input.months, analyticsId }).returning();
     const { sessionId, url } = await this.dodo.createCheckout({ orderId: order!.id, plan: input.plan, months: input.months }).catch(async (e: Error) => {
       this.logger.error(`dodo checkout ${order!.id}: ${e.message}`);
       await this.dbs.db.update(placeOrders).set({ status: 'failed' }).where(eq(placeOrders.id, order!.id));
       throw problems.conflict('გადახდის გვერდი ვერ გაიხსნა. სცადეთ ცოტა ხანში.');
     });
     await this.dbs.db.update(placeOrders).set({ sessionId }).where(eq(placeOrders.id, order!.id));
+    await this.analytics.track(analyticsId, 'begin_checkout', { currency: 'GEL', value: order!.amountMinor / 100, plan: input.plan, months: input.months });
     return { url };
   }
 
@@ -584,14 +588,18 @@ export class PlacesService {
     if (!e) throw problems.unauthorized();
     // the same Dodo account also serves other products; events without our key are not ours
     if (!e.orderId || !UUID.test(e.orderId)) return { ok: true, ignored: true };
-    await this.dbs.db.transaction(async (tx) => {
+    const paid = await this.dbs.db.transaction(async (tx) => {
       const [order] = await tx.select().from(placeOrders).where(eq(placeOrders.id, e.orderId!)).for('update');
-      if (!order || order.status === 'paid') return;
+      if (!order || order.status === 'paid') return null;
       if (e.type === 'payment.succeeded') {
         await tx.update(placeOrders).set({ status: 'paid', paymentId: e.paymentId, paidAt: new Date() }).where(eq(placeOrders.id, order.id));
         await this.grant(tx, order.placeId, order.plan, order.months);
+        return order;
       } else if (e.type === 'payment.failed' || e.type === 'payment.cancelled') await tx.update(placeOrders).set({ status: 'failed' }).where(eq(placeOrders.id, order.id));
+      return null;
     });
+    // once per order: a repeated webhook finds it paid and returns above
+    if (paid) await this.analytics.track(paid.analyticsId, 'purchase', { transaction_id: paid.id, currency: 'GEL', value: paid.amountMinor / 100, plan: paid.plan, months: paid.months });
     return { ok: true };
   }
 }

@@ -71,6 +71,13 @@
       "when": 1798409291141,
       "tag": "0009_listed_places_map",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798490926498,
+      "tag": "0010_order_analytics",
+      "breakpoints": true
     }
   ]
 }

@@ -4,6 +4,7 @@ import { isLocale, LOCALE_COOKIE, LOCALE_HEADER, PATHNAME_HEADER, localizePath, 
 
 const API_URL = process.env.API_URL ?? 'http://localhost:4000';
 const YEAR = 60 * 60 * 24 * 365;
+const PRIVATE = /^\/(panel|b|login|account|admin)(\/|$)/;
 
 function persistLocale(res: NextResponse, locale: Locale, current: string | undefined) {
   if (current !== locale) res.cookies.set(LOCALE_COOKIE, locale, { path: '/', maxAge: YEAR, sameSite: 'lax' });
@@ -67,6 +68,10 @@ export async function proxy(req: NextRequest) {
   // rewrite externally); `withBase` keeps it inside a sub-path deployment.
   const res = prefix ? NextResponse.rewrite(new URL(withBase(`${path}${search}`), req.url), { request: { headers } }) : NextResponse.next({ request: { headers } });
   for (const sc of setCookies) res.headers.append('set-cookie', sc);
+  // Public pages are rendered per request, which by default comes with `no-store` and shuts them out of the browser's
+  // back/forward cache. They hold nothing personal, so they are only told to revalidate: going back to a list is instant.
+  // The panel, the login page and a customer's booking link keep `no-store`.
+  if (isRead && !PRIVATE.test(path)) res.headers.set('Cache-Control', 'private, no-cache, max-age=0, must-revalidate');
   return prefix ? persistLocale(res, locale, cookieLocale) : res;
 }
 

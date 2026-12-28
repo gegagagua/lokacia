@@ -5,6 +5,7 @@ import Link from '@/i18n/link';
 import { getAppLocale } from '@/i18n/server';
 import { phoneLabel, placeUrl } from '@/lib/place-link';
 import { listPlaces } from '@/lib/places';
+import { ev } from '@/lib/track';
 import { money, photoSize } from '@/lib/when';
 
 const ICON: Partial<Record<PlaceCategory, typeof MapPin>> = {
@@ -33,6 +34,8 @@ export async function PlaceCard({
   const Icon = ICON[p.category] ?? MapPin;
   const listed = p.slug === null;
   const name = 'after:absolute after:inset-0 after:rounded-card';
+  // what Analytics learns about a click: which place and which kind, never who clicked
+  const where = { place: p.name, category: p.category };
   return (
     <li className="group relative flex gap-4 rounded-card border border-border bg-surface p-4 transition-colors duration-150 hover:border-border-strong hover:bg-surface-2 has-[a:focus-visible]:border-border-strong">
       {p.photo ? (
@@ -65,12 +68,12 @@ export async function PlaceCard({
         </p>
         <H className="mt-1 text-[18px] leading-snug">
           {listed ? (
-            <a href={placeUrl(p)} target="_blank" rel="noopener noreferrer" className={name}>
+            <a href={placeUrl(p)} target="_blank" rel="noopener noreferrer" className={name} {...ev('place_map', where)}>
               {p.name}
               <span className="sr-only">, {t('places.onMapNewTab')}</span>
             </a>
           ) : (
-            <Link href={`/${p.slug}`} prefetch={false} className={name}>
+            <Link href={`/${p.slug}`} prefetch={false} className={name} {...ev('place_open', where)}>
               {p.name}
             </Link>
           )}
@@ -79,7 +82,8 @@ export async function PlaceCard({
         <div className="mt-auto flex items-center justify-between gap-3 pt-2">
           <a
             href={`tel:${p.phone}`}
-            aria-label={`${t('places.call')}: ${p.name}, ${p.phone}`}
+            {...ev('place_call', where)}
+            aria-label={`${t('places.call')}: ${p.name}, ${phoneLabel(p.phone)}`}
             className="relative z-10 -my-1 inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-[15px] font-medium tabular hover:text-link hover:underline hover:underline-offset-4"
           >
             <Phone size={15} aria-hidden className="text-muted" />
@@ -121,6 +125,7 @@ export async function PlaceCards({ limit = 12 }: { limit?: number }) {
             href="/places"
             prefetch={false}
             className="link inline-flex min-h-11 items-center gap-1.5 text-[16px]"
+            {...ev('see_all_places')}
           >
             {t('places.seeAll')}
             <ArrowRight size={16} aria-hidden />
@@ -131,7 +136,7 @@ export async function PlaceCards({ limit = 12 }: { limit?: number }) {
         <div className="mt-8 rounded-card border border-border bg-surface p-6 md:p-8">
           <h3 className="text-[21px]">{t('city.emptyTitle')}</h3>
           <p className="mt-2 max-w-[55ch] text-muted">{t('city.emptyText')}</p>
-          <Link href="/panel/new" prefetch={false} className="btn btn-primary mt-5">
+          <Link href="/panel/new" prefetch={false} className="btn btn-primary mt-5" {...ev('cta_create', { where: 'list_empty' })}>
             {t('city.add')}
           </Link>
         </div>
@@ -155,7 +160,7 @@ export async function ListedNote({ className = '' }: { className?: string }) {
   return (
     <p className={`max-w-[70ch] text-[15px] text-muted ${className}`}>
       {t('listedNote')}{' '}
-      <Link href="/panel/new" prefetch={false} className="link">
+      <Link href="/panel/new" prefetch={false} className="link" {...ev('cta_create', { where: 'listed_note' })}>
         {t('listedClaim')}
       </Link>
     </p>

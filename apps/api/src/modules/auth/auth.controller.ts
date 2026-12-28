@@ -9,6 +9,7 @@ import type { AppRequest, AuthUser } from '../../common/request';
 import { ApiZodBody, ZBody } from '../../common/zod';
 import { REFRESH_COOKIE, TokensService } from '../../common/tokens.service';
 import { problems } from '../../common/problem';
+import { AnalyticsService } from '../../integrations/analytics/analytics.service';
 import { AuthService } from './auth.service';
 import type { z } from 'zod';
 
@@ -28,6 +29,7 @@ export class AuthController {
   constructor(
     private readonly auth: AuthService,
     private readonly tokens: TokensService,
+    private readonly analytics: AnalyticsService,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -47,6 +49,8 @@ export class AuthController {
     const t = await this.auth.verifyOtp(body.phone, body.code, body.name, { ip, userAgent: req.headers['user-agent'] });
     const payload = this.tokens.verifyAccess(t.access)!;
     const user = await this.auth.me(payload.sub);
+    // the login page has no Google tag, so the step is reported from here (only for a visitor who agreed to Analytics)
+    await this.analytics.track(this.analytics.clientId(req), t.created ? 'sign_up' : 'login', { method: 'phone' });
     if (isMobile(req)) return { user, expiresIn: t.expiresIn, accessToken: t.access, refreshToken: t.refresh };
     this.tokens.setAuthCookies(res, t.access, t.refresh);
     return { user, expiresIn: t.expiresIn };

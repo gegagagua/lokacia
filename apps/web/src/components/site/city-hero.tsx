@@ -7,6 +7,7 @@ import type { PlaceCategory, PlacePinDto } from '@lokacia/contracts/core';
 import { toAppLocale } from '@lokacia/contracts/format';
 import Link, { useLocalizedPath } from '@/i18n/link';
 import { placeUrl } from '@/lib/place-link';
+import { ev, track } from '@/lib/track';
 import { apiFetch } from '@/lib/api-client';
 import { withBase } from '@/lib/base-path';
 import { currentPosition, distanceM, distanceParts, PositionError, type LatLng } from '@/lib/geo';
@@ -89,6 +90,7 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
   const open = (id: string) => {
     const x = pins.find((y) => y.id === id);
     if (!x) return;
+    track('map_pin', { place: x.name, category: x.category });
     if (x.slug === null) window.open(placeUrl(x), '_blank', 'noopener');
     else router.push(lp(`/${x.slug}`));
   };
@@ -115,7 +117,7 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
           <h1 className="text-[32px] leading-[1.14] tracking-tight sm:text-[38px] lg:text-[42px]">{t('title')}</h1>
           <p className="mt-3 text-[16px] text-muted">{t('lead')}</p>
           <div className="mt-5 flex gap-2">
-            <button type="button" onClick={find} disabled={busy} aria-busy={busy} className="btn btn-accent min-w-0 flex-1">
+            <button type="button" onClick={find} disabled={busy} aria-busy={busy} className="btn btn-accent min-w-0 flex-1" {...ev('near_me', { where: 'hero' })}>
               <LocateIcon />
               {busy ? n('locating') : me ? n('again') : n('button')}
             </button>
@@ -159,11 +161,11 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
                         <div className="min-w-0 flex-1">
                           <h2 className="text-[17px] leading-snug">
                             {x.slug === null ? (
-                              <a href={placeUrl(x)} target="_blank" rel="noopener noreferrer" aria-label={`${x.name}, ${p('onMapNewTab')}`} className="after:absolute after:inset-0 group-hover:text-link">
+                              <a href={placeUrl(x)} target="_blank" rel="noopener noreferrer" {...ev('place_map', { place: x.name, category: x.category })} aria-label={`${x.name}, ${p('onMapNewTab')}`} className="after:absolute after:inset-0 group-hover:text-link">
                                 {x.name}
                               </a>
                             ) : (
-                              <Link href={`/${x.slug}`} prefetch={false} className="after:absolute after:inset-0 group-hover:text-link">
+                              <Link href={`/${x.slug}`} prefetch={false} {...ev('place_open', { place: x.name, category: x.category })} className="after:absolute after:inset-0 group-hover:text-link">
                                 {x.name}
                               </Link>
                             )}
@@ -175,7 +177,7 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
                         <p className="shrink-0 text-right text-[15px] tabular">
                           {x.fromMinor !== null && <span className="block font-bold">{p('from', { price: money(x.fromMinor, locale) })}</span>}
                           {x.slug === null && (
-                            <a href={`tel:${x.phone}`} aria-label={`${p('call')}: ${x.name}, ${x.phone}`} className="link relative z-10 block">
+                            <a href={`tel:${x.phone}`} {...ev('place_call', { place: x.name, category: x.category })} aria-label={`${p('call')}: ${x.name}, ${x.phone}`} className="link relative z-10 block">
                               {p('call')}
                             </a>
                           )}
@@ -193,7 +195,7 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
               </div>
               <p className="mt-4 border-t border-border pt-4 text-[15px] text-muted">
                 {t('owner')}{' '}
-                <Link href="/panel/new" prefetch={false} className="link">
+                <Link href="/panel/new" prefetch={false} className="link" {...ev('cta_create', { where: 'hero_list' })}>
                   {t('add')}
                 </Link>
               </p>
@@ -202,7 +204,7 @@ export function CityHero({ initial }: { initial: PlacePinDto[] }) {
             <div className="mt-6 border-t border-border pt-6">
               <h2 className="text-[19px]">{me ? n('empty') : t('emptyTitle')}</h2>
               <p className="mt-1 text-muted">{t('emptyText')}</p>
-              <Link href="/panel/new" prefetch={false} className="btn btn-primary mt-4 w-full">
+              <Link href="/panel/new" prefetch={false} className="btn btn-primary mt-4 w-full" {...ev('cta_create', { where: 'hero_empty' })}>
                 {t('add')}
               </Link>
             </div>

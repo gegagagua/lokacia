@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Online booking and a business page in one link",
-    "description": "Create a page for your business in 5 minutes: prices, address, online booking and SMS reminders. For salons, barbers and internet cafes."
+    "description": "Create a page for your business in 5 minutes: prices, address and online booking. Booking SMS notifications are free. For salons, barbers and internet cafes."
   },
   "nav": {
     "places": "Places",
@@ -24,7 +24,7 @@
     "placeholder": "your-business",
     "inputHint": "For example: Niavi Salon",
     "cta": "Create a page",
-    "note": "14 days free, no card needed"
+    "note": "14 days free, no card. SMS notifications are free"
   },
   "boards": {
     "title": "Booking that fits how your business works",
@@ -68,13 +68,13 @@
       },
       "2": {
         "title": "Receive bookings",
-        "text": "You get an SMS for each new booking and the client gets a reminder."
+        "text": "You get an SMS for each new booking and the client gets a reminder. SMS is free."
       }
     }
   },
   "pricing": {
     "title": "Pricing",
-    "lead": "Everything is free for the first 14 days. Then you decide whether to continue.",
+    "lead": "Booking SMS notifications are free for every page. Online booking is free too for the first 14 days; then you decide whether to continue.",
     "month": "per month",
     "start": "Start free",
     "noRenew": "Your card is never charged automatically. You pay when you want to continue.",
@@ -86,7 +86,8 @@
           "0": "A page with your own link",
           "1": "Prices, photos, map",
           "2": "QR code",
-          "3": "A call button instead of booking"
+          "3": "A call button instead of booking",
+          "4": "Calendar and {sms} free SMS a month"
         }
       },
       "standard": {
@@ -123,7 +124,11 @@
       },
       "2": {
         "q": "What happens after the 14-day trial?",
-        "a": "Your page stays online for free with prices, a map and a call button. Online booking and SMS switch on when you choose a plan."
+        "a": "The page stays free with prices, the map and a call button. You write bookings in the calendar yourself and clients still get an SMS, up to 50 a month. Online booking turns on when you choose a plan."
+      },
+      "3": {
+        "q": "Do SMS notifications cost anything?",
+        "a": "No. The client gets the confirmation, the reminder and a cancellation by SMS for free, and you hear about a new booking for free too. A free page has 50 SMS a month, Standard 200, Business 600."
       }
     }
   },
@@ -166,7 +171,7 @@
     "other": "Other"
   },
   "places": {
-    "title": "List of places",
+    "title": "Salons and game rooms in Tbilisi",
     "lead": "See the address and number, get directions. Where there is online booking, book without a call.",
     "categoryLead": "{category}: address, number and directions. Where there is online booking, book without a call.",
     "all": "All",
@@ -180,7 +185,14 @@
     "book": "Book",
     "seeAll": "See all places",
     "listedNote": "Addresses and numbers come from public sources. Only a place with its own page here takes online bookings.",
-    "listedClaim": "Is this your business? Create its page"
+    "listedClaim": "Is this your business? Create its page",
+    "metaTitle": "Beauty salons and game rooms in Tbilisi: addresses and phone numbers",
+    "metaDescription": "Beauty salons, barbers and game rooms of Tbilisi in one list: address, phone and map. Where online booking exists, book without a call.",
+    "categoryMetaTitle": "{category} in Tbilisi: addresses and phone numbers",
+    "categoryMetaDescription": "{category} in Tbilisi: address, phone and map in one list. Where online booking exists, book without a call.",
+    "seoName": {
+      "internet_cafe": "Game rooms and internet cafes"
+    }
   },
   "owners": {
     "example": "What the client sees",

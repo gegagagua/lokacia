@@ -9,5 +9,5 @@ export const categoryFromPath = (s: string) => PLACE_CATEGORIES.find((c) => cate
 export const OWNER_PAGES = ['salon', 'barber', 'internet_cafe'] as const satisfies readonly PlaceCategory[];
 /** schema.org type per category. */
 export const SCHEMA_TYPE: Record<PlaceCategory, string> = {
-  salon: 'BeautySalon', barber: 'HairSalon', internet_cafe: 'LocalBusiness', cottage: 'LodgingBusiness', sport: 'SportsActivityLocation', rental: 'LocalBusiness', studio: 'LocalBusiness', medical: 'MedicalBusiness', auto: 'AutoRepair', education: 'LocalBusiness', other: 'LocalBusiness',
+  salon: 'BeautySalon', barber: 'HairSalon', internet_cafe: 'InternetCafe', cottage: 'LodgingBusiness', sport: 'SportsActivityLocation', rental: 'LocalBusiness', studio: 'LocalBusiness', medical: 'MedicalBusiness', auto: 'AutoRepair', education: 'LocalBusiness', other: 'LocalBusiness',
 };

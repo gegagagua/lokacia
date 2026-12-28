@@ -8,6 +8,7 @@ import {
 import { ClientIp, CurrentUser, NoImpersonation, Public, Roles, SkipAudit } from '../../common/decorators';
 import type { AppRequest, AuthUser } from '../../common/request';
 import { ApiZodBody, ZBody, ZQuery } from '../../common/zod';
+import { AnalyticsService } from '../../integrations/analytics/analytics.service';
 import { PlacesService } from './places.service';
 
 /** Public pages: no login, the client books with a name and a phone number. */
@@ -71,7 +72,10 @@ export class PlacesPublicController {
 @ApiTags('places')
 @Controller('v1/my/places')
 export class PlacesOwnerController {
-  constructor(private readonly places: PlacesService) {}
+  constructor(
+    private readonly places: PlacesService,
+    private readonly analytics: AnalyticsService,
+  ) {}
 
   @Get()
   mine(@CurrentUser() u: AuthUser) {
@@ -80,8 +84,11 @@ export class PlacesOwnerController {
 
   @Post()
   @ApiZodBody(placeCreateSchema)
-  create(@CurrentUser() u: AuthUser, @ZBody(placeCreateSchema) body: z.infer<typeof placeCreateSchema>) {
-    return this.places.create(u, body);
+  async create(@CurrentUser() u: AuthUser, @ZBody(placeCreateSchema) body: z.infer<typeof placeCreateSchema>, @Req() req: AppRequest) {
+    const place = await this.places.create(u, body);
+    // the panel has no Google tag, so the step is reported from here (only for a visitor who agreed to Analytics)
+    await this.analytics.track(this.analytics.clientId(req), 'place_created', { category: body.category });
+    return place;
   }
 
   @Get('slug-check')
@@ -158,8 +165,8 @@ export class PlacesOwnerController {
   @HttpCode(200)
   @NoImpersonation()
   @ApiZodBody(placeCheckoutSchema)
-  checkout(@CurrentUser() u: AuthUser, @Param('id') id: string, @ZBody(placeCheckoutSchema) body: z.infer<typeof placeCheckoutSchema>) {
-    return this.places.checkout(u, id, body);
+  checkout(@CurrentUser() u: AuthUser, @Param('id') id: string, @ZBody(placeCheckoutSchema) body: z.infer<typeof placeCheckoutSchema>, @Req() req: AppRequest) {
+    return this.places.checkout(u, id, body, this.analytics.clientId(req));
   }
 
   @Get(':id/customers')
