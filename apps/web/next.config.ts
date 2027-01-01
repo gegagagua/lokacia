@@ -57,6 +57,8 @@ const config: NextConfig = {
       { source: '/:path*', headers: securityHeaders },
       // pictures of the city never change under the same name (a new picture gets a new name)
       { source: '/city/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+      // the launch video and its poster: a week, so a new cut under the same name still reaches everybody
+      { source: '/video/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
       { source: '/:file(icon-192.png|icon-512.png|icon-maskable-512.png|favicon-32.png|logo.svg|logo-dark.svg|manifest.webmanifest)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
     ];
   },

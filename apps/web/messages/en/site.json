@@ -142,7 +142,8 @@
     "terms": "Terms",
     "privacy": "Privacy",
     "tagline": "A business page with online booking",
-    "cookies": "Cookie choice"
+    "cookies": "Cookie choice",
+    "social": "Social networks"
   },
   "categories": {
     "salon": "Beauty salon",
@@ -328,5 +329,11 @@
     "more": "More",
     "accept": "I agree",
     "decline": "I do not agree"
+  },
+  "news": {
+    "label": "News",
+    "title": "A new platform for your business",
+    "text": "lokacia.ge is live: a business page in 5 minutes, online booking and free SMS notifications in one link. See how it works in a 19-second video.",
+    "onFacebook": "Watch on Facebook"
   }
 }

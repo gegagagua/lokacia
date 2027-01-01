@@ -75,4 +75,4 @@ export async function proxy(req: NextRequest) {
   return prefix ? persistLocale(res, locale, cookieLocale) : res;
 }
 
-export const config = { matcher: ['/((?!api/|_next/|favicon|icon|apple-icon|robots.txt|sitemap|manifest|.*\\.(?:svg|png|jpg|webp|ico|txt|xml)$).*)'] };
+export const config = { matcher: ['/((?!api/|_next/|favicon|icon|apple-icon|robots.txt|sitemap|manifest|.*\\.(?:svg|png|jpg|webp|ico|txt|xml|mp4)$).*)'] };

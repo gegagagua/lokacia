@@ -69,3 +69,9 @@ Items that need a person (contracts, keys, legal text, partners). Each has a wor
 - [ ] In Google Analytics mark the key events: `booking_complete`, `place_call`, `sign_up`, `place_created`, `purchase` (Admin → Events), and register the custom dimensions `place`, `category`, `where`, `plan` (Admin → Custom definitions), otherwise the parameters are collected but not shown in reports.
 - [ ] Free SMS costs money: every free page may send up to 50 SMS a month and one account may own 10 pages. Watch the Sendivos balance; the number is `PLACE_PLAN_INFO.free.smsPerMonth` in `packages/contracts/src/booking-core.ts`.
 
+## Social pages (2027-01-01)
+- [ ] Facebook username: Settings → Page setup → Username → `lokacia.ge` is free, saving it asks for the account password. Then change the address in `SOCIAL` (`apps/web/src/lib/site.ts`) to `https://www.facebook.com/lokacia.ge`.
+- [ ] Instagram: the account needs a password and a confirmation code, so it has to be created by a person (suggested name `lokacia.ge`). After that: profile picture `video/out/social/profile.png`, the bio from the Facebook page, first Reel `video/out/lokacia-05-siakhle-vertical.mp4`, then put the address into `SOCIAL` and connect the account to the Facebook page (Meta Business Suite → Settings → Instagram).
+- [ ] The Facebook page has no phone or e-mail yet (Page → About → Contact).
+- [ ] e2e: the booking tests pick a time today and fail late in the evening, when today has no free time left (`e2e/tests/booking/booking.spec.ts`).
+

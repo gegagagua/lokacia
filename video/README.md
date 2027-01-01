@@ -29,6 +29,7 @@ A second argument (`vertical`, `square` or `horizontal`) renders one format. `np
 | `lokacia-02-saloni` | salons, barbers | a calendar per person, SMS reminder, a cancelled hour is free again |
 | `lokacia-03-internet-kafe` | internet cafes | several seats in one booking, hourly price, QR sign |
 | `lokacia-04-koteji` | cottages by the day | free nights and total price, several houses, the way there by SMS |
+| `lokacia-05-siakhle` | launch news, everyone | a new platform for your business: a page in 5 minutes, free booking SMS, one link and a QR sign |
 
 Prices, limits and texts come from `packages/contracts/src/booking-core.ts`, `apps/web/messages/ka/site.json` and
 `apps/api/src/modules/places/sms-text.ts`. When those change, change the scripts too. The examples are the demo places from the seed.
@@ -60,3 +61,10 @@ There is no voiceover: the ads are made to work without sound.
 
 ## Remotion licence
 Remotion is free for individuals and for companies of up to three people; larger companies need a company licence (remotion.dev/license).
+
+## Social pages
+`lokacia-05-siakhle` is the launch post: the square cut is on the Facebook page, the vertical cut is for Instagram Reels, and a
+720p copy of the horizontal cut is on the home page (`apps/web/public/video/`, made with `npx remotion ffmpeg … -vf scale=1280:720 -crf 27`).
+The profile picture and the Facebook cover are drawn by `node e2e/social-images.mjs` (from the repo root; it uses the
+Playwright of the e2e tests) into `out/social/`.
+

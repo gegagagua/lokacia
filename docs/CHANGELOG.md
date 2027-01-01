@@ -13,6 +13,7 @@
 - 2026-12-28: 25 more directory entries from other districts (61 in all); the home map opens on Gaming Room Mirage at zoom 18, zooms 8–20 with buttons and shows every pin; cottages removed from the site; "ადგილები" is in the header menu.
 - 2026-12-28: a click on a directory entry opens the place's own card on Google Maps in a new tab (exact link kept for all 61); the list cards on the home page and `/places` are redesigned.
 - 2026-12-29: booking SMS free for every registered place (50 a month on the free plan) and said so in the description, pricing, FAQ and terms; Analytics events in the browser and from the API (sign-up, page created, purchase); search titles and a structured list on `/places`; public pages enter the back/forward cache.
+- 2027-01-01: Facebook page created and linked from the footer and the structured data; launch video ("a new platform for your business") made in three formats, posted on Facebook and shown on the home page.
 
 ## 2026-12-20 — New design
 - Home page opens with a 3D map of Tbilisi and the list of places next to it; the camera follows the list.

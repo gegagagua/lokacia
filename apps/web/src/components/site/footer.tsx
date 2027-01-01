@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import Link from '@/i18n/link';
+import { SOCIAL } from '@/lib/site';
+import { ev } from '@/lib/track';
 import { tagId } from './google-tag';
 
 export async function Footer() {
@@ -15,6 +17,17 @@ export async function Footer() {
         <div>
           <p className="text-[21px] font-bold tracking-tight">lokacia.ge</p>
           <p className="mt-1 max-w-[30ch] text-muted">{t('tagline')}</p>
+          {SOCIAL.length > 0 && (
+            <ul aria-label={t('social')} className="mt-3 flex flex-wrap gap-x-5">
+              {SOCIAL.map((x) => (
+                <li key={x.key}>
+                  <a href={x.url} target="_blank" rel="noopener me" {...ev('social_open', { network: x.key, where: 'footer' })} className="inline-flex min-h-11 items-center text-[15px] text-muted hover:text-text hover:underline hover:underline-offset-4">
+                    {x.name} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         {cols.map((col) => (
           <nav key={col.title} aria-label={col.title}>

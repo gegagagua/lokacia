@@ -4,13 +4,14 @@ import { JsonLd, pageMetadata } from '@/components/portal/seo';
 import { CityHero } from '@/components/site/city-hero';
 import { Faq } from '@/components/site/faq';
 import { NamePlate } from '@/components/site/name-plate';
+import { NewsVideo } from '@/components/site/news-video';
 import { PlaceCards } from '@/components/site/place-cards';
 import { Pricing } from '@/components/site/pricing';
 import { Story } from '@/components/site/story';
 import { ClientMessages } from '@/i18n/messages-provider';
 import { withBase } from '@/lib/base-path';
 import { listPins } from '@/lib/places';
-import { SITE_NAME, SITE_URL } from '@/lib/site';
+import { SITE_NAME, SITE_URL, SOCIAL } from '@/lib/site';
 
 export async function generateMetadata() {
   const t = await getTranslations('site.meta');
@@ -46,6 +47,9 @@ export default async function Home() {
       </section>
 
       <div className="border-t border-border">
+        <NewsVideo />
+      </div>
+      <div className="border-t border-border">
         <Pricing />
       </div>
       <div className="border-t border-border">
@@ -64,7 +68,7 @@ export default async function Home() {
         data={{
           '@context': 'https://schema.org',
           '@graph': [
-            { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/icon-512.png` },
+            { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/icon-512.png`, ...(SOCIAL.length ? { sameAs: SOCIAL.map((x) => x.url) } : {}) },
             { '@type': 'WebSite', '@id': `${SITE_URL}/#site`, name: SITE_NAME, url: SITE_URL, inLanguage: ['ka', 'en', 'ru'], publisher: { '@id': `${SITE_URL}/#org` } },
             {
               '@type': 'SoftwareApplication',
